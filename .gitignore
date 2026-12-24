@@ -12,3 +12,6 @@ video/node_modules/
 docs/research/real-rules-pages/
 docs/research/features/ask.py
 video/reference/
+.jury/
+video/audio/voice.log
+video/audio/*.log
