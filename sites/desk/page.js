@@ -143,10 +143,17 @@ export class Page {
     const runTurn = engine.runTurn.bind(engine);
     engine.runTurn = async (...args) => {
       this.pushPrivate();
+      // Turns can overlap: one may still wait on a dialog when the next begins. So count them.
+      this.turns = (this.turns || 0) + 1;
+      this.desk.turnActive = true;
       try {
         return await runTurn(...args);
       } finally {
-        this.pullPrivate();
+        this.turns -= 1;
+        this.desk.turnActive = this.turns > 0;
+        if (!this.desk.turnActive) {
+          this.pullPrivate();
+        }
       }
     };
     this.desk.onChange(what => {
@@ -174,9 +181,25 @@ export class Page {
     // The board is read again only when something may have changed: new notices arrived, or
     // the visitor allowed the assistant to contact an organisation in this turn. After a no,
     // the page contacts nobody.
+    // A question to the visitor is still open, so its answer decides. consent() calls back.
+    if (this.consentOpen) {
+      return;
+    }
     const allowed = this.partnerAllowed || this.partnerAlways;
+    const declined = this.partnerDeclined;
     this.partnerAllowed = false;
-    if ((this.desk.keepNotices(this.engine.slyData) || allowed) && this.desk.reference && this.desk.consent) {
+    this.partnerDeclined = false;
+    const kept = this.desk.keepNotices(this.engine.slyData);
+    if (declined) {
+      // A no is the newest thing the visitor said, so nothing is read now, in the background or otherwise.
+      this.desk.stopWatching();
+      if (this.desk.readsOwed) {
+        this.ui?.say("You said no to a contact, so this page has not read your records yet. Press “Check every record again” when you are ready.", false);
+      }
+      return;
+    }
+    if ((kept || allowed || this.desk.readsOwed) && this.desk.reference && this.desk.consent) {
+      this.desk.readsOwed = false;
       this.desk.checkAll();
     }
   }

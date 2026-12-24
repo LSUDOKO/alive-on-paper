@@ -136,6 +136,12 @@ export class AssistantMount {
     } else {
       confirmed = await AssistantMount.defaultReview(items);
     }
+    if (!confirmed) {
+      // The visitor said no to something. The page stops reading records by itself, now
+      // and at the end of this turn, until the visitor or the assistant asks for a read.
+      App.page.partnerDeclined = true;
+      App.page.desk.stopWatching();
+    }
     AssistantMount.keepFocusInChat();
     return confirmed;
   }
@@ -153,7 +159,9 @@ export class AssistantMount {
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
     AssistantMount.focusConsentCard();
-    const decision = await answer;
+    // While this question is open the page reads nothing: the answer may be no.
+    App.page.consentOpen = (App.page.consentOpen || 0) + 1;
+    const decision = await answer.finally(() => { App.page.consentOpen -= 1; });
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
     // A yes means an organisation may have changed its record, so the board is read again
@@ -162,6 +170,12 @@ export class AssistantMount {
       App.page.partnerAllowed = true;
       // "Always" is asked once and then never again, so it has to be remembered here.
       App.page.partnerAlways ||= decision === "always";
+    } else {
+      App.page.partnerDeclined = true;
+    }
+    // The turn can end while the question is still open. Then nobody else will act on the answer.
+    if (!App.page.desk.turnActive) {
+      App.page.pullPrivate();
     }
     return decision;
   }

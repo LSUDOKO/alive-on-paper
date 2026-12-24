@@ -230,6 +230,7 @@ export class CaseDesk {
     if (refusal) {
       return refusal;
     }
+    this.readsOwed = false;
     await Promise.all(Object.keys(this.sites).map(id => this.check(id, options)));
     this.watch();
     return { ok: true };

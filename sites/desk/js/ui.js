@@ -85,6 +85,14 @@ export class DeskUi {
 
   async allow() {
     this.desk.allow();
+    // While the assistant is mid-turn it may be about to ask before it contacts an
+    // organisation. The first reads wait for that turn to end, and do not start at all if
+    // the visitor says no in it. Otherwise a read already on its way would arrive after the no.
+    if (this.desk.turnActive) {
+      this.desk.readsOwed = true;
+      this.render();
+      return;
+    }
     await this.run(() => this.desk.checkAll());
   }
 

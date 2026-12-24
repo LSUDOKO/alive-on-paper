@@ -226,7 +226,30 @@ try {
   assert.ok(windows[2].startsWith(BANK), `the window is on the bank's own origin: ${windows[2]}`);
   await page.waitForFunction(() => ["under_review", "alive"].includes(document.querySelector('#board [data-site="bank"]')?.dataset.status), null, { timeout: 30000 });
 
-  // 6. Nothing private was in any request to the model: not the case reference, not the
+  // 6. A no stops the page reading by itself. While the bank reviews, the page looks again
+  // every few seconds. The visitor is asked whether to forget the case and says no: from
+  // then on the page contacts no organisation until someone asks it to.
+  const partnerReads = [];
+  page.on("request", request => {
+    const to = new URL(request.url()).origin;
+    if (to !== new URL(DESK).origin && !request.url().startsWith(router)) {
+      partnerReads.push(to);
+    }
+  });
+  await page.waitForTimeout(6000);
+  assert.ok(partnerReads.length > 0, "before the no, the page was looking again by itself");
+  const answered = page.evaluate(async () => {
+    const { AssistantMount } = await import("/site.js");
+    return AssistantMount.review([{ action: "reset_case", origin: location.origin, effect: "irreversible", arguments: {} }]);
+  });
+  await page.locator(".assistant-decline").click();
+  assert.equal(await answered, false, "the visitor kept the case");
+  await page.waitForTimeout(500);
+  partnerReads.length = 0;
+  await page.waitForTimeout(9000);
+  assert.deepEqual(partnerReads, [], "after the no, the page read nothing by itself");
+
+  // 7. Nothing private was in any request to the model: not the case reference, not the
   // stand-in notice, and not one of the real signed notices.
   for (const [index, request] of sent.entries()) {
     for (const token of tokens) {
