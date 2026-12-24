@@ -59,10 +59,8 @@ try {
 
   await page.locator("#open-case").click();
   await page.locator("#allow").click();
-  await untilStatus("pension", "deceased");
-  for (const id of ["records", "bank", "health", "credit", "pension"]) {
-    assert.match(await status(id), /^deceased/, `${id} starts as deceased`);
-  }
+  // Every record is read over the network, so wait for all five answers.
+  await page.waitForFunction(() => [...document.querySelectorAll("#board [data-site]")].filter(card => card.dataset.status.startsWith("deceased")).length === 5, null, { timeout: 30000 });
   assert.equal(await nextAction(), "visit", "the first step is the records office");
   await shot("02-all-deceased");
 
