@@ -207,6 +207,22 @@ test("each organisation publishes what it needs in a form a program can read", a
   assert.equal(keys.keys[0].d, undefined, "the private half is never published");
 });
 
+test("a page on another site cannot post a change, and the organisation's own page can", async () => {
+  const world = await makeWorld();
+  const reference = caseReference();
+  const records = world.sites.records;
+  const post = origin => records.handle(new Request(`${records.origin}/api/desk/visit`, {
+    method: "POST",
+    headers: { "content-type": "text/plain", origin },
+    body: JSON.stringify({ case: reference, document: "passport", identity: world.identity("records") }),
+  }));
+  const foreign = await post("https://helpful-stranger.example");
+  assert.equal(foreign.status, 403);
+  assert.equal(await world.status("records", reference), "deceased_in_error");
+  assert.equal((await post(records.origin)).status, 200);
+  assert.equal(await world.status("records", reference), "corrected");
+});
+
 test("two requests with the same notice at the same moment: only one is accepted", async () => {
   const world = await makeWorld();
   const reference = caseReference();

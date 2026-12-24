@@ -107,6 +107,22 @@ test("a notice with any other finding is refused", async () => {
   assert.equal(await refusal(token), "wrong_finding");
 });
 
+test("a notice about another kind of record is refused", async () => {
+  const { token } = await notice({ corrects: "address_record" });
+  assert.equal(await refusal(token), "wrong_kind");
+  assert.equal((await verifyNotice(token, expectations({ corrects: "address_record" }))).ok, true);
+});
+
+test("a genuine signature on a notice that asks for more than a review is refused", async () => {
+  const { claims } = await notice();
+  const header = { alg: "ES256", typ: "correction-notice+jwt", kid: office.privateJwk.kid };
+  const signingInput = `${toBase64Url(JSON.stringify(header))}.${toBase64Url(JSON.stringify({ ...claims, effect: "restore_account" }))}`;
+  const { kty, crv, x, y, d } = office.privateJwk;
+  const key = await crypto.subtle.importKey("jwk", { kty, crv, x, y, d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(signingInput));
+  assert.equal(await refusal(`${signingInput}.${toBase64Url(new Uint8Array(signature))}`), "wrong_effect");
+});
+
 test("the issuer cannot write a notice that lasts for days", async () => {
   await assert.rejects(notice({ lifetimeSeconds: 86_400 }), /at most/);
 });

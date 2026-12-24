@@ -81,11 +81,21 @@ const verdict = await verifyNotice(token, {
   reference,
   trustedIssuers: [issuer],
   keysOf: origin => fetchIssuerKeys(origin),
+  isUsed: jti => store.has(`jti:${jti}`),          // has this receiver used it before?
+  isRevoked: (origin, jti) => askIssuer(origin, jti), // has the issuer withdrawn it?
 });
 // verdict is { ok: true, claims } or { ok: false, code, reason }
+
+// Checking is not accepting. Before the receiver acts, it records the notice's id in one
+// atomic write, so two requests with the same notice cannot both win.
+if (verdict.ok && await store.claim(`jti:${verdict.claims.jti}`)) {
+  startReview();
+}
 ```
 
-It covers the cases that matter when one organisation corrects a fact that others copied: bound to one record and one receiver, short-lived, single use, revocable, and checked against keys the issuer publishes. 16 tests.
+Leave out `isUsed` or `isRevoked` and the notice is still checked for signature, receiver, record and time, but single use and withdrawal are then the receiver's own job. The sample receivers do both in `institution/server/core.js`.
+
+It covers the cases that matter when one organisation corrects a fact that others copied: bound to one record and one receiver, short-lived, single use, revocable, and checked against keys the issuer publishes. 18 tests.
 
 ## Built to be reused
 
@@ -140,7 +150,7 @@ Each site publishes `agent-manifest.json`, its network file and `links.json`, an
 
 - Unit tests: `npm test`.
 - Browser test: `npm run test:e2e` runs a whole case, the month-later re-check, the receipt and all six attacks in the cheat lab.
-- Assistant test: `npm run test:assistant` drives the assistant with a scripted model. The assistant reads the board, asks the records office's own assistant what it records, then asks it to correct its entry: that assistant opens its own office's window, the visitor confirms there, and the record changes. The test also checks that no model request contains the case reference or a notice.
+- Assistant test: `npm run test:assistant` drives the assistant with a scripted model. The assistant reads the board and asks the records office's own assistant what it records. Then it asks that assistant to correct its entry and to issue the notices, and asks the bank's assistant to accept its notice. Each change opens that organisation's own window, where the visitor confirms. The test checks that none of the 18 model requests contains the case reference, a notice or a notice's signature.
 - The organisers' Stage 1 check: `node conformance/check_site.mjs <url>` passes on each of the six live sites. The output of each run is in `docs/conformance/`.
 
 ## Limits

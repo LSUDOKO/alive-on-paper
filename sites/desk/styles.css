@@ -308,6 +308,8 @@ body > dialog::backdrop { background: rgba(5, 6, 10, 0.7); backdrop-filter: blur
 .real-item[data-stage="held"] summary::before { content: "\2713\2713"; letter-spacing: -0.1em; border-color: var(--cobalt-hi); background: var(--cobalt); color: #fff; font-size: 0.7rem; }
 .track { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .track-words { flex: 1 1 260px; font-size: 0.92rem; color: #cfd2dc; }
+.track-date { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.88rem; color: var(--paper-dim); }
+.track-date input { width: auto; min-height: 38px; padding: 6px 10px; font-size: 0.88rem; }
 .track[data-due="true"] .track-words { color: var(--amber); }
 .track a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 .real-item[data-stage="sent"] summary::before { border-color: var(--amber); color: var(--amber); }

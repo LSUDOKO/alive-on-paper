@@ -41,6 +41,8 @@ export const REFUSALS = {
   already_used: "This notice was already used once.",
   revoked: "The issuer has withdrawn this notice.",
   wrong_finding: "This notice does not say the record was entered in error.",
+  wrong_kind: "This notice corrects a different kind of record.",
+  wrong_effect: "This notice asks for something other than a review.",
 };
 
 /**
@@ -191,6 +193,7 @@ export function readNotice(token) {
  * @param {string[]} options.trustedIssuers The origins that reported this record.
  * @param {string} options.reference The record's reference at the issuer.
  * @param {(issuer: string) => Promise<object[]>} options.keysOf Returns the issuer's published keys.
+ * @param {string} [options.corrects] The kind of record the receiver expects, by default "death_record".
  * @param {(jti: string) => Promise<boolean>} [options.isUsed] Tells whether this receiver used the notice before.
  * @param {(issuer: string, jti: string) => Promise<boolean>} [options.isRevoked] Asks the issuer whether it withdrew the notice.
  * @param {number} [options.now] The time now, in milliseconds.
@@ -252,6 +255,13 @@ export async function verifyNotice(token, options) {
   }
   if (claims.finding !== "entered_in_error") {
     return refuse("wrong_finding");
+  }
+  if (claims.corrects !== (options.corrects ?? "death_record")) {
+    return refuse("wrong_kind");
+  }
+  // A notice can only ever ask for a review. Anything else is not a correction notice.
+  if (claims.effect !== "remove_flag_for_review") {
+    return refuse("wrong_effect");
   }
   const now = Math.floor((options.now ?? Date.now()) / 1000);
   const skew = options.clockSkewSeconds ?? 60;
