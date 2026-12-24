@@ -5,3 +5,5 @@ ts	phase	decision	why	evidence	result
 2026-12-24T20:39:29Z	build	one template and one server core for all five sample organisations	five copies would drift; differences live in sites.config.json	institution/	done
 2026-12-24T20:39:29Z	build	the desk speaks the runtime's bridge protocol with its own small client	a change must open the organisation's window inside the visitor's click, and the runtime's client adds a second dialog	sites/desk/js/bridge-link.js	open
 2026-12-24T20:39:29Z	verify	conformance check on the sample bank, local	prove the template before building four more sites and the desk on it	node conformance/check_site.mjs http://localhost:8092 --local-site	PASS: N1-N12, F1, R1, P1, P3, P5, P6; P2 and P4 INFO
+2026-12-24T20:59:57Z	build	Main site built: case desk, planner, own bridge client, receipt, real rules, cheat lab	Slice 4 of the plan	npm test 40/40; tests/e2e/case.e2e.mjs PASS; conformance PASS on 127.0.0.1:8080	pass
+2026-12-24T20:59:57Z	build	Partner URLs use folder plus network name, not the .network.json file	Conformance N9 warned that a runtime reads the last URL part as the network name	check_site.mjs N9 PASS after change	pass

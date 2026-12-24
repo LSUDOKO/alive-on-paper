@@ -1,0 +1,353 @@
+{
+  "checked_on": "2026-12-25",
+  "note": "Rules change. Check the linked page before you send anything.",
+  "organisations": [
+    {
+      "id": "ssa",
+      "name": "Social Security Administration",
+      "kind": "source",
+      "country": "US",
+      "summary": "Go to your local Social Security office with one accepted ID and ask them to correct your record.",
+      "steps": [
+        {
+          "text": "Visit your local Social Security office as soon as you can.",
+          "quote": "If you suspect that you have been incorrectly listed as deceased on your Social Security record, please visit your local Social Security office as soon as possible.",
+          "url": "https://www.ssa.gov/faqs/en/questions/KA-02917.html",
+          "page_title": "What should I do if I am incorrectly listed as deceased in Social Security's records?"
+        },
+        {
+          "text": "Bring one accepted ID that is not expired.",
+          "quote": "Please make sure to bring one of the following pieces of identification.",
+          "url": "https://www.ssa.gov/faqs/en/questions/KA-02917.html",
+          "page_title": "What should I do if I am incorrectly listed as deceased in Social Security's records?"
+        },
+        {
+          "text": "Bring the original, or a copy certified by the agency that issued it.",
+          "quote": "You must present original documents or copies certified by the agency that issued them. We cannot accept photocopies or notarized copies.",
+          "url": "https://www.ssa.gov/faqs/en/questions/KA-02917.html",
+          "page_title": "What should I do if I am incorrectly listed as deceased in Social Security's records?"
+        },
+        {
+          "text": "Take the correction letter they offer you. Other organisations may ask for it.",
+          "quote": "When we correct your record, we will offer you a letter that you can give to banks, doctors or others to show that your death report was in error. This letter is called the \"Erroneous Death Case - Third Party Contact\" Notice.",
+          "url": "https://www.ssa.gov/faqs/en/questions/KA-02917.html",
+          "page_title": "What should I do if I am incorrectly listed as deceased in Social Security's records?"
+        },
+        {
+          "text": "You can also ask Social Security to write to an organisation for you. You must sign a consent form first.",
+          "quote": "use this language to obtain their consent to notify third parties that we gave incorrect information and ask them to change their records.",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0200304115",
+          "page_title": "SSA - POMS: GN 00304.115 - Language Exhibits for Erroneous Death Cases"
+        }
+      ],
+      "documents": [
+        "One of these, as an original or a copy certified by the agency that issued it, and not expired: passport; driver's license; employee ID card; military record; school ID card, record or report card; marriage or divorce record; adoption record; health insurance card (not a Medicare card); certified copy of a medical record; life insurance policy; court order for a name change; church membership that proves who you are"
+      ],
+      "channel": "in_person",
+      "contact": "",
+      "needs_first": [],
+      "gives": "A letter called the \"Erroneous Death Case - Third Party Contact\" notice, which shows that your death report was a mistake"
+    },
+    {
+      "id": "experian",
+      "name": "Experian",
+      "kind": "credit_bureau",
+      "country": "US",
+      "summary": "If Social Security marked your number as deceased, fix that first, then send Experian the Social Security letter and proof of who you are.",
+      "steps": [
+        {
+          "text": "If only one account is marked deceased, send Experian a letter that says you are alive. The page does not ask for a Social Security letter in this case.",
+          "quote": "In this case, you will need to send Experian a letter including your full name, current mailing address, Social Security number, date of birth and a statement that you are not deceased.",
+          "url": "https://www.experian.com/blogs/ask-experian/what-to-do-if-mistakenly-reported-as-deceased/",
+          "page_title": "Mistakenly Reported as Deceased"
+        },
+        {
+          "text": "If your whole report is marked deceased because of Social Security, go to your local Social Security office first.",
+          "quote": "You will need to contact your local Social Security office directly to correct the information.",
+          "url": "https://www.experian.com/blogs/ask-experian/what-to-do-if-mistakenly-reported-as-deceased/",
+          "page_title": "Mistakenly Reported as Deceased"
+        },
+        {
+          "text": "Then send Experian the Social Security letter that says the record was corrected.",
+          "quote": "To remove this notice, Experian will need a letter from the Social Security Administration stating that they have corrected their records. You can submit this information either online or by mail.",
+          "url": "https://www.experian.com/blogs/ask-experian/what-to-do-if-mistakenly-reported-as-deceased/",
+          "page_title": "Mistakenly Reported as Deceased"
+        },
+        {
+          "text": "Add a copy of your ID and a copy of a recent bill or statement.",
+          "quote": "Include one copy of a government issued identification card, such as a driver's license, state or military ID card, and one copy of a utility bill, bank or insurance statement to further verify your identity.",
+          "url": "https://www.experian.com/blogs/ask-experian/what-to-do-if-mistakenly-reported-as-deceased/",
+          "page_title": "Mistakenly Reported as Deceased"
+        }
+      ],
+      "documents": [
+        "For one marked account: a letter with your full name, current mailing address, Social Security number, date of birth and a statement that you are not deceased (Experian may also ask for a notarized letter)",
+        "For a whole report marked deceased: a letter from Social Security that says it corrected its records",
+        "For a whole report marked deceased: a copy of a government ID, such as a driver's license, state ID or military ID",
+        "For a whole report marked deceased: a copy of a recent utility bill, bank statement or insurance statement that shows your name and current address"
+      ],
+      "channel": "mail",
+      "contact": "Experian, P.O. Box 4500, Allen, TX 75013",
+      "needs_first": [
+        "ssa"
+      ],
+      "gives": ""
+    },
+    {
+      "id": "equifax",
+      "name": "Equifax",
+      "kind": "credit_bureau",
+      "country": "US",
+      "summary": "Contact Equifax by phone, online or by mail. Its page lists all three credit bureaus to contact.",
+      "steps": [
+        {
+          "text": "Contact Equifax, and use the same page to reach Experian and TransUnion.",
+          "quote": "If you have been mistakenly reported as deceased, you can contact the three nationwide credit bureaus using the contact information provided below:",
+          "url": "https://www.equifax.com/personal/help/article-list/-/h/a/mistakenly-reported-as-deceased/",
+          "page_title": "What steps can I take if I have been mistakenly reported as deceased on my credit reports?"
+        }
+      ],
+      "documents": [],
+      "channel": "phone",
+      "contact": "(866) 349-5191\nEquifax, P.O. Box 740256, Atlanta, GA 30374-0256",
+      "needs_first": [],
+      "gives": ""
+    },
+    {
+      "id": "transunion",
+      "name": "TransUnion",
+      "kind": "credit_bureau",
+      "country": "US",
+      "summary": "Call TransUnion, or send a dispute online.",
+      "steps": [
+        {
+          "text": "Call TransUnion and say that your credit report wrongly shows you as deceased.",
+          "quote": "If you’ve mistakenly been reported as deceased on your TransUnion credit report, please call us and we’ll help get this resolved right away.",
+          "url": "https://www.transunion.com/credit-disputes/credit-disputes-faq",
+          "page_title": "Credit Dispute Support Center"
+        },
+        {
+          "text": "Use the phone number on its dispute page.",
+          "quote": "Talk to our Consumer Relations team: 800-916-8800",
+          "url": "https://www.transunion.com/credit-disputes/dispute-your-credit/mail-or-phone",
+          "page_title": "Dispute Your Credit Report by Mail or Phone"
+        },
+        {
+          "text": "You can send a dispute online instead.",
+          "quote": "You can also submit a dispute online to notify us about this error.",
+          "url": "https://www.transunion.com/credit-disputes/credit-disputes-faq",
+          "page_title": "Credit Dispute Support Center"
+        }
+      ],
+      "documents": [],
+      "channel": "phone",
+      "contact": "800-916-8800\nTransUnion Consumer Solutions, P.O. Box 2000, Chester, PA 19016-2000",
+      "needs_first": [],
+      "gives": ""
+    },
+    {
+      "id": "irs",
+      "name": "Internal Revenue Service",
+      "kind": "tax",
+      "country": "US",
+      "summary": "If you get a CP01H notice, fix your Social Security record first, then mail the IRS your papers and a signed tax return.",
+      "steps": [
+        {
+          "text": "Check that the Social Security number on your tax return matches your card.",
+          "quote": "Verify that you entered your SSN or your spouse’s SSN correctly on your return and it matches your Social Security card.",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp01h-notice",
+          "page_title": "Understanding your CP01H notice"
+        },
+        {
+          "text": "Ask Social Security to correct its record first.",
+          "quote": "Contact the Social Security Administration (SSA) to correct their records.",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp01h-notice",
+          "page_title": "Understanding your CP01H notice"
+        },
+        {
+          "text": "After that, mail your papers to the address at the top of your notice.",
+          "quote": "After the Social Security Administration (SSA) corrects their records, please send the following documents to the address listed at the top of your notice:",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp01h-notice",
+          "page_title": "Understanding your CP01H notice"
+        },
+        {
+          "text": "Sign your tax return again before you send it.",
+          "quote": "A copy of your tax return but re-sign it, so it has original signatures. (The IRS can’t process a tax return without original signatures.)",
+          "url": "https://www.taxpayeradvocate.irs.gov/news/tax-tips/tas-tax-tip-the-irs-incorrectly-recorded-me-as-deceased-what-should-i-do/2026/03/",
+          "page_title": "Tax Tip: What if the IRS incorrectly records you as deceased?"
+        },
+        {
+          "text": "If you are still stuck, see if the Taxpayer Advocate Service can help you.",
+          "quote": "You may be eligible for free help from the Taxpayer Advocate Service (TAS).",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp01h-notice",
+          "page_title": "Understanding your CP01H notice"
+        }
+      ],
+      "documents": [
+        "A copy of your CP01H notice",
+        "A written request to unlock your account",
+        "Your tax return with original signatures",
+        "A photocopy of at least one of these: passport; driver's license; Social Security card; other valid U.S. federal or state government ID"
+      ],
+      "channel": "mail",
+      "contact": "The address listed at the top of your CP01H notice",
+      "needs_first": [
+        "ssa"
+      ],
+      "gives": ""
+    },
+    {
+      "id": "medicare",
+      "name": "Medicare",
+      "kind": "health",
+      "country": "US",
+      "summary": "Medicare cannot fix a mistake that came from Social Security. Social Security must correct its record first.",
+      "steps": [
+        {
+          "text": "Ask Social Security to fix the record. If the Railroad Retirement Board handles your Medicare, ask them instead.",
+          "quote": "If the error is in an SSA or RRB record, the agency responsible for the patient’s Medicare eligibility record must fix it before we can update the patient’s eligibility.",
+          "url": "https://www.cms.gov/files/document/mln7216774-fix-death-date-errors-medicare-records.pdf",
+          "page_title": "MLN7216774 - Fix Death Date Errors in Medicare Records"
+        },
+        {
+          "text": "If a hospital or other provider made the mistake on a Medicare Part A claim, ask it to correct the claim.",
+          "quote": "If you submit a Medicare Part A claim that incorrectly reports a date of death, you need to submit a claim adjustment.",
+          "url": "https://www.cms.gov/files/document/mln7216774-fix-death-date-errors-medicare-records.pdf",
+          "page_title": "MLN7216774 - Fix Death Date Errors in Medicare Records"
+        },
+        {
+          "text": "If you had a Medicare Advantage or drug plan, tell Social Security. The rules say you must be put back in it.",
+          "quote": "Disenrollments resulting from incorrect death information are considered invalid and affected individuals must be reinstated into their previous plan, regardless of when the record is corrected.",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0202602057",
+          "page_title": "SSA - POMS: GN 02602.057 - Procedure to Reinstate Medicare Advantage (MA) or Medicare Prescription Drug Plan (Part D) After Correcting an Incorrect Death Report"
+        },
+        {
+          "text": "If your plan still covers you while the record is being fixed, ask Social Security for a notice to give to the plan.",
+          "quote": "provide them with a notice to give to the MA or PDP plan to inform the plan provider that the loss of entitlement was erroneous and the record is being corrected.",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0202602057",
+          "page_title": "SSA - POMS: GN 02602.057 - Procedure to Reinstate Medicare Advantage (MA) or Medicare Prescription Drug Plan (Part D) After Correcting an Incorrect Death Report"
+        },
+        {
+          "text": "If you are running out of medicine, say how many days you have left. People who are out of medicine come first.",
+          "quote": "Therefore, an individual who is out of medication has priority over an individual with 3 weeks of medication left.",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0202602057",
+          "page_title": "SSA - POMS: GN 02602.057 - Procedure to Reinstate Medicare Advantage (MA) or Medicare Prescription Drug Plan (Part D) After Correcting an Incorrect Death Report"
+        }
+      ],
+      "documents": [
+        "The proof of identity that Social Security asks for",
+        "For a Medicare Advantage or drug plan: a notice from Social Security to give to the plan"
+      ],
+      "channel": "in_person",
+      "contact": "",
+      "needs_first": [
+        "ssa"
+      ],
+      "gives": ""
+    },
+    {
+      "id": "covered-ca",
+      "name": "Covered California",
+      "kind": "health",
+      "country": "US",
+      "summary": "Send a signed statement that you are not deceased. Make sure it arrives within 30 days after your cover ended.",
+      "steps": [
+        {
+          "text": "Send a signed declaration or affidavit to correct the record.",
+          "quote": "Submit a signed declaration or affidavit to correct the record.",
+          "url": "https://www.coveredca.com/enrollment/documents/notification-of-a-deceased-member",
+          "page_title": "Notification of Deceased Status"
+        },
+        {
+          "text": "Say in it that you are not deceased.",
+          "quote": "A statement that the individual is not deceased",
+          "url": "https://www.coveredca.com/enrollment/documents/notification-of-a-deceased-member",
+          "page_title": "Notification of Deceased Status"
+        },
+        {
+          "text": "Say in it that the information is true, as far as you know.",
+          "quote": "A statement that the information provided is true and correct to the best of their knowledge",
+          "url": "https://www.coveredca.com/enrollment/documents/notification-of-a-deceased-member",
+          "page_title": "Notification of Deceased Status"
+        },
+        {
+          "text": "Date it and sign it.",
+          "quote": "The date and signature of the individual or their authorized representative",
+          "url": "https://www.coveredca.com/enrollment/documents/notification-of-a-deceased-member",
+          "page_title": "Notification of Deceased Status"
+        },
+        {
+          "text": "Make sure it arrives within 30 days after your cover ended, so your cover can be restored back to that date. This rule comes from its guide for enrollers.",
+          "quote": "Acceptable proof received within 30 calendar days after the consumer’s coverage end date",
+          "url": "https://hbex.coveredca.com/toolkit/downloads/Periodic_Data_Matching_Guide.pdf",
+          "page_title": "Periodic Data Matching for Enrollers Quick Guide"
+        },
+        {
+          "text": "Call if you are not sure how to send it. The page does not say where to send the statement.",
+          "quote": "Call (800) 300-1506 to speak with a Covered California representative, available in multiple languages.",
+          "url": "https://www.coveredca.com/support/contact-us/",
+          "page_title": "Get Help With Covered California"
+        }
+      ],
+      "documents": [
+        "A signed and dated declaration or affidavit that says you are not deceased and that the information is true and correct to the best of your knowledge"
+      ],
+      "channel": "phone",
+      "contact": "(800) 300-1506",
+      "needs_first": [],
+      "gives": ""
+    }
+  ],
+  "facts": [
+    {
+      "id": "oig_2025_count",
+      "text": "Social Security says that 12,504 of the deaths it posted in 2025 were wrong. This counts death entries posted in 2025 that it later found to be incorrect. It does not count corrections made in 2025.",
+      "quote": "For Calendar Year 2025, SSA reported it posted 5.6 million deaths to the Numident. Of these, SSA determined 12,504 (.22 percent) were incorrect.",
+      "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+    },
+    {
+      "id": "oig_2025_total",
+      "text": "Social Security says it posted 5.6 million deaths to its main record in 2025.",
+      "quote": "For Calendar Year 2025, SSA reported it posted 5.6 million deaths to the Numident.",
+      "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+    },
+    {
+      "id": "oig_2020_2024_beneficiaries",
+      "text": "Auditors found 24,219 people on benefits who had at least one wrong death record from 2020 through 2024.",
+      "quote": "We identified 24,219 beneficiaries who had at least 1 incorrect death record from January 2020 through December 2024 on the Numident.",
+      "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+    },
+    {
+      "id": "oig_shared",
+      "text": "Social Security shares its death records with other agencies and outside groups.",
+      "quote": "As required by law, SSA shares the DMF with other Federal agencies and external entities, which use the DMF to match records and prevent fraud.",
+      "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+    },
+    {
+      "id": "bureaus_pass_on_death_equifax",
+      "text": "When one credit bureau adds a death notice to a file, it tells the other two.",
+      "quote": "When one bureau adds a deceased notice to the person's credit file, it will notify the other two, eliminating the need for you to contact all three credit bureaus.",
+      "url": "https://www.equifax.com/personal/help/article-list/-/h/a/relative-death-contact-credit-bureaus/",
+      "page_title": "After a relative's death, do I need to contact each nationwide credit bureau?"
+    },
+    {
+      "id": "bureaus_pass_on_death_transunion",
+      "text": "TransUnion also says that a death reported to one bureau is passed to the other two.",
+      "quote": "When you report the death of a loved one to one of the credit reporting agencies, the other two will be contacted on your behalf.",
+      "url": "https://www.transunion.com/blog/credit-advice/reporting-a-death-to-tu",
+      "page_title": "Reporting a Death of a Loved One to TransUnion"
+    },
+    {
+      "id": "bureaus_living_person",
+      "text": "For a living person marked as dead, Equifax lists all three bureaus to contact. The page does not say that a correction is passed on.",
+      "quote": "If you have been mistakenly reported as deceased, you can contact the three nationwide credit bureaus using the contact information provided below:",
+      "url": "https://www.equifax.com/personal/help/article-list/-/h/a/mistakenly-reported-as-deceased/",
+      "page_title": "What steps can I take if I have been mistakenly reported as deceased on my credit reports?"
+    }
+  ],
+  "not_verified": []
+}
