@@ -171,9 +171,10 @@ export class Page {
     if (!this.engine?.slyData) {
       return;
     }
-    const kept = this.desk.keepNotices(this.engine.slyData);
-    if (this.desk.reference && this.desk.consent) {
-      this.desk.checkAll({ quiet: !kept });
+    // New notices mean the records office acted, so the board is read again. Otherwise the
+    // assistant re-reads with its own check_records action, and the page contacts nobody.
+    if (this.desk.keepNotices(this.engine.slyData) && this.desk.reference && this.desk.consent) {
+      this.desk.checkAll();
     }
   }
 

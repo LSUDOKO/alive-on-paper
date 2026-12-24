@@ -206,3 +206,38 @@ test("each organisation publishes what it needs in a form a program can read", a
   assert.equal(keys.keys.length, 1);
   assert.equal(keys.keys[0].d, undefined, "the private half is never published");
 });
+
+test("two requests with the same notice at the same moment: only one is accepted", async () => {
+  const world = await makeWorld();
+  const reference = caseReference();
+  await world.visit(reference);
+  const { notice } = await world.notice(reference, "bank");
+  const body = { case: reference, notice, identity: world.identity("bank") };
+  // A slow "was it used?" read lets all three requests pass that check before any of them writes.
+  const store = world.sites.bank.store;
+  const read = store.get.bind(store);
+  store.get = async key => {
+    const value = await read(key);
+    await new Promise(resolve => setTimeout(resolve, key.startsWith("jti:") ? 20 : 0));
+    return value;
+  };
+  const answers = await Promise.all([1, 2, 3].map(() => world.call("bank", "POST", "/api/notice/present", body)));
+  const fresh = answers.filter(answer => answer.body.ok && !answer.body.already);
+  assert.equal(fresh.length, 1, JSON.stringify(answers.map(answer => answer.body)));
+});
+
+test("a holder refuses a notice when the records office cannot be reached to vouch for it", async () => {
+  const world = await makeWorld();
+  const reference = caseReference();
+  await world.visit(reference);
+  const { notice } = await world.notice(reference, "bank");
+  const reach = world.sites.bank.fetcher;
+  world.sites.bank.fetcher = async (input, init) => {
+    if (String(input).includes("/api/notice/status")) {
+      throw new Error("network down");
+    }
+    return reach(input, init);
+  };
+  const answer = await world.call("bank", "POST", "/api/notice/present", { case: reference, notice, identity: world.identity("bank") });
+  assert.equal(answer.status, 422);
+});

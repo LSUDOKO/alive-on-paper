@@ -24,6 +24,15 @@ export class MemoryStore {
     this.rows.set(key, structuredClone(value));
   }
 
+  /** Write a key only if nobody has written it. Says whether this call was the one that did. */
+  async claim(key, value) {
+    if (this.rows.has(key)) {
+      return false;
+    }
+    this.rows.set(key, structuredClone(value));
+    return true;
+  }
+
   async delete(key) {
     this.rows.delete(key);
   }
@@ -50,6 +59,13 @@ export class D1Store {
   async put(key, value) {
     await this.database.prepare("INSERT INTO kv (k, v, t) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, t = excluded.t")
       .bind(key, JSON.stringify(value), Date.now()).run();
+  }
+
+  /** Write a key only if nobody has written it, in one statement, so two requests cannot both win. */
+  async claim(key, value) {
+    const done = await this.database.prepare("INSERT INTO kv (k, v, t) VALUES (?, ?, ?) ON CONFLICT(k) DO NOTHING")
+      .bind(key, JSON.stringify(value), Date.now()).run();
+    return done.meta.changes === 1;
   }
 
   async delete(key) {
@@ -444,8 +460,13 @@ export class Institution {
       keysOf: issuer => fetchIssuerKeys(issuer, this.fetcher),
       isUsed: async jti => Boolean(await this.store.get(`jti:${jti}`)),
       isRevoked: async (issuer, jti) => {
-        const response = await this.fetcher(`${issuer}/api/notice/status?jti=${encodeURIComponent(jti)}`);
-        return response.ok ? Boolean((await response.json()).revoked) : true;
+        // An office that cannot be reached cannot vouch for its notice, so the notice is refused.
+        try {
+          const response = await this.fetcher(`${issuer}/api/notice/status?jti=${encodeURIComponent(jti)}`);
+          return response.ok ? Boolean((await response.json()).revoked) : true;
+        } catch {
+          return true;
+        }
       },
       now: this.clock(),
     });
@@ -494,7 +515,10 @@ export class Institution {
       }
     }
     const now = this.timeFor(record);
-    await this.store.put(`jti:${verdict.claims.jti}`, { at: this.clock() });
+    // The claim is one atomic write: of two requests with the same notice, only one gets past here.
+    if (!await this.store.claim(`jti:${verdict.claims.jti}`, { at: this.clock() })) {
+      throw new Refusal("This notice was already used. Ask the records office for a new one.", "notice", 422);
+    }
     record.status = "under_review";
     record.acceptedAt = now;
     record.fileChecked = false;

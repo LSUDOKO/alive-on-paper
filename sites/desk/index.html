@@ -17,6 +17,8 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="page.js"></script>
+  <!-- The runtime loads with the page, so the assistant is on screen as the page finishes loading. -->
+  <script type="module" src="runtime/index.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -185,7 +187,7 @@
           <section class="panel receipt" aria-labelledby="receipt-title">
             <div class="receipt-head">
               <h3 id="receipt-title">What left this page</h3>
-              <p class="fine">Every contact with another site, as it happened. No model saw the case reference or a notice: they travel as private context.</p>
+              <p class="fine">Every contact with another site, newest first. Repeat reads that found no change are counted in one line, and the newest 80 entries are kept. No model saw the case reference or a notice: they travel as private context.</p>
             </div>
             <ol id="receipt" class="receipt-list"></ol>
           </section>
@@ -218,10 +220,13 @@
         <h2 id="real-title" tabindex="-1">If this happened to you</h2>
         <p class="section-lede">These are real organisations in the United States, and their own words. No real office accepts a signed notice from a website yet, so here we give you the order, the papers and the letters. <span id="real-checked"></span></p>
         <div class="real-layout">
-          <ol class="real-list" id="real-list"></ol>
+          <div>
+            <p class="real-progress" id="real-progress" hidden></p>
+            <ol class="real-list" id="real-list"></ol>
+          </div>
           <aside class="panel letter" aria-labelledby="letter-title">
             <h3 id="letter-title">Your letter</h3>
-            <p class="fine">Choose an organisation on the left. What you type here stays in this browser tab. It is not saved and not sent anywhere.</p>
+            <p class="fine">Choose an organisation on the left. What you type here stays in this browser tab. It is not saved and not sent anywhere. The dates you mark on the left are kept in this browser only, so you can come back to them.</p>
             <form id="letter-form" novalidate>
               <label for="letter-name">Your full name<input id="letter-name" name="name" type="text" autocomplete="name" maxlength="80"></label>
               <label for="letter-address">Your mailing address<input id="letter-address" name="address" type="text" autocomplete="street-address" maxlength="160"></label>
@@ -252,7 +257,7 @@
       <div class="wrap">
         <p class="kicker">Measured</p>
         <h2 id="measured-title" tabindex="-1">Wrong records left after a month</h2>
-        <p class="section-lede" id="measured-lede">Thirty sample cases, five organisations each, three ways of working. Run it yourself with <code>npm run measure</code>.</p>
+        <p class="section-lede" id="measured-lede">Thirty sample cases, five organisations each, four ways of working. The third row is the fair rival: the same person, stubborn enough to try again after every refusal. Run it yourself with <code>npm run measure</code>.</p>
         <div class="bars" id="bars"></div>
         <p class="fine" id="measured-note"></p>
       </div>
@@ -266,7 +271,7 @@
           <article class="panel">
             <h3>The correction notice</h3>
             <p>Today the proof is a paper letter you carry from office to office. A correction notice is that letter in a form a website can check: signed by the office that made the error, written for one organisation and one record, good for 15 minutes, and used once.</p>
-            <pre class="code"><code>import { verifyNotice, fetchIssuerKeys } from "correction-notice";
+            <pre class="code"><code>import { verifyNotice, fetchIssuerKeys } from "./correction-notice.js";
 
 const verdict = await verifyNotice(token, {
   audience: "https://bank.example",

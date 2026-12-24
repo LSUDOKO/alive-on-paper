@@ -1,5 +1,14 @@
 // Real organisations: their own words, the order to work in, and a letter to send.
 import { el } from "./ui.js";
+import { calendarFor, progressOf, waitingOn } from "./progress.js";
+
+const TRACK_KEY = "alive-on-paper.real.v1";
+const longDate = isoDate => new Date(`${isoDate}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+// The person's own calendar day, not the day in UTC.
+const todayIso = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
 
 const KIND_WORDS = { source: "Start here", credit_bureau: "Credit bureau", tax: "Tax", health: "Health cover", benefits: "Benefits" };
 const CHANNEL_WORDS = { in_person: "In person", mail: "By post", phone: "By phone", online: "Online" };
@@ -46,10 +55,15 @@ export function letterFor(organisation, { name = "", address = "", checkedOn = "
     "",
   ];
   if (needs.length) {
-    lines.push(`${needs.map(item => item.name).join(" and ")} has corrected its own record.${needs.some(item => item.gives) ? " I enclose its letter that says so." : ""}`, "");
+    // The letter must not claim what the sender has not done, so these lines are for the sender to keep or strike out.
+    lines.push(
+      `[Keep this line only if it is true. If it is not, correct ${needs.map(item => item.name).join(" and ")} first.]`,
+      `${needs.map(item => item.name).join(" and ")} has corrected its own record.${needs.some(item => item.gives) ? " I enclose its letter that says so." : ""}`,
+      "",
+    );
   }
   if (organisation.documents?.length) {
-    lines.push("I enclose:", ...organisation.documents.map(document => `  - ${document}`), "");
+    lines.push("I enclose (tick each one you put in the envelope, and strike out the rest):", ...organisation.documents.map(document => `  [ ] ${document}`), "");
   }
   lines.push(
     "Please remove the deceased notice from my record, and tell me in writing when you have done so.",
@@ -70,6 +84,82 @@ export class RealRules {
     this.order = orderReal(data.organisations);
     this.byId = Object.fromEntries(data.organisations.map(item => [item.id, item]));
     this.selected = this.order[0]?.id || null;
+    this.entries = this.loadEntries();
+  }
+
+  loadEntries() {
+    try {
+      return JSON.parse(localStorage.getItem(TRACK_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  }
+
+  /** Record what the person did, in this browser only, and draw it. */
+  mark(id, change) {
+    this.entries[id] = { ...this.entries[id], ...change };
+    if (change === null) {
+      delete this.entries[id];
+    }
+    try {
+      localStorage.setItem(TRACK_KEY, JSON.stringify(this.entries));
+    } catch {
+      // Private browsing may refuse storage. The progress then lasts until the tab closes.
+    }
+    this.renderProgress();
+  }
+
+  renderProgress() {
+    const today = todayIso();
+    const corrected = this.order.filter(item => this.entries[item.id]?.correctedOn).length;
+    const dates = this.order.map(item => progressOf(this.entries[item.id], today)).map(state => state.recheckOn || state.chaseOn).filter(Boolean).sort();
+    const headline = document.getElementById("real-progress");
+    headline.hidden = !Object.keys(this.entries).length;
+    headline.replaceChildren(
+      el("b", `${corrected} of ${this.order.length} corrected.`),
+      dates.length ? ` Next date to look again: ${longDate(dates[0])}. ` : " ",
+    );
+    const forget = el("button", "Forget my progress", "link-button");
+    forget.type = "button";
+    forget.addEventListener("click", () => {
+      this.entries = {};
+      localStorage.removeItem(TRACK_KEY);
+      this.renderProgress();
+    });
+    headline.append(forget);
+    for (const item of this.order) {
+      this.renderTrack(item, today);
+    }
+  }
+
+  /** One organisation's own line: what was done, what is due, and the next button. */
+  renderTrack(item, today) {
+    const box = document.querySelector(`.real-item[data-org="${item.id}"] .track`);
+    const state = progressOf(this.entries[item.id], today);
+    box.closest(".real-item").dataset.stage = state.stage;
+    const button = (words, press) => {
+      const made = el("button", words, "chip");
+      made.type = "button";
+      made.addEventListener("click", press);
+      return made;
+    };
+    const waits = waitingOn(item, this.entries).map(id => this.byId[id]?.name).filter(Boolean);
+    const parts = [];
+    if (state.stage === "todo") {
+      parts.push(el("span", waits.length ? `Wait: ${waits.join(" and ")} must be corrected first.` : "Nothing sent yet.", "track-words"));
+      parts.push(button("I sent this today", () => this.mark(item.id, { sentOn: today })));
+    } else if (state.stage === "sent") {
+      parts.push(el("span", `Sent on ${longDate(state.since)}. ${state.due ? "No answer in 30 days: write or call again." : `No answer by ${longDate(state.chaseOn)}? Write or call again.`}`, "track-words"));
+      parts.push(button("They corrected it", () => this.mark(item.id, { correctedOn: today })), button("Undo", () => this.mark(item.id, null)));
+    } else {
+      parts.push(el("span", `Corrected on ${longDate(state.since)}. ${state.due ? "Look again now: ask what they record about you today." : `Look again on ${longDate(state.recheckOn)}: an old file can put the entry back.`}`, "track-words"));
+      const reminder = el("a", "Add the re-check to my calendar", "chip");
+      reminder.download = `recheck-${item.id}.ics`;
+      reminder.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(calendarFor(`Check ${item.name} again`, state.recheckOn, `Ask ${item.name} what it records about you today. A record corrected once can go back to deceased when an old file is loaded again.`))}`;
+      parts.push(reminder, button("Undo", () => this.mark(item.id, { correctedOn: undefined })));
+    }
+    box.dataset.due = String(Boolean(state.due));
+    box.replaceChildren(...parts);
   }
 
   start() {
@@ -90,6 +180,7 @@ export class RealRules {
       window.print();
     });
     this.renderLetter();
+    this.renderProgress();
   }
 
   row(item) {
@@ -137,7 +228,9 @@ export class RealRules {
       entry.append(quote);
       steps.append(entry);
     }
-    body.append(facts, steps);
+    const track = el("div", "", "track");
+    track.setAttribute("aria-live", "polite");
+    body.append(facts, steps, track);
     details.append(summary, body);
     details.addEventListener("toggle", () => {
       if (details.open) {

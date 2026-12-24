@@ -48,6 +48,10 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      // The organisers' conformance check finds the chat by these marks, however late it mounts.
+      for (const [id, mark] of [["ns-key", "key"], ["ns-apply", "key-save"], ["ns-input", "input"], ["ns-send", "send"]]) {
+        document.getElementById(id)?.setAttribute("data-agent-check", mark);
+      }
       // The page keeps the chat's private context and its own case in step.
       App.page.attachEngine(booted.engine);
       AssistantMount.defaultReview = booted.engine.onActionConfirm;

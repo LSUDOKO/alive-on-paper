@@ -14,7 +14,7 @@ export class CheatLab {
       { id: "extend", title: "Make a real notice last longer", text: "Take a genuine notice and change its expiry by one day.", run: () => this.extend() },
       { id: "redirect", title: "Show the bank's notice to someone else", text: "Take a genuine notice written for one organisation and hand it to another.", run: () => this.redirect() },
       { id: "replay", title: "Use a notice twice", text: "Hand over a notice that an organisation has already accepted.", run: () => this.replay() },
-      { id: "revive", title: "Revive someone who really died", text: "Open a case where a physician certified the death, and ask the records office to correct it.", run: () => this.revive() },
+      { id: "revive", title: "Revive someone who really died", text: "Open a second case where a physician certified the death, and ask the records office whether that entry can be corrected.", run: () => this.revive() },
     ];
   }
 
@@ -93,11 +93,16 @@ export class CheatLab {
   heldNotice() {
     const now = Date.now();
     const id = this.desk.holders.find(holder => this.desk.notices[holder]?.expiresAt > now);
-    return id ? { id, token: this.desk.notices[id].token } : null;
+    if (id) {
+      return { id, token: this.desk.notices[id].token };
+    }
+    // A notice that was already handed over is still a genuine, signed notice to attack.
+    const spent = Object.keys(this.desk.spent)[0];
+    return spent ? { id: spent, token: this.desk.spent[spent] } : null;
   }
 
   needNotice() {
-    return { held: null, who: "", words: "This needs a genuine notice in hand. In your case above, get as far as “Ask for correction notices”, then come back before you hand them all over." };
+    return { held: null, who: "", words: "This needs a genuine notice. Work through your case above until one organisation has accepted its notice, then come back." };
   }
 
   async extend() {

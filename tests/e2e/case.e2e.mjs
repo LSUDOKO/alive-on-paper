@@ -1,6 +1,7 @@
-// A whole case in a real browser, against the six local sites: every record goes from
-// deceased to alive, the credit bureau's relapse is caught when it is corrected too early,
-// and the receipt shows what left the page.
+// A whole case in a real browser, against the six sites: every record goes from deceased
+// to alive and stays alive a month later, the receipt shows what left the page, and all
+// six attacks in the cheat lab are refused. The relapse of a record corrected too early is covered by
+// tests/institution.test.mjs and tests/planner.test.mjs.
 //
 //   npm run build && npm run serve   (in another terminal)
 //   node tests/e2e/case.e2e.mjs [--shots <folder>] [--headed]
@@ -106,15 +107,21 @@ try {
   assert.match(receipt, /their window/i);
   await shot("05-receipt");
 
-  // The cheat lab: a forged notice is refused by the organisation itself.
-  await page.locator("#cheat-grid button").first().click();
-  await page.locator("#cheat-grid .verdict").first().waitFor({ state: "visible", timeout: 20000 });
-  assert.equal(await page.locator("#cheat-grid .verdict").first().getAttribute("data-held"), "true", "a forged notice is refused");
+  // The cheat lab: every one of the six attacks is refused by the organisation itself.
+  const attacks = page.locator("#cheat-grid .cheat-card");
+  assert.equal(await attacks.count(), 6, "six attacks");
+  for (let index = 0; index < 6; index += 1) {
+    const card = attacks.nth(index);
+    const title = await card.locator("h3").innerText();
+    await card.locator("button").click();
+    await card.locator(".verdict").waitFor({ state: "visible", timeout: 20000 });
+    assert.equal(await card.locator(".verdict").getAttribute("data-held"), "true", `refused: ${title}: ${await card.locator(".verdict").innerText()}`);
+  }
   await page.locator("#cheat").scrollIntoViewIfNeeded();
   await shot("06-cheat");
 
   assert.deepEqual(problems, [], "no console errors");
-  console.log("PASS: a whole case, the month-later re-check, the receipt and a forged notice");
+  console.log("PASS: a whole case, the month-later re-check, the receipt and all six attacks refused");
 } catch (error) {
   await shot("failure");
   console.error("FAIL:", error.message);

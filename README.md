@@ -33,7 +33,7 @@ No key and no login are needed for any of that. To talk to the assistant, add yo
 
 **Trace.** The main site reads each organisation's record through that organisation's own bridge. Each record says who it learned of the death from. That gives the chain: the records office made the error, the pension fund and the health plan copied it from the records office, the bank copied it from the pension fund, and the credit bureau copied it from the bank.
 
-**Plan.** Code works out the order (`sites/desk/js/planner.js`, 8 tests). Order matters. The credit bureau reloads the bank's file every month, so a credit file corrected before the bank goes back to *deceased*. The pension fund will not pay until the bank account is open again.
+**Plan.** Code works out the order (`sites/desk/js/planner.js`, 8 tests). Order matters. The credit bureau loads the bank's monthly file after every correction it accepts, so a credit file corrected before the bank goes back to *deceased*. The pension fund will not pay until the bank account is open again.
 
 **Correct.** Only the office that made the error can say it was an error. It signs a *correction notice* for one record and one receiver. The notice lasts 15 minutes and works once. A receiver checks the signature against the office's published keys, runs its own identity check in its own window, and starts its own review. A notice never releases money. It removes the flag so the organisation's own process can run.
 
@@ -49,15 +49,17 @@ Code decides every status, checks every signature and picks the next step. The a
 
 ## What leaves your browser
 
-- **To the five sample organisations:** a random sandbox case reference, and a notice for the organisation it was written for. The page lists every such message in **What left this page**.
+- **To the five sample organisations:** a random sandbox case reference, and a notice for the organisation it was written for. The page lists these messages in **What left this page**: every change of a record and every message that carried a notice, with repeat reads that found nothing new counted in one line. The newest 80 entries are kept.
 - **To the model provider you choose:** your chat messages and the page's public facts, only if you add a key and use the assistant. Your key stays in your browser and goes only to that provider. It never reaches our servers.
-- **Nowhere:** the name and address you type into a letter. They stay in the browser tab.
+- **Nowhere:** the name and address you type into a letter stay in the browser tab. The dates you mark for a real case are saved in your browser only, and one button forgets them.
 
-There are no accounts, no analytics and no third-party scripts.
+There are no accounts and no analytics, and no script is loaded from another site. The one library the page uses, GSAP for animation, is served from this site's own files.
 
 ## Real rules
 
 The **If this happened to you** section quotes seven real organisations in the United States (Social Security, the three credit bureaus, the IRS, Medicare and Covered California) in their own words, with a link and the date each page was read. It puts them in working order and writes a letter for each. No real office accepts a signed notice from a website today, so for real cases the site gives the order, the papers and the letters. Rules change: open the link before you send anything. This is not legal advice.
+
+A real case takes weeks, so the section also keeps your place. For each organisation you mark the day you sent your papers and the day it corrected its record. The page then shows which organisations must wait for another, the date to write again if nobody answers, and the date to look again after a correction, with a calendar reminder to download. These dates are kept in your browser only.
 
 ## Try to cheat it
 
@@ -84,6 +86,16 @@ const verdict = await verifyNotice(token, {
 ```
 
 It covers the cases that matter when one organisation corrects a fact that others copied: bound to one record and one receiver, short-lived, single use, revocable, and checked against keys the issuer publishes. 16 tests.
+
+## Built to be reused
+
+Three parts of this repository are meant for other people's projects:
+
+- **`packages/correction-notice`**: the notice format and its checks, in one file with its own README. Any site that passes facts to another site can use it to take one back.
+- **`institution/`**: a template that turns one entry in `sites.config.json` into a complete agentic site for an organisation: its page, its agent network, its page actions, its bridge and its server. The five sample organisations are five entries. A sixth is one more entry and `npm run build`.
+- **`tests/e2e/assistant.e2e.mjs`**: a stand-in model server in about sixty lines. It drives an agentic site's assistant by rules in place of a real model, records every request, and so lets a test assert what a model was sent. It works for any site built on the organisers' runtime.
+
+How a real office could adopt the notice, step by step, is in `docs/ADOPTING.md`.
 
 ## Run it yourself
 
@@ -127,8 +139,9 @@ Each site publishes `agent-manifest.json`, its network file and `links.json`, an
 ## Checks
 
 - Unit tests: `npm test`.
-- Browser test: `npm run test:e2e` runs a whole case, the month-later re-check, the receipt and a forged notice.
-- The organisers' Stage 1 check: `node conformance/check_site.mjs <url>` passes on each of the six sites.
+- Browser test: `npm run test:e2e` runs a whole case, the month-later re-check, the receipt and all six attacks in the cheat lab.
+- Assistant test: `npm run test:assistant` drives the assistant with a scripted model, has it ask a partner organisation's assistant, and checks that no model request contains the case reference or a notice.
+- The organisers' Stage 1 check: `node conformance/check_site.mjs <url>` passes on each of the six live sites. The output of each run is in `docs/conformance/`.
 
 ## Limits
 

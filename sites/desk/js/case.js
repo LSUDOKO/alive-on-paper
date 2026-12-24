@@ -33,6 +33,8 @@ export class CaseDesk {
     this.log = [];
     this.busy = null;
     this.lastChangeAt = 0;
+    // Background reads that found no change: counted, and shown as one line of the receipt.
+    this.repeatReads = 0;
     this.watchTimer = null;
     this.restore();
   }
@@ -73,6 +75,7 @@ export class CaseDesk {
     this.records = {};
     this.notices = {};
     this.spent = {};
+    this.repeatReads = 0;
     this.log = [];
     this.note({ site: null, kind: "local", action: "Opened a sandbox case", sent: [], got: "Nothing left this page." });
     this.save();
@@ -193,18 +196,28 @@ export class CaseDesk {
       record.readAt = Date.now();
       delete record.error;
       this.records[id] = record;
+      // A record that moved on means its notice was accepted, by a button or by the assistant.
+      if (["under_review", "alive"].includes(record.status) && this.notices[id]) {
+        this.spent[id] = this.notices[id].token;
+        delete this.notices[id];
+      }
+      if (quiet && before === record.status) {
+        this.repeatReads += 1;
+      }
       if (!quiet || before !== record.status) {
         const relapsed = before && before !== "deceased" && record.status === "deceased";
         this.note({
           site: id, kind: "read", action: relapsed ? "Re-check caught a record that went back" : "Read its record", sent: ["case reference"],
           got: record.statusText, status: record.status, alert: relapsed,
         });
-        if (before !== record.status) {
+        // The first read is not a change, so it starts no background re-reads.
+        if (before && before !== record.status) {
           this.lastChangeAt = Date.now();
         }
       }
     } catch (error) {
-      this.records[id] = { ...(this.records[id] || {}), error: error.message, readAt: Date.now() };
+      // A read that failed proves nothing, so the old answer is dropped, not kept as if confirmed.
+      this.records[id] = { error: error.message, readAt: Date.now() };
       this.note({ site: id, kind: "read", action: "Could not read its record", sent: ["case reference"], got: error.message, failed: true });
     }
     this.changed("records");
@@ -399,6 +412,7 @@ export class CaseDesk {
     this.records = {};
     this.notices = {};
     this.spent = {};
+    this.repeatReads = 0;
     this.log = [];
     this.save();
     this.changed("case");
