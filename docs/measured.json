@@ -1,0 +1,33 @@
+{
+  "records": 150,
+  "cases": 30,
+  "seed": 20270111,
+  "arms": [
+    {
+      "id": "source",
+      "name": "Correct the source only",
+      "how": "The records office corrects its register, and nobody else is told.",
+      "wrongLeft": 120,
+      "relapses": 0,
+      "refusals": 0
+    },
+    {
+      "id": "letters",
+      "name": "Generic advice and letters",
+      "how": "Each organisation gets its notice once, in any order, and nobody checks again.",
+      "wrongLeft": 26,
+      "relapses": 13,
+      "refusals": 13
+    },
+    {
+      "id": "alive",
+      "name": "Alive on Paper",
+      "how": "The site works out the order, waits for each review and checks again after a month.",
+      "wrongLeft": 0,
+      "relapses": 0,
+      "refusals": 0
+    }
+  ],
+  "note": "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records.",
+  "generatedOn": "2026-12-24"
+}

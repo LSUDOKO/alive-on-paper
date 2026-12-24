@@ -248,7 +248,7 @@ export const SAMPLE_ANSWERS = ${JSON.stringify(sampleAnswers)};
   });
   await writeFile(path.join(out, "index.html"), html);
   await writeFile(path.join(out, "favicon.svg"), favicon(initials, site.accent));
-  const tools = text.agentTools.map(name => `website_${name}`);
+  const tools = [...text.agentTools.map(name => `website_${name}`), "refusal_explainer"];
   const hocon = fill(await readFile(path.join(template, "network.hocon"), "utf8"), {
     NAME: site.name, NETWORK: site.network, DESCRIPTION: text.description, QUERIES: JSON.stringify(text.queries, null, 12).replace(/\n\]$/, "\n        ]"),
     CANNOT: text.cannot, FRONT: text.front, AGENT_DESCRIPTION: text.agentDescription, ROLE: text.role,
