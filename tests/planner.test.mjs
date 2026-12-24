@@ -1,47 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { orderOf, planCase } from "../sites/desk/js/planner.js";
-import { CONFIG, HOLDERS, caseReference, makeWorld } from "./world.mjs";
-
-/** Read the rules and records the way the desk does, and plan from them alone. */
-export async function snapshot(world, reference, notices = {}) {
-  const sites = {};
-  const records = {};
-  for (const id of Object.keys(world.sites)) {
-    sites[id] = { name: CONFIG.sites[id].name, kind: CONFIG.sites[id].kind, rules: (await world.call(id, "GET", "/api/rules")).body };
-    records[id] = (await world.call(id, "GET", `/api/record?case=${reference}`)).body;
-  }
-  return planCase({ sites, records, notices, now: world.now });
-}
-
-/** Do what the plan says until it is finished, and report every step taken. */
-export async function follow(world, reference, { maxSteps = 40 } = {}) {
-  const notices = {};
-  const taken = [];
-  for (let step = 0; step < maxSteps; step += 1) {
-    const plan = await snapshot(world, reference, notices);
-    taken.push(`${plan.next.action}:${plan.next.sites.join("+")}`);
-    if (plan.next.action === "watch" || plan.next.action === "stop") {
-      return { plan, taken, notices };
-    }
-    if (plan.next.action === "visit") {
-      await world.visit(reference);
-    } else if (plan.next.action === "notices") {
-      for (const id of plan.next.sites) {
-        const issued = await world.notice(reference, id);
-        notices[id] = { token: issued.notice, expiresAt: issued.expiresAt };
-      }
-    } else if (plan.next.action === "present") {
-      const id = plan.next.sites[0];
-      const result = await world.call(id, "POST", "/api/notice/present", { case: reference, notice: notices[id].token, identity: world.identity(id), declaration: true });
-      assert.equal(result.body.ok, true, `${id} refused: ${result.body.reason}`);
-      delete notices[id];
-    } else if (plan.next.action === "wait") {
-      world.wait(5);
-    }
-  }
-  throw new Error(`The plan did not finish: ${taken.join(" ")}`);
-}
+import { CONFIG, HOLDERS, caseReference, follow, makeWorld, snapshot } from "./world.mjs";
 
 test("the order puts each proof before the step that needs it", async () => {
   const world = await makeWorld();
