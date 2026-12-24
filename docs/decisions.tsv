@@ -1,3 +1,7 @@
 ts	phase	decision	why	evidence	result
 2026-12-24T20:18:11Z	plan	six separate sites with a small server for each sample organisation	browsers partition storage in third-party frames, so a static site cannot share a record between its hidden frame and its window	docs/PLAN.md	open
 2026-12-24T20:18:11Z	plan	no Clerk and no Sentry	the event forbids a login, and a third-party script could read a visitor's AI key	docs/PLAN.md	decided
+2026-12-24T20:39:29Z	build	vendor the organisers' runtime and build scripts unchanged at commit 183e406	a clone must build without a second repository, and the runtime must not be edited	vendor/agentify-website/README.md	done
+2026-12-24T20:39:29Z	build	one template and one server core for all five sample organisations	five copies would drift; differences live in sites.config.json	institution/	done
+2026-12-24T20:39:29Z	build	the desk speaks the runtime's bridge protocol with its own small client	a change must open the organisation's window inside the visitor's click, and the runtime's client adds a second dialog	sites/desk/js/bridge-link.js	open
+2026-12-24T20:39:29Z	verify	conformance check on the sample bank, local	prove the template before building four more sites and the desk on it	node conformance/check_site.mjs http://localhost:8092 --local-site	PASS: N1-N12, F1, R1, P1, P3, P5, P6; P2 and P4 INFO

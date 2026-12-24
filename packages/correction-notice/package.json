@@ -1,0 +1,11 @@
+{
+  "name": "correction-notice",
+  "version": "0.1.0",
+  "description": "Issue and check signed correction notices: a site's way to say that something it told you before was wrong.",
+  "type": "module",
+  "main": "./correction-notice.js",
+  "exports": "./correction-notice.js",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
