@@ -149,11 +149,20 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 132px) 0; border-top: 1px
 .card3d .what { display: block; margin-top: 2px; font: 400 0.78rem var(--f-dim); color: #5c6070; }
 .card3d .stamp { position: absolute; right: 14px; bottom: 10px; padding: 4px 10px; border: 2.5px solid var(--stamp-deep); border-radius: 6px; color: var(--stamp-deep); font: 700 0.86rem/1 var(--f-ui); letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-9deg); opacity: 0.92; }
 
+/* A photographic plate: the image bleeds to black, so it needs no frame. */
+.plate { margin: 0 0 4.5rem; display: grid; gap: 14px; }
+.plate img { width: 100%; height: auto; max-height: 560px; object-fit: cover; object-position: 60% 70%; border-radius: var(--r-m); -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 100%); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 100%); }
+.plate figcaption { font: italic 1.25rem/1.4 var(--f-serif); color: #e7e9f0; max-width: 60ch; }
+.plate figcaption span { display: block; margin-top: 4px; font: normal 0.74rem var(--f-dim); color: var(--paper-dim); }
+.cheat-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px; align-items: end; margin-bottom: 1.5rem; }
+.cheat-head img { width: 100%; height: 220px; object-fit: cover; object-position: 20% 60%; border-radius: var(--r-m); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+@media (max-width: 900px) { .cheat-head { grid-template-columns: 1fr; } .cheat-head img { display: none; } }
+
 /* ------------------------------------------------------------ the case */
 .start { display: grid; gap: 22px; max-width: 780px; }
 .persona { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
 .persona p { margin-bottom: 0.5em; }
-.avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(160deg, var(--cobalt-hi), var(--cobalt-deep)); font: 600 1.2rem var(--f-ui); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 5px rgba(43, 80, 255, 0.25); }
 .start-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .file-btn { cursor: pointer; }
 .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

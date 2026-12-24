@@ -68,7 +68,7 @@ export class Institution {
    * @param {typeof fetch} [options.fetcher] How this server reaches the other sites' servers.
    * @param {() => number} [options.clock] The time now, in milliseconds.
    */
-  constructor({ id, config, target, store, privateJwk = null, fetcher = fetch, clock = Date.now }) {
+  constructor({ id, config, target, store, privateJwk = null, fetcher = (...args) => fetch(...args), clock = Date.now }) {
     this.id = id;
     this.config = config;
     this.site = config.sites[id];
@@ -254,21 +254,22 @@ export class Institution {
       record.fileChecked = true;
       changed = true;
       const furnisher = this.config.sites[this.site.relearnsFrom];
-      const theirs = await this.statusAt(this.site.relearnsFrom, record.case);
-      if (theirs === "alive") {
-        record.history.push({ at: now, event: "file_clean", text: `The monthly file from ${furnisher.name} arrived. It no longer reports a death.` });
+      // The file says what the furnisher recorded on the day it was sent, however late we read it.
+      const dueAt = record.acceptedAt + this.site.fileSeconds * 1000;
+      if (await this.wasAliveAt(this.site.relearnsFrom, record.case, dueAt)) {
+        record.history.push({ at: dueAt, event: "file_clean", text: `The monthly file from ${furnisher.name} arrived. It no longer reports a death.` });
       } else {
         record.status = "deceased";
         record.acceptedAt = null;
         record.reference = null;
         record.relapses += 1;
-        record.history.push({ at: now, event: "relapsed", text: `The monthly file from ${furnisher.name} still reports a death, so the deceased marker is back. Correct ${furnisher.name} first, then present a new notice here.` });
+        record.history.push({ at: dueAt, event: "relapsed", text: `The monthly file from ${furnisher.name} still reports a death, so the deceased marker is back. Correct ${furnisher.name} first, then present a new notice here.` });
       }
     }
     if (record.status === "under_review" && now >= record.acceptedAt + this.site.reviewSeconds * 1000) {
       record.status = "alive";
       changed = true;
-      record.history.push({ at: now, event: "restored", text: `Our own review finished. ${this.site.restored}` });
+      record.history.push({ at: record.acceptedAt + this.site.reviewSeconds * 1000, event: "restored", text: `Our own review finished. ${this.site.restored}` });
     }
     if (changed) {
       await this.save(record);
@@ -277,6 +278,20 @@ export class Institution {
   }
 
   /** Ask another sample organisation's server for a record's status. */
+  /** Whether another site's record said "alive" at a given time, from that record's own history. */
+  async wasAliveAt(siteId, reference, time) {
+    try {
+      const response = await this.fetcher(`${this.originOf(siteId)}/api/record?case=${encodeURIComponent(reference)}`);
+      if (!response.ok) {
+        return false;
+      }
+      const theirs = await response.json();
+      return theirs.status === "alive" && theirs.history.some(entry => entry.event === "restored" && entry.at <= time);
+    } catch {
+      return false;
+    }
+  }
+
   async statusAt(siteId, reference) {
     try {
       const response = await this.fetcher(`${this.originOf(siteId)}/api/record?case=${encodeURIComponent(reference)}`);
