@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alive on Paper: when the records say you are dead</title>
+  <meta name="description" content="An office recorded you as dead by mistake, and every other organisation copied it. Alive on Paper finds what each one needs, gets the record corrected, and checks that it stayed corrected.">
+  <meta name="theme-color" content="#05060a">
+  <meta property="og:title" content="Alive on Paper">
+  <meta property="og:description" content="Death travels by itself. Being alive does not. Get every record corrected, and check that it stayed corrected.">
+  <meta property="og:image" content="__ORIGIN__/media/og.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#case">Skip to your case</a>
+
+  <header class="nav glass-bar" id="top">
+    <a class="brand" href="#hero" aria-label="Alive on Paper, top of page">
+      <img src="media/mark.svg" alt="" width="30" height="30">
+      <span>alive on paper</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#problem">The problem</a>
+      <a href="#case">Your case</a>
+      <a href="#assistant">Ask</a>
+      <a href="#real">Real rules</a>
+      <a href="#cheat">Try to cheat it</a>
+      <a href="#builders">For builders</a>
+    </nav>
+    <a class="btn glass small" href="#case">Open the case</a>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="sheet sheet-a" aria-hidden="true"><div class="fringe"></div><div class="paper"><div class="ledger" data-ledger="a"></div></div></div>
+      <div class="sheet sheet-b" aria-hidden="true"><div class="fringe"></div><div class="paper"><div class="ledger" data-ledger="b"></div></div></div>
+
+      <p class="dim dim-top" aria-hidden="true"><span></span><b id="dim-count">12,504</b> wrong death entries in one year<span></span></p>
+      <div class="band">
+        <p class="dim dim-side" aria-hidden="true">5 organisations · 1 typing error</p>
+        <h1 id="hero-title" class="wordmark">
+          <img src="media/mark.svg" alt="" width="96" height="96">
+          <span class="chrome">alive on paper</span>
+        </h1>
+      </div>
+      <div class="hero-copy">
+        <p class="line"><em>Death travels by itself.</em> Being alive does not.</p>
+        <p class="lede">A clerk typed one wrong digit. Now your bank, your health plan, your credit file and your pension all say you are dead. We find what each one needs, get it corrected, and check that it stayed corrected.</p>
+        <div class="cta-row">
+          <a class="btn glass" href="#case" data-open-case>Open the sample case</a>
+          <a class="btn glass ghost" href="#real">This happened to me</a>
+        </div>
+      </div>
+      <p class="hero-note">A working demonstration with five made-up organisations. It changes no real record.</p>
+    </section>
+
+    <section class="problem" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">One wrong entry. Then everyone copies it.</h2>
+        <div class="stats">
+          <figure class="stat">
+            <p class="num" data-count="12504">12,504</p>
+            <figcaption>deaths that US Social Security posted in 2025 and then found were wrong, out of 5.6 million. <a href="https://oig.ssa.gov/~assets/uploads/032311.pdf" rel="noopener">Its own figure, in the Inspector General's report</a>.</figcaption>
+          </figure>
+          <figure class="stat">
+            <p class="num" data-count="24219">24,219</p>
+            <figcaption>people on benefits with at least one wrong death record from 2020 through 2024, <a href="https://oig.ssa.gov/~assets/uploads/032311.pdf" rel="noopener">counted by the auditors</a>.</figcaption>
+          </figure>
+          <figure class="stat">
+            <p class="num num-word">Told once</p>
+            <figcaption>“When one bureau adds a deceased notice to the person's credit file, it will notify the other two.” <a href="https://www.equifax.com/personal/help/article-list/-/h/a/relative-death-contact-credit-bureaus/" rel="noopener">Equifax</a>. Its page for a living person marked dead lists all three to contact, and does not say a correction is passed on.</figcaption>
+          </figure>
+        </div>
+
+        <div class="spread" aria-labelledby="spread-title">
+          <div class="spread-copy">
+            <h3 id="spread-title">How one error reached five records</h3>
+            <p>Each organisation believed the one before it. Nobody checked with you. To undo it you have to find where it started, because a correction in the wrong place is simply copied over again next month.</p>
+            <ol class="chain-list">
+              <li><b>Calderbrook Vital Records Office</b> typed one wrong digit in another person's death report.</li>
+              <li><b>Mellifera Health Plan</b> and <b>Windrose Pension Fund</b> read the office's weekly death file.</li>
+              <li><b>Harrowgate Savings</b> froze the account when the pension fund asked for a payment back.</li>
+              <li><b>Trianon Credit Bureau</b> marked the file from the bank's monthly report.</li>
+            </ol>
+          </div>
+          <div class="stack" id="stack" aria-hidden="true">
+            <div class="card3d" data-card="records"><span class="org">Calderbrook Vital Records</span><span class="what">Register of deaths</span><span class="stamp">Deceased</span></div>
+            <div class="card3d" data-card="health"><span class="org">Mellifera Health Plan</span><span class="what">Cover cancelled</span><span class="stamp">Deceased</span></div>
+            <div class="card3d" data-card="pension"><span class="org">Windrose Pension Fund</span><span class="what">Payments stopped</span><span class="stamp">Deceased</span></div>
+            <div class="card3d" data-card="bank"><span class="org">Harrowgate Savings</span><span class="what">Account frozen</span><span class="stamp">Deceased</span></div>
+            <div class="card3d" data-card="credit"><span class="org">Trianon Credit Bureau</span><span class="what">File marked</span><span class="stamp">Deceased</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="case" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="kicker">Your case</p>
+        <h2 id="case-title" tabindex="-1">Every record, side by side</h2>
+        <p class="section-lede">This is a sample case with a made-up person. The five organisations are real, separate websites that each run their own records, their own rules and their own assistant.</p>
+
+        <div id="case-start" class="panel start">
+          <div class="persona">
+            <div class="avatar" aria-hidden="true">WA</div>
+            <div>
+              <h3>Wendell Arkwright, 71</h3>
+              <p>Retired bus driver. His card was refused at the pharmacy on Tuesday. The bank's letter was addressed to “the estate of the late Mr W. Arkwright”.</p>
+              <p class="fine">Wendell is made up. Any likeness to a real person is accidental.</p>
+            </div>
+          </div>
+          <div class="start-actions">
+            <button class="btn glass" id="open-case" type="button">Open Wendell's case</button>
+            <label class="btn glass ghost file-btn">Open a saved copy<input id="import-file" type="file" accept="application/json,.json"></label>
+          </div>
+          <p class="outcome" id="start-outcome" role="alert" hidden></p>
+        </div>
+
+        <div id="case-consent" class="panel consent" hidden>
+          <h3 tabindex="-1" id="consent-title">May this page contact the five sample organisations?</h3>
+          <p>Your browser will ask each one what it records about this case. Nothing is changed by asking.</p>
+          <div class="consent-grid">
+            <div><h4>What is sent</h4><ul><li>The sandbox case reference, to each organisation's own site</li></ul></div>
+            <div><h4>What is never sent</h4><ul><li>A name, a date of birth or any personal detail</li><li>Your AI key, if you add one</li><li>Anything to a server of ours: this page has none</li></ul></div>
+          </div>
+          <ul class="origins" id="consent-origins"></ul>
+          <div class="start-actions">
+            <button class="btn glass" id="allow" type="button">Allow, and read my records</button>
+            <button class="btn glass ghost" id="deny" type="button">Not now</button>
+          </div>
+        </div>
+
+        <div id="case-live" hidden>
+          <div class="case-bar">
+            <p class="case-id"><span class="fine">Sandbox case</span> <code id="case-ref"></code></p>
+            <p class="tally" id="tally" aria-live="polite"></p>
+            <div class="tools">
+              <button class="chip" id="check-all" type="button">Check every record again</button>
+              <button class="chip" id="advance" type="button" title="Sample control: lets a month of files arrive at once">Move the clock forward a month</button>
+              <button class="chip" id="export" type="button">Save a copy</button>
+              <button class="chip" id="print" type="button">Print my pack</button>
+              <button class="chip danger" id="reset" type="button">Start over</button>
+            </div>
+          </div>
+
+          <article class="today" id="today" aria-live="polite" aria-labelledby="today-title">
+            <p class="kicker small">Today, do this one thing</p>
+            <h3 id="today-title"></h3>
+            <p id="today-detail"></p>
+            <div class="today-actions">
+              <button class="btn glass" id="today-button" type="button"></button>
+              <button class="btn glass ghost" id="today-alt" type="button" hidden></button>
+            </div>
+            <p class="outcome" id="today-outcome" role="alert" hidden></p>
+          </article>
+
+          <div class="board" id="board"></div>
+
+          <div class="under-board">
+            <section class="panel trace" aria-labelledby="trace-title">
+              <h3 id="trace-title">Who told whom</h3>
+              <p class="fine">Read from each organisation's own record. The arrows show how the error travelled, so the correction starts at the source.</p>
+              <div id="trace"></div>
+            </section>
+            <section class="panel papers" aria-labelledby="papers-title">
+              <h3 id="papers-title">Wendell's papers</h3>
+              <p class="fine">Each organisation checks who you are in its own window. These are the details it will ask for. You type them there, never here.</p>
+              <dl id="papers"></dl>
+            </section>
+          </div>
+
+          <section class="panel receipt" aria-labelledby="receipt-title">
+            <div class="receipt-head">
+              <h3 id="receipt-title">What left this page</h3>
+              <p class="fine">Every contact with another site, as it happened. No model saw the case reference or a notice: they travel as private context.</p>
+            </div>
+            <ol id="receipt" class="receipt-list"></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <p class="kicker">Ask</p>
+        <h2 id="assistant-heading" tabindex="-1">Ask in your own words</h2>
+        <p class="section-lede">The assistant reads the same records as the buttons above, explains each rule, reads a letter you paste, and can ask another organisation's assistant why it refused. Code decides every status and checks every signature. The assistant explains them.</p>
+        <div class="try" id="try-queries" aria-label="Things to ask"></div>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Your key stays in your browser. Every button above works without one.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="real" id="real" aria-labelledby="real-title">
+      <div class="wrap">
+        <p class="kicker">Real rules</p>
+        <h2 id="real-title" tabindex="-1">If this happened to you</h2>
+        <p class="section-lede">These are real organisations in the United States, and their own words. No real office accepts a signed notice from a website yet, so here we give you the order, the papers and the letters. <span id="real-checked"></span></p>
+        <div class="real-layout">
+          <ol class="real-list" id="real-list"></ol>
+          <aside class="panel letter" aria-labelledby="letter-title">
+            <h3 id="letter-title">Your letter</h3>
+            <p class="fine">Choose an organisation on the left. What you type here stays in this browser tab. It is not saved and not sent anywhere.</p>
+            <form id="letter-form" novalidate>
+              <label for="letter-name">Your full name<input id="letter-name" name="name" type="text" autocomplete="name" maxlength="80"></label>
+              <label for="letter-address">Your mailing address<input id="letter-address" name="address" type="text" autocomplete="street-address" maxlength="160"></label>
+            </form>
+            <pre id="letter-text" tabindex="0" aria-label="Letter text"></pre>
+            <div class="start-actions">
+              <button class="chip" id="letter-copy" type="button">Copy the letter</button>
+              <button class="chip" id="letter-print" type="button">Print it</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="cheat" id="cheat" aria-labelledby="cheat-title">
+      <div class="wrap">
+        <p class="kicker">Try to cheat it</p>
+        <h2 id="cheat-title" tabindex="-1">A tool that revives the dead would be a gift to thieves</h2>
+        <p class="section-lede">So try. Each button runs a real attempt against the live sample sites and shows the organisation's own answer. Nothing here is acted out.</p>
+        <div class="cheat-grid" id="cheat-grid"></div>
+      </div>
+    </section>
+
+    <section class="measured" id="measured" aria-labelledby="measured-title">
+      <div class="wrap">
+        <p class="kicker">Measured</p>
+        <h2 id="measured-title" tabindex="-1">Wrong records left after a month</h2>
+        <p class="section-lede" id="measured-lede">Thirty sample cases, five organisations each, three ways of working. Run it yourself with <code>npm run measure</code>.</p>
+        <div class="bars" id="bars"></div>
+        <p class="fine" id="measured-note"></p>
+      </div>
+    </section>
+
+    <section class="builders" id="builders" aria-labelledby="builders-title">
+      <div class="wrap">
+        <p class="kicker">For builders</p>
+        <h2 id="builders-title" tabindex="-1">A correction is a thing a website can say</h2>
+        <div class="builders-grid">
+          <article class="panel">
+            <h3>The correction notice</h3>
+            <p>Today the proof is a paper letter you carry from office to office. A correction notice is that letter in a form a website can check: signed by the office that made the error, written for one organisation and one record, good for 15 minutes, and used once.</p>
+            <pre class="code"><code>import { verifyNotice, fetchIssuerKeys } from "correction-notice";
+
+const verdict = await verifyNotice(token, {
+  audience: "https://bank.example",
+  trustedIssuers: ["https://records.example"],
+  reference,
+  keysOf: fetchIssuerKeys,
+  isUsed: jti => store.has(jti),
+});</code></pre>
+            <p class="fine">One file, no dependencies, Apache 2.0. It runs in a browser, in Node and on Cloudflare Workers. Sixteen tests cover forged, expired, replayed, re-addressed and withdrawn notices.</p>
+          </article>
+          <article class="panel">
+            <h3>How the six sites talk</h3>
+            <ul class="plain">
+              <li>Each site publishes an agent network and a manifest, built with the open agentic web runtime, copied unchanged.</li>
+              <li>Reading a record runs in a hidden frame on the organisation's own origin.</li>
+              <li>Changing a record opens the organisation's own window. Your details are typed there and never pass through an agent.</li>
+              <li>The case reference and the notices travel as private context. No model request ever holds them.</li>
+              <li>Each allow rule names its fields. Nothing is passed by default.</li>
+            </ul>
+            <dl class="links" id="network-links"></dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="brand"><img src="media/mark.svg" alt="" width="26" height="26"> alive on paper</p>
+      <p class="fine">Built for the Open Agentic Web Challenge. The five organisations and Wendell Arkwright are made up. Rules quoted from real organisations are theirs, with a link and the date we read them: check the page before you act. This is not legal advice.</p>
+      <p class="fine"><a href="__REPO__">Source on GitHub</a> · <a href="agent-manifest.json">agent-manifest.json</a> · Network: <code>__ORIGIN__/alive_on_paper</code></p>
+    </div>
+  </footer>
+
+  <div id="print-pack" class="print-only" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
