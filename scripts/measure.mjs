@@ -30,6 +30,26 @@ class Arms {
     }
   }
 
+  /** The same person, but stubborn: every refusal gets one more attempt with a fresh notice. */
+  static async retry(world, reference, order) {
+    await world.visit(reference);
+    const present = async id => {
+      const notice = (await world.notice(reference, id)).notice;
+      const answer = await world.call(id, "POST", "/api/notice/present", { case: reference, notice, identity: world.identity(id), declaration: true });
+      await tick(world, reference, LETTER_GAP_SECONDS);
+      return answer.body.ok !== false;
+    };
+    const refused = [];
+    for (const id of order) {
+      if (!await present(id)) {
+        refused.push(id);
+      }
+    }
+    for (const id of refused) {
+      await present(id);
+    }
+  }
+
   static async alive(world, reference) {
     await follow(world, reference);
     await passMonth(world, reference);
@@ -40,6 +60,7 @@ class Arms {
 const ARMS = [
   { id: "source", name: "Correct the source only", how: "The records office corrects its register, and nobody else is told." },
   { id: "letters", name: "Generic advice and letters", how: "Each organisation gets its notice once, in any order, and nobody checks again." },
+  { id: "retry", name: "Letters, and try again when refused", how: "The same, but every refusal gets one more attempt. Nobody checks again a month later." },
   { id: "alive", name: "Alive on Paper", how: "The site works out the order, waits for each review and checks again after a month." },
 ];
 
@@ -78,7 +99,7 @@ export async function measure({ cases, seed }) {
     cases,
     seed,
     arms,
-    note: "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records. The middle bar uses one random order per case: twelve other random draws gave 22 to 39, and Alive on Paper gave 0 each time.",
+    note: NOTE,
   };
 }
 
@@ -127,8 +148,25 @@ function shuffle(items, random) {
   return out;
 }
 
+const NOTE = "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records.";
+const SPREAD_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+/** Run the whole comparison again with other random orders, to show how far each row moves. */
+async function spread(cases) {
+  const seen = {};
+  for (const seed of SPREAD_SEEDS) {
+    for (const arm of (await measure({ cases, seed })).arms) {
+      (seen[arm.id] ||= []).push(arm.wrongLeft);
+    }
+  }
+  return Object.fromEntries(Object.entries(seen).map(([id, values]) => [id, { least: Math.min(...values), most: Math.max(...values) }]));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = { ...await measure({ cases: CASES, seed: SEED }), generatedOn: new Date().toISOString().slice(0, 10) };
+  result.spread = { seeds: SPREAD_SEEDS, wrongLeft: await spread(CASES) };
+  const range = id => `${result.spread.wrongLeft[id].least} to ${result.spread.wrongLeft[id].most}`;
+  result.note = `${NOTE} The two letter rows depend on a random order per case: over ${SPREAD_SEEDS.length} other random draws they ranged from ${range("letters")} and from ${range("retry")}, and Alive on Paper from ${range("alive")}.`;
   await writeFile(new URL("../docs/measured.json", import.meta.url), `${JSON.stringify(result, null, 2)}\n`);
   console.log(`Wrong records left after a month, out of ${result.records}:`);
   console.table(result.arms.map(({ name, wrongLeft, relapses, refusals }) => ({ name, wrongLeft, relapses, refusals })));

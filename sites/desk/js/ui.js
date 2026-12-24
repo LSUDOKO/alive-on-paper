@@ -455,6 +455,13 @@ export class DeskUi {
       item.append(time, who, what);
       return item;
     }));
+    if (this.desk.repeatReads) {
+      const item = el("li");
+      const what = el("span", "", "what");
+      what.append(el("b", `${this.desk.repeatReads} repeat reads found no change`), el("span", "Sent each time: case reference. As private context: no model saw it.", "sent"));
+      item.append(el("time", "earlier"), el("span", "All five organisations", "who"), what);
+      list.append(item);
+    }
   }
 
   /** Draw who told whom, from each organisation's own record. */
