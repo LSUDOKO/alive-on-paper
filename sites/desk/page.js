@@ -181,11 +181,12 @@ export class Page {
     const [{ DeskUi, el }, { startMotion }, { RealRules }, { CheatLab }] = await Promise.all([
       import("./js/ui.js"), import("./js/motion.js"), import("./js/real.js"), import("./js/cheat.js"),
     ]);
+    // Before startMotion, which gives each bar on the page its width.
+    this.renderMeasured(el);
     const motion = startMotion();
     this.ui = new DeskUi({ desk: this.desk, sites: SITES, papers: PAPERS, motion });
     this.ui.start();
     new CheatLab({ desk: this.desk, sites: SITES }).start();
-    this.renderMeasured(el);
     this.renderLinks(el);
     this.renderQueries(el);
     try {
