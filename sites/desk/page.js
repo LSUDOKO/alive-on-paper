@@ -171,9 +171,12 @@ export class Page {
     if (!this.engine?.slyData) {
       return;
     }
-    // New notices mean the records office acted, so the board is read again. Otherwise the
-    // assistant re-reads with its own check_records action, and the page contacts nobody.
-    if (this.desk.keepNotices(this.engine.slyData) && this.desk.reference && this.desk.consent) {
+    // The board is read again only when something may have changed: new notices arrived, or
+    // the visitor allowed the assistant to contact an organisation in this turn. After a no,
+    // the page contacts nobody.
+    const allowed = this.partnerAllowed || this.partnerAlways;
+    this.partnerAllowed = false;
+    if ((this.desk.keepNotices(this.engine.slyData) || allowed) && this.desk.reference && this.desk.consent) {
       this.desk.checkAll();
     }
   }

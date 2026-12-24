@@ -51,7 +51,7 @@ Code decides every status, checks every signature and picks the next step. The a
 
 - **To the five sample organisations:** a random sandbox case reference, and a notice for the organisation it was written for. The page lists these messages in **What left this page**: every change of a record and every message that carried a notice, with repeat reads that found nothing new counted in one line. The newest 80 entries are kept.
 - **To the model provider you choose:** your chat messages and the page's public facts, only if you add a key and use the assistant. Your key stays in your browser and goes only to that provider. It never reaches our servers.
-- **Nowhere:** the name and address you type into a letter stay in the browser tab. The dates you mark for a real case are saved in your browser only, and one button forgets them.
+- **Nowhere:** the name and address you type into a letter stay in the browser tab. The dates you mark for a real case are saved in your browser only. You can save a copy to a file, open it again, or forget it all with one button.
 
 There are no accounts and no analytics, and no script is loaded from another site. The one library the page uses, GSAP for animation, is served from this site's own files.
 
@@ -59,11 +59,11 @@ There are no accounts and no analytics, and no script is loaded from another sit
 
 The **If this happened to you** section quotes seven real organisations in the United States (Social Security, the three credit bureaus, the IRS, Medicare and Covered California) in their own words, with a link and the date each page was read. It puts them in working order and writes a letter for each. No real office accepts a signed notice from a website today, so for real cases the site gives the order, the papers and the letters. Rules change: open the link before you send anything. This is not legal advice.
 
-A real case takes weeks, so the section also keeps your place. For each organisation you mark the day you sent your papers and the day it corrected its record. The page then shows which organisations must wait for another, the date to write again if nobody answers, and the date to look again after a correction, with a calendar reminder to download. These dates are kept in your browser only.
+A real case takes weeks, so the section also keeps your place. For each organisation you mark the day you sent your papers and the day it corrected its record. The page then shows which organisations must wait for another, the date to write again if nobody answers, and the date to look again after a correction, with a calendar reminder to download. When you look again you record what you found: the correction held, or the record went back and you start that organisation again. These dates are kept in your browser only.
 
 ## Try to cheat it
 
-The main site has six buttons that attack the correction notice against the live sample sites: forge a notice, sign one as the helper site, extend a real notice, show one organisation's notice to another, use a notice twice, and revive someone whose death a physician certified. Each shows the organisation's own refusal.
+The main site has six buttons that attack the correction notice against the live sample sites: forge a notice, sign one as the helper site, extend a real notice, show one organisation's notice to another, use a notice twice, and revive someone whose death a physician certified. Each button builds the bad notice in your browser and asks the organisation's own server about it. The server runs the same check it runs before it accepts a notice, answers in its own words, and changes nothing. The refusal of the change itself is tested on the server in `tests/institution.test.mjs`.
 
 ## Use the correction notice in your own project
 
@@ -93,7 +93,7 @@ Three parts of this repository are meant for other people's projects:
 
 - **`packages/correction-notice`**: the notice format and its checks, in one file with its own README. Any site that passes facts to another site can use it to take one back.
 - **`institution/`**: a template that turns one entry in `sites.config.json` into a complete agentic site for an organisation: its page, its agent network, its page actions, its bridge and its server. The five sample organisations are five entries. A sixth is one more entry and `npm run build`.
-- **`tests/e2e/assistant.e2e.mjs`**: a stand-in model server in about sixty lines. It drives an agentic site's assistant by rules in place of a real model, records every request, and so lets a test assert what a model was sent. It works for any site built on the organisers' runtime.
+- **`tests/e2e/assistant.e2e.mjs`**: the first sixty lines are a stand-in model server. It answers the runtime's model requests by rules in place of a real model and records every request, so a test can assert what a model was sent. The rules and the page steps below it are written for this site. To use it on another site built on the organisers' runtime, keep the server and write your own rules.
 
 How a real office could adopt the notice, step by step, is in `docs/ADOPTING.md`.
 
@@ -140,7 +140,7 @@ Each site publishes `agent-manifest.json`, its network file and `links.json`, an
 
 - Unit tests: `npm test`.
 - Browser test: `npm run test:e2e` runs a whole case, the month-later re-check, the receipt and all six attacks in the cheat lab.
-- Assistant test: `npm run test:assistant` drives the assistant with a scripted model, has it ask a partner organisation's assistant, and checks that no model request contains the case reference or a notice.
+- Assistant test: `npm run test:assistant` drives the assistant with a scripted model. The assistant reads the board, asks the records office's own assistant what it records, then asks it to correct its entry: that assistant opens its own office's window, the visitor confirms there, and the record changes. The test also checks that no model request contains the case reference or a notice.
 - The organisers' Stage 1 check: `node conformance/check_site.mjs <url>` passes on each of the six live sites. The output of each run is in `docs/conformance/`.
 
 ## Limits

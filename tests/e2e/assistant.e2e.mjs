@@ -1,8 +1,10 @@
 // The assistant in a real browser, driven by a scripted model in place of a real one.
 // It reads the board through a page action, then asks the records office's own assistant,
-// which runs its own network and its own page action on its own origin. The test proves
-// two things the unit tests cannot: the agent-to-agent path works end to end, and no
-// model request ever contains the case reference or a correction notice.
+// which runs its own network and its own page action on its own origin. Then it asks that
+// assistant to correct the register, which opens the office's own window for the visitor
+// to confirm. The test proves what the unit tests cannot: the agent-to-agent path works
+// end to end for a read and for a change, and no model request ever contains the case
+// reference or a correction notice.
 //
 //   node scripts/serve.mjs &        (after npm run build)
 //   node tests/e2e/assistant.e2e.mjs [--headed]
@@ -12,6 +14,7 @@ import { chromium } from "playwright-core";
 
 const DESK = process.env.DESK_ORIGIN || "http://127.0.0.1:8080";
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome-stable";
+const RECORDS = process.env.RECORDS_ORIGIN || "http://localhost:8091";
 const PARTNER_TOOL = "calderbrook_records";
 
 /** Every request the page sent to the model, as the text that left the browser. */
@@ -45,11 +48,13 @@ function decide(body) {
   const partner = named(new RegExp(`^${PARTNER_TOOL}$`));
   const ownRecord = named(/get_record_status$/);
   if (ownRecord && !partner) {
-    // This is the records office's own assistant: it reads its own record.
-    return { tool: ownRecord.function.name };
+    // This is the records office's own assistant. Asked to correct, it opens its own
+    // office's window. Asked anything else, it reads its own record.
+    const correct = named(/correct_register_entry$/);
+    return { tool: (/correct/i.test(asked) && correct ? correct : ownRecord).function.name };
   }
   if (partner && /records office/i.test(asked)) {
-    return { tool: partner.function.name, args: argsFor(partner, "What do you record about this case, and can it be corrected?") };
+    return { tool: partner.function.name, args: argsFor(partner, asked) };
   }
   const board = named(/check_records$/);
   if (board) {
@@ -84,6 +89,17 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: !proce
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
 const page = await context.newPage();
 
+// When an organisation's assistant opens its own window, the visitor completes it there.
+const windows = [];
+context.on("page", async popup => {
+  windows.push(popup.url());
+  await popup.waitForLoadState("domcontentloaded");
+  const sample = popup.getByRole("button", { name: /sample person/i });
+  await sample.waitFor({ timeout: 15000 });
+  await sample.click();
+  await popup.locator('button[type="submit"]').click();
+});
+
 /** Send one message and wait for the final answer, pressing "allow" on anything the page asks. */
 async function ask(words) {
   const before = sent.length;
@@ -96,9 +112,10 @@ async function ask(words) {
   }, words);
   const deadline = Date.now() + 60000;
   for (;;) {
-    const allow = page.locator(".ns-consent-actions button:not(.ghost)").last();
-    if (await allow.isVisible().catch(() => false)) {
-      await allow.click();
+    for (const allow of [page.locator(".ns-consent-actions button:not(.ghost)").last(), page.locator("body > dialog[open] button").first()]) {
+      if (await allow.isVisible().catch(() => false)) {
+        await allow.click();
+      }
     }
     const done = sent.length > before && sent.at(-1).answer.words && await page.evaluate(() => !/is working…/.test(document.querySelector(".ns-msgs").innerText));
     if (done) {
@@ -157,12 +174,21 @@ try {
   const partnerAnswer = partner.find(request => request.answer.words);
   assert.match(partnerAnswer?.answer.words || "", /deceased|death|record/i, "the records office read this case's record, so the case reference reached it privately");
 
-  // 3. Nothing private was in any request to the model.
+  // 3. The assistant asks the records office's assistant to correct its register. That
+  // assistant opens its own office's window, the visitor confirms there, and the record
+  // changes at the office. No page from another site made the change.
+  const third = await ask("Ask the records office to correct its entry about me.");
+  assert.ok(third.some(request => /correct_register_entry$/.test(request.answer.tool || "")), "the records office's assistant started its own correction");
+  assert.equal(windows.length, 1, "the records office opened one window of its own");
+  assert.ok(windows[0].startsWith(RECORDS), `the window is on the records office's own origin: ${windows[0]}`);
+  await page.waitForFunction(() => document.querySelector('#board [data-site="records"]')?.dataset.status === "corrected", null, { timeout: 30000 });
+
+  // 4. Nothing private was in any request to the model.
   for (const [index, request] of sent.entries()) {
     assert.ok(!request.text.includes(secrets.reference), `model request ${index + 1} contains the case reference`);
     assert.ok(!request.text.includes("private-notice-marker"), `model request ${index + 1} contains a notice`);
   }
-  console.log(`PASS: ${sent.length} model requests, the partner assistant answered, and none contained the case reference or a notice`);
+  console.log(`PASS: ${sent.length} model requests, the partner assistant read and corrected its own record, and none contained the case reference or a notice`);
 } finally {
   await browser.close();
   model.close();
