@@ -31,17 +31,31 @@
       "restored": "The register shows you as living.",
       "learnedFrom": null,
       "learnedHow": "A clerk typed one wrong digit while entering another person's death report.",
-      "requires": ["visit"],
+      "requires": [
+        "visit"
+      ],
       "reviewSeconds": 0,
       "identity": [
-        { "name": "dateOfBirth", "label": "Date of birth", "type": "date", "expected": "1955-03-14" },
-        { "name": "memberRef", "label": "Register entry number (on your birth certificate)", "type": "text", "expected": "CR-1955-0314", "maxLength": 20 }
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "expected": "1955-03-14"
+        },
+        {
+          "name": "memberRef",
+          "label": "Register entry number (on your birth certificate)",
+          "type": "text",
+          "expected": "CR-1955-0314",
+          "maxLength": 20
+        }
       ],
       "rules": [
         "Come to the office in person with one original identity document. We cannot accept photocopies.",
         "A registrar compares the document with the register and corrects the entry the same day.",
         "After the correction we can issue a signed correction notice for each organisation that copied the error. Each notice names one organisation, lasts 15 minutes and works once."
-      ]
+      ],
+      "databaseId": "d22e617f-af61-4f5c-9f51-c98eb4ac81d3"
     },
     "bank": {
       "name": "Harrowgate Savings",
@@ -59,17 +73,31 @@
       "restored": "Your account is open and your card works.",
       "learnedFrom": "pension",
       "learnedHow": "Windrose Pension Fund asked us to return a payment made after the reported date of death.",
-      "requires": ["notice:records"],
+      "requires": [
+        "notice:records"
+      ],
       "reviewSeconds": 20,
       "identity": [
-        { "name": "dateOfBirth", "label": "Date of birth", "type": "date", "expected": "1955-03-14" },
-        { "name": "memberRef", "label": "Last 4 digits of your account number", "type": "text", "expected": "4471", "maxLength": 4 }
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "expected": "1955-03-14"
+        },
+        {
+          "name": "memberRef",
+          "label": "Last 4 digits of your account number",
+          "type": "text",
+          "expected": "4471",
+          "maxLength": 4
+        }
       ],
       "rules": [
         "We need a correction notice from the office that registered the death. We do not accept a notice from anyone else.",
         "We then check who you are ourselves: your date of birth and the last 4 digits of your account number.",
         "A notice removes the deceased marker so that we can review the account. It does not release money by itself. Our review takes about 20 seconds in this sample."
-      ]
+      ],
+      "databaseId": "155e5c1f-aa52-4242-a114-7386bd1dcfff"
     },
     "health": {
       "name": "Mellifera Health Plan",
@@ -87,17 +115,32 @@
       "restored": "Your cover is active and prescriptions can be filled.",
       "learnedFrom": "records",
       "learnedHow": "The weekly death file from Calderbrook Vital Records Office.",
-      "requires": ["notice:records", "declaration"],
+      "requires": [
+        "notice:records",
+        "declaration"
+      ],
       "reviewSeconds": 12,
       "identity": [
-        { "name": "dateOfBirth", "label": "Date of birth", "type": "date", "expected": "1955-03-14" },
-        { "name": "memberRef", "label": "Member number (on your plan card)", "type": "text", "expected": "MH-208-771", "maxLength": 12 }
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "expected": "1955-03-14"
+        },
+        {
+          "name": "memberRef",
+          "label": "Member number (on your plan card)",
+          "type": "text",
+          "expected": "MH-208-771",
+          "maxLength": 12
+        }
       ],
       "rules": [
         "We need a correction notice from the office that registered the death.",
         "You also sign a declaration that you are the member and that you are alive.",
         "Members who are running out of medicine are reviewed first. Our review takes about 12 seconds in this sample."
-      ]
+      ],
+      "databaseId": "8e1a8017-70a9-4c23-8164-7c2fc60df2ba"
     },
     "credit": {
       "name": "Trianon Credit Bureau",
@@ -115,19 +158,33 @@
       "restored": "Your credit file has no deceased marker.",
       "learnedFrom": "bank",
       "learnedHow": "The monthly account file from Harrowgate Savings.",
-      "requires": ["notice:records"],
+      "requires": [
+        "notice:records"
+      ],
       "relearnsFrom": "bank",
       "fileSeconds": 30,
       "reviewSeconds": 10,
       "identity": [
-        { "name": "dateOfBirth", "label": "Date of birth", "type": "date", "expected": "1955-03-14" },
-        { "name": "memberRef", "label": "File number (on our letter to you)", "type": "text", "expected": "TC-55-0098", "maxLength": 12 }
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "expected": "1955-03-14"
+        },
+        {
+          "name": "memberRef",
+          "label": "File number (on our letter to you)",
+          "type": "text",
+          "expected": "TC-55-0098",
+          "maxLength": 12
+        }
       ],
       "rules": [
         "We need a correction notice from the office that registered the death.",
         "We check your date of birth and the file number on our letter to you.",
         "Lenders send us a new file every month. If Harrowgate Savings still reports you as deceased, its next file puts the marker back. Correct the bank first."
-      ]
+      ],
+      "databaseId": "f05bb3f8-b96d-4fa7-94de-0f58a080ac9e"
     },
     "pension": {
       "name": "Windrose Pension Fund",
@@ -145,17 +202,32 @@
       "restored": "Your pension is being paid again.",
       "learnedFrom": "records",
       "learnedHow": "The weekly death file from Calderbrook Vital Records Office.",
-      "requires": ["notice:records", "alive:bank"],
+      "requires": [
+        "notice:records",
+        "alive:bank"
+      ],
       "reviewSeconds": 15,
       "identity": [
-        { "name": "dateOfBirth", "label": "Date of birth", "type": "date", "expected": "1955-03-14" },
-        { "name": "memberRef", "label": "Pension number (on your payslip)", "type": "text", "expected": "WP-30-4471", "maxLength": 12 }
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "expected": "1955-03-14"
+        },
+        {
+          "name": "memberRef",
+          "label": "Pension number (on your payslip)",
+          "type": "text",
+          "expected": "WP-30-4471",
+          "maxLength": 12
+        }
       ],
       "rules": [
         "We need a correction notice from the office that registered the death.",
         "We pay into your account at Harrowgate Savings. That account must be open before we restart payments, so correct the bank first.",
         "We check your date of birth and your pension number. Our review takes about 15 seconds in this sample."
-      ]
+      ],
+      "databaseId": "491cb08f-a895-48d9-83ed-bc8d43258ae6"
     }
   }
 }

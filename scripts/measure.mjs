@@ -78,7 +78,7 @@ export async function measure({ cases, seed }) {
     cases,
     seed,
     arms,
-    note: "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records.",
+    note: "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records. The middle bar uses one random order per case: twelve other random draws gave 22 to 39, and Alive on Paper gave 0 each time.",
   };
 }
 
