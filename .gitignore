@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.key
+*.pem
+.env*
+.reanimate/
+video/out/
+video/node_modules/
+.DS_Store

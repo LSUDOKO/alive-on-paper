@@ -1,0 +1,3 @@
+ts	phase	decision	why	evidence	result
+2026-12-24T20:18:11Z	plan	six separate sites with a small server for each sample organisation	browsers partition storage in third-party frames, so a static site cannot share a record between its hidden frame and its window	docs/PLAN.md	open
+2026-12-24T20:18:11Z	plan	no Clerk and no Sentry	the event forbids a login, and a third-party script could read a visitor's AI key	docs/PLAN.md	decided
