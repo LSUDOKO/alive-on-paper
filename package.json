@@ -1,0 +1,16 @@
+{
+  "name": "alive-on-paper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wrongly recorded as dead? Alive on Paper gets every organisation's record corrected, and checks that it stayed corrected.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs --target local",
+    "build:prod": "node scripts/build.mjs --target prod",
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/build.mjs --target local && node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\" \"packages/correction-notice/*.test.mjs\""
+  }
+}

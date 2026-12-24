@@ -9,3 +9,5 @@ dist/
 video/out/
 video/node_modules/
 .DS_Store
+docs/research/real-rules-pages/
+docs/research/features/ask.py

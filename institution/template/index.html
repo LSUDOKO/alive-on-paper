@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__NAME__ (sample organisation)</title>
+  <meta name="description" content="__NAME__ is a made-up sample organisation in the Alive on Paper demonstration. __TAGLINE__">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body style="--accent: __ACCENT__">
+  <a class="skip" href="#main">Skip to the main content</a>
+  <p class="sample-bar" role="note"><strong>Sample organisation.</strong> __NAME__ is made up for the <a href="__DESK_ORIGIN__/">Alive on Paper</a> demonstration. It holds no real records and is not a real __KIND_WORD__.</p>
+  <header class="top">
+    <a class="brand" href="./" aria-label="__NAME__, home">
+      <span class="mark" aria-hidden="true">__INITIALS__</span>
+      <span class="brand-name">__NAME__</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#lookup">Your record</a>
+      <a href="#rules">What we need</a>
+      <a href="#correct">__CORRECT_NAV__</a>
+      <a href="#assistant">Ask us</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">__EYEBROW__</p>
+      <h1>__HEADLINE__</h1>
+      <p class="lede">__TAGLINE__</p>
+    </section>
+
+    <section id="lookup" aria-labelledby="lookup-heading">
+      <h2 id="lookup-heading" tabindex="-1">What our record says</h2>
+      <p>Type the case reference from Alive on Paper. It looks like <code>AOP-7K2M9QX4TB</code>.</p>
+      <form id="lookup-form" class="inline" novalidate>
+        <label for="lookup-case">Case reference</label>
+        <input id="lookup-case" name="case" type="text" autocomplete="off" spellcheck="false" maxlength="16" required>
+        <button type="submit">Look up</button>
+        <p class="outcome" role="alert" hidden></p>
+      </form>
+      <article id="record" class="record" aria-live="polite" hidden>
+        <p class="status"><span class="dot" aria-hidden="true"></span><span data-field="status"></span></p>
+        <p data-field="text"></p>
+        <dl>
+          <dt>Marked on</dt><dd data-field="flagged"></dd>
+          <dt>How we learned of it</dt><dd data-field="source"></dd>
+          <dt>Our reference</dt><dd data-field="reference"></dd>
+        </dl>
+        <h3>History</h3>
+        <ol class="history" data-field="history"></ol>
+      </article>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading" tabindex="-1">To correct a death recorded by mistake</h2>
+      <ol class="steps">
+__RULES_HTML__
+      </ol>
+      <p class="fine">__ACCEPTS__</p>
+    </section>
+
+    <section id="correct" aria-labelledby="correct-heading">
+__CORRECT_HTML__
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" tabindex="-1">Ask __SHORT__</h2>
+      <p>The assistant explains our rules and reads the record you looked up. It cannot change a record: only the forms above can, after our own check.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. No key reaches our server.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>__NAME__ is one of five made-up organisations in the <a href="__DESK_ORIGIN__/">Alive on Paper</a> sample world. Its agent network: <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+  </footer>
+</body>
+</html>
