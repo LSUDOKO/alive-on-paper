@@ -30,7 +30,7 @@ export async function buildDeskSite({ config, target, outRoot, ROOT, helpers }) 
   await cp(path.join(ROOT, "assets/vendor"), path.join(out, "vendor"), { recursive: true });
   // The same notice code the organisations verify with: the cheat lab signs its forgeries with it.
   await cp(path.join(ROOT, "packages/correction-notice/correction-notice.js"), path.join(out, "js/correction-notice.js"));
-  await cp(path.join(source, "media/mark.svg"), path.join(out, "favicon.svg"));
+  await cp(path.join(source, "media/favicon.svg"), path.join(out, "favicon.svg"));
 
   const ids = Object.keys(config.sites).filter(id => id !== "desk");
   const sites = Object.fromEntries(ids.map(id => {

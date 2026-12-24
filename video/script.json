@@ -1,0 +1,17 @@
+[
+  { "id": "01-hook",     "text": "Wendell Arkwright is seventy-one. Last Tuesday, his bank wrote to tell him he was dead." },
+  { "id": "02-chain",    "text": "One clerk typed one wrong digit. The pension fund copied it. Then the bank. Then the credit bureau." },
+  { "id": "03-line",     "text": "Death travels by itself. Being alive does not." },
+  { "id": "04-stat",     "text": "Social Security's own count: twelve and a half thousand wrong death entries in a single year." },
+  { "id": "05-product",  "text": "This is Alive on Paper. It reads every organisation's own record, and finds where the error began." },
+  { "id": "06-today",    "text": "Then it gives you one thing to do today." },
+  { "id": "07-notice",   "text": "Only the office that made the mistake can correct it. It signs a notice for one record and one receiver. It works once, and expires in fifteen minutes." },
+  { "id": "08-window",   "text": "Each organisation checks that notice on its own site, in its own window, and runs its own review." },
+  { "id": "09-order",    "text": "Order matters. Correct the credit bureau before the bank, and next month the bank's file marks you dead again." },
+  { "id": "10-recheck",  "text": "So the site waits. Then it checks again." },
+  { "id": "11-agents",   "text": "Every organisation runs its own assistant. Ours asks theirs. The case number and the notices travel as private context. No model ever sees them." },
+  { "id": "12-cheat",    "text": "A tool that revives the dead would be a gift to thieves. So try to cheat it. Forged. Replayed. Redirected. Refused." },
+  { "id": "13-measured", "text": "In thirty simulated cases, it left zero records wrong." },
+  { "id": "14-real",     "text": "And for real life: the published rules of seven real offices, in their own words, with the letter to send." },
+  { "id": "15-close",    "text": "Alive on Paper. Every record corrected. And still corrected next month." }
+]

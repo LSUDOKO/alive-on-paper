@@ -98,6 +98,8 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 132px) 0; border-top: 1px
 .sheet .fringe, .sheet .paper { position: absolute; inset: 0; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
 .sheet .fringe { background: var(--paper); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7)); }
 .sheet .paper { background: linear-gradient(160deg, #16277f, #2b50ff 55%, #101b5c); overflow: hidden; }
+.sheet-b { inset: 13% 4% -13% -9%; }
+.dim-side { display: none; }
 .sheet-a .fringe { mask-image: url("media/fringe-a.svg"); -webkit-mask-image: url("media/fringe-a.svg"); }
 .sheet-a .paper { mask-image: url("media/tear-a.svg"); -webkit-mask-image: url("media/tear-a.svg"); }
 .sheet-b .fringe { mask-image: url("media/fringe-b.svg"); -webkit-mask-image: url("media/fringe-b.svg"); }
