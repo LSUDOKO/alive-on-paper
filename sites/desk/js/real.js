@@ -109,16 +109,57 @@ export class RealRules {
     this.renderProgress();
   }
 
+  /** Start one organisation again from a single fact, dropping its earlier dates. */
+  replace(id, entry) {
+    delete this.entries[id];
+    this.mark(id, entry);
+  }
+
+  /** Put a saved copy back. Only dates for organisations on this page are kept. */
+  restore(text) {
+    const saved = JSON.parse(text);
+    const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+    this.entries = {};
+    for (const [id, entry] of Object.entries(saved?.entries || {})) {
+      if (this.byId[id] && entry && typeof entry === "object") {
+        this.entries[id] = Object.fromEntries(["sentOn", "correctedOn", "heldOn", "wentBackOn"].filter(key => isDate(entry[key])).map(key => [key, entry[key]]));
+      }
+    }
+    try {
+      localStorage.setItem(TRACK_KEY, JSON.stringify(this.entries));
+    } catch {
+      // Without storage the dates last until the tab closes.
+    }
+    this.renderProgress();
+  }
+
   renderProgress() {
     const today = todayIso();
     const corrected = this.order.filter(item => this.entries[item.id]?.correctedOn).length;
+    const held = this.order.filter(item => progressOf(this.entries[item.id], today).stage === "held").length;
     const dates = this.order.map(item => progressOf(this.entries[item.id], today)).map(state => state.recheckOn || state.chaseOn).filter(Boolean).sort();
     const headline = document.getElementById("real-progress");
-    headline.hidden = !Object.keys(this.entries).length;
     headline.replaceChildren(
-      el("b", `${corrected} of ${this.order.length} corrected.`),
-      dates.length ? ` Next date to look again: ${longDate(dates[0])}. ` : " ",
+      el("b", `${corrected} of ${this.order.length} corrected${held ? `, ${held} checked again` : ""}.`),
+      dates.length ? ` Next date to look again: ${longDate(dates[0])}. ` : " Mark each step as you do it. The dates stay in this browser. ",
     );
+    const save = el("a", "Save a copy", "link-button");
+    save.download = "alive-on-paper-my-progress.json";
+    save.href = `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ app: "alive-on-paper", savedOn: today, entries: this.entries }, null, 2))}`;
+    const open = el("label", "Open a copy", "link-button");
+    const file = el("input");
+    file.type = "file";
+    file.accept = "application/json,.json";
+    file.className = "visually-hidden";
+    file.addEventListener("change", async () => {
+      try {
+        this.restore(await file.files[0].text());
+      } catch {
+        headline.append(el("span", " That file is not a saved copy from this page.", "track-words"));
+      }
+    });
+    open.append(file);
+    headline.append(save, " · ", open, " · ");
     const forget = el("button", "Forget my progress", "link-button");
     forget.type = "button";
     forget.addEventListener("click", () => {
@@ -145,8 +186,14 @@ export class RealRules {
     };
     const waits = waitingOn(item, this.entries).map(id => this.byId[id]?.name).filter(Boolean);
     const parts = [];
-    if (state.stage === "todo") {
-      parts.push(el("span", waits.length ? `Wait: ${waits.join(" and ")} must be corrected first.` : "Nothing sent yet.", "track-words"));
+    if (state.stage === "held") {
+      parts.push(el("span", `Corrected on ${longDate(state.since)}, and still correct when you looked again on ${longDate(state.heldOn)}. Done.`, "track-words"));
+      parts.push(button("Undo", () => this.mark(item.id, { heldOn: undefined })));
+    } else if (state.stage === "todo") {
+      const words = state.wentBackOn
+        ? `It went back to deceased on ${longDate(state.wentBackOn)}. Ask who sent them the old file, correct that organisation, then send this again.`
+        : waits.length ? `Wait: ${waits.join(" and ")} must be corrected first.` : "Nothing sent yet.";
+      parts.push(el("span", words, "track-words"));
       parts.push(button("I sent this today", () => this.mark(item.id, { sentOn: today })));
     } else if (state.stage === "sent") {
       parts.push(el("span", `Sent on ${longDate(state.since)}. ${state.due ? "No answer in 30 days: write or call again." : `No answer by ${longDate(state.chaseOn)}? Write or call again.`}`, "track-words"));
@@ -156,7 +203,12 @@ export class RealRules {
       const reminder = el("a", "Add the re-check to my calendar", "chip");
       reminder.download = `recheck-${item.id}.ics`;
       reminder.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(calendarFor(`Check ${item.name} again`, state.recheckOn, `Ask ${item.name} what it records about you today. A record corrected once can go back to deceased when an old file is loaded again.`))}`;
-      parts.push(reminder, button("Undo", () => this.mark(item.id, { correctedOn: undefined })));
+      parts.push(
+        button("I looked again: still correct", () => this.mark(item.id, { heldOn: today })),
+        button("It went back to deceased", () => this.replace(item.id, { wentBackOn: today })),
+        reminder,
+        button("Undo", () => this.mark(item.id, { correctedOn: undefined })),
+      );
     }
     box.dataset.due = String(Boolean(state.due));
     box.replaceChildren(...parts);

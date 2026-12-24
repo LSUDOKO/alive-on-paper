@@ -10,6 +10,13 @@ test("a real case moves from nothing sent, to waiting, to corrected with a re-ch
   assert.equal(progressOf({ correctedOn: "2027-01-28" }, "2027-03-01").due, true);
 });
 
+test("a re-check ends one of two ways: the correction held, or the record went back", () => {
+  assert.deepEqual(progressOf({ correctedOn: "2027-01-28", heldOn: "2027-03-01" }, "2027-06-01"), { stage: "held", since: "2027-01-28", heldOn: "2027-03-01" });
+  assert.deepEqual(progressOf({ wentBackOn: "2027-03-01" }, "2027-03-02"), { stage: "todo", wentBackOn: "2027-03-01" });
+  // Corrected a second time after going back: the old "held" date no longer counts.
+  assert.equal(progressOf({ correctedOn: "2027-04-01", heldOn: "2027-03-01" }, "2027-04-02").stage, "corrected");
+});
+
 test("dates cross a month and a year end", () => {
   assert.equal(addDays("2026-12-25", 30), "2027-01-24");
 });

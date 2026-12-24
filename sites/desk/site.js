@@ -156,6 +156,13 @@ export class AssistantMount {
     const decision = await answer;
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
+    // A yes means an organisation may have changed its record, so the board is read again
+    // after this turn. A no means the page contacts nobody.
+    if (decision === "allow" || decision === "always") {
+      App.page.partnerAllowed = true;
+      // "Always" is asked once and then never again, so it has to be remembered here.
+      App.page.partnerAlways ||= decision === "always";
+    }
     return decision;
   }
 

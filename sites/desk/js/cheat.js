@@ -1,5 +1,7 @@
-// "Try to cheat it": each card makes a real attempt against the live sample sites and
-// shows the organisation's own answer.
+// "Try to cheat it": each card builds a real bad notice and asks the live sample site's own
+// server whether it would accept it. The server answers with the same check it runs before
+// accepting (Institution.verify), and changes nothing. The refusal of the write itself is
+// tested on the server in tests/institution.test.mjs.
 import { generateKeyPair, issueNotice, fromBase64Url, toBase64Url } from "./correction-notice.js";
 import { CaseDesk } from "./case.js";
 import { el } from "./ui.js";

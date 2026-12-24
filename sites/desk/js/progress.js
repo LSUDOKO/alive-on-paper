@@ -19,9 +19,12 @@ export function addDays(isoDate, days) {
  *
  * @param {{sentOn?: string, correctedOn?: string}|undefined} entry What the person recorded.
  * @param {string} today Today's ISO date.
- * @returns {{stage: "todo"}|{stage: "sent", since: string, chaseOn: string, due: boolean}|{stage: "corrected", since: string, recheckOn: string, due: boolean}}
+ * @returns {{stage: "todo", wentBackOn?: string}|{stage: "sent", since: string, chaseOn: string, due: boolean}|{stage: "corrected", since: string, recheckOn: string, due: boolean}|{stage: "held", since: string, heldOn: string}}
  */
 export function progressOf(entry, today) {
+  if (entry?.correctedOn && entry.heldOn >= entry.correctedOn) {
+    return { stage: "held", since: entry.correctedOn, heldOn: entry.heldOn };
+  }
   if (entry?.correctedOn) {
     const recheckOn = addDays(entry.correctedOn, RECHECK_DAYS);
     return { stage: "corrected", since: entry.correctedOn, recheckOn, due: today >= recheckOn };
@@ -30,7 +33,7 @@ export function progressOf(entry, today) {
     const chaseOn = addDays(entry.sentOn, CHASE_DAYS);
     return { stage: "sent", since: entry.sentOn, chaseOn, due: today >= chaseOn };
   }
-  return { stage: "todo" };
+  return entry?.wentBackOn ? { stage: "todo", wentBackOn: entry.wentBackOn } : { stage: "todo" };
 }
 
 /** The organisations that must be corrected first and are not yet. */
