@@ -8,6 +8,8 @@
 //
 //   node scripts/serve.mjs &        (after npm run build)
 //   node tests/e2e/assistant.e2e.mjs [--headed]
+// Against the live sites: DESK_ORIGIN=https://alive-on-paper.pages.dev
+//   RECORDS_ORIGIN=https://calderbrook-records.pages.dev node tests/e2e/assistant.e2e.mjs
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { chromium } from "playwright-core";
@@ -64,7 +66,7 @@ function decide(body) {
 }
 
 const model = createServer((request, response) => {
-  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, OPTIONS" };
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-private-network": "true" };
   if (request.method === "OPTIONS") {
     response.writeHead(204, cors).end();
     return;
@@ -87,6 +89,8 @@ const router = `http://127.0.0.1:${model.address().port}/v1`;
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: !process.argv.includes("--headed") });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+// A live https page may call a model on this computer only with the visitor's permission.
+await context.grantPermissions(["local-network-access"]).catch(() => {});
 const page = await context.newPage();
 
 // When an organisation's assistant opens its own window, the visitor completes it there.
