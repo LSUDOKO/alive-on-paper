@@ -166,7 +166,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = { ...await measure({ cases: CASES, seed: SEED }), generatedOn: new Date().toISOString().slice(0, 10) };
   result.spread = { seeds: SPREAD_SEEDS, wrongLeft: await spread(CASES) };
   const range = id => `${result.spread.wrongLeft[id].least} to ${result.spread.wrongLeft[id].most}`;
-  result.note = `${NOTE} The two letter rows depend on a random order per case: over ${SPREAD_SEEDS.length} other random draws they ranged from ${range("letters")} and from ${range("retry")}, and Alive on Paper from ${range("alive")}.`;
+  result.note = `${NOTE} The two letter rows depend on a random order per case: over ${SPREAD_SEEDS.length} other random draws they ranged from ${range("letters")} and from ${range("retry")}, and Alive on Paper left ${result.spread.wrongLeft.alive.most === 0 ? "none wrong every time" : `from ${range("alive")}`}.`;
   await writeFile(new URL("../docs/measured.json", import.meta.url), `${JSON.stringify(result, null, 2)}\n`);
   console.log(`Wrong records left after a month, out of ${result.records}:`);
   console.table(result.arms.map(({ name, wrongLeft, relapses, refusals }) => ({ name, wrongLeft, relapses, refusals })));

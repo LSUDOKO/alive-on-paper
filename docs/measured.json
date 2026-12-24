@@ -36,7 +36,7 @@
       "refusals": 0
     }
   ],
-  "note": "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records. The two letter rows depend on a random order per case: over 12 other random draws they ranged from 22 to 39 and from 11 to 20, and Alive on Paper from 0 to 0.",
+  "note": "This is a simulation on five made-up sample organisations with their sample rules, not data about real offices. It only tests whether working in the right order and checking again leaves fewer wrong records. The two letter rows depend on a random order per case: over 12 other random draws they ranged from 22 to 39 and from 11 to 20, and Alive on Paper left none wrong every time.",
   "generatedOn": "2026-12-24",
   "spread": {
     "seeds": [
