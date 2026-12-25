@@ -21,7 +21,7 @@ The five sample organisations, each its own agentic website on its own address:
 - https://trianon-credit.pages.dev
 - https://windrose-pension.pages.dev
 
-Screenshots for the gallery are in `docs/screenshots/`.
+Screenshots for the gallery are in `docs/proof/`.
 
 ## Short description (one paragraph)
 
