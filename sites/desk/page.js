@@ -160,6 +160,11 @@ export class Page {
       if (what === "case") {
         this.pushPrivate();
       }
+      // A notice signed after the visitor pressed the page's own button. Nothing is removed here:
+      // the chat may hold a notice this page has not taken over yet.
+      if (what === "notices" && this.engine?.slyData) {
+        Object.assign(this.engine.slyData, this.slyData());
+      }
     });
     this.pushPrivate();
   }
