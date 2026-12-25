@@ -27,6 +27,12 @@ function ago(time) {
 }
 
 export class DeskUi {
+  /** How long after a refusal the Allow button still waits for the assistant. */
+  static AFTER_NO_MS = 60_000;
+
+  /** How long the first reads wait for a turn to start, when one may be about to. */
+  static HOLD_MS = 6000;
+
   /**
    * @param {object} options
    * @param {import("./case.js").CaseDesk} options.desk The case.
@@ -88,9 +94,21 @@ export class DeskUi {
     // While the assistant is mid-turn it may be about to ask before it contacts an
     // organisation. The first reads wait for that turn to end, and do not start at all if
     // the visitor says no in it. Otherwise a read already on its way would arrive after the no.
-    if (this.desk.turnActive) {
+    // The same holds just after the visitor refused something the assistant asked: a turn
+    // may be about to start. If none does, the reads start after a short wait.
+    const justRefused = Date.now() - (this.desk.refusedAt || 0) < DeskUi.AFTER_NO_MS;
+    if (this.desk.turnActive || justRefused) {
       this.desk.readsOwed = true;
       this.render();
+      this.say("Reading your records as soon as the assistant has finished.");
+      if (!this.desk.turnActive) {
+        setTimeout(() => {
+          if (this.desk.readsOwed && !this.desk.turnActive) {
+            this.say("");
+            this.run(() => this.desk.checkAll());
+          }
+        }, DeskUi.HOLD_MS);
+      }
       return;
     }
     await this.run(() => this.desk.checkAll());

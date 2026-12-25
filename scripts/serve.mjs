@@ -113,7 +113,9 @@ export async function startSites({ target = "local", only = null, quiet = false 
     // "localhost" may resolve to either loopback address, so listen on both.
     const hosts = origin.hostname === "localhost" ? ["127.0.0.1", "::1"] : [origin.hostname];
     for (const host of hosts) {
-      const server = createServer(handler);
+      // SERVE_DELAY_MS answers every request late, to try the sites on a slow connection.
+      const late = Number(process.env.SERVE_DELAY_MS) || 0;
+      const server = createServer(late ? (request, response) => setTimeout(handler, late, request, response) : handler);
       await new Promise((resolve, reject) => server.once("error", reject).listen(Number(origin.port), host, resolve));
       servers.push(server);
     }

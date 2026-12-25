@@ -73,7 +73,7 @@ Page check: https://calderbrook-records.pages.dev/ (Chrome/158.0.8127.88, data-a
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 6 model requests for api.otari.ai with the instructions of records_office_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the page's data-agent-check marks.
-          INFO: The check typed its key in the field marked data-agent-check="key", as a visitor would.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
 INFO    P2 page.model: A real model accepts the page's request (§3, §6)
           The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)

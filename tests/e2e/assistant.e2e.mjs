@@ -249,7 +249,27 @@ try {
   await page.waitForTimeout(9000);
   assert.deepEqual(partnerReads, [], "after the no, the page read nothing by itself");
 
-  // 7. Nothing private was in any request to the model: not the case reference, not the
+  // 7. Just after a no, the Allow button waits for the assistant too. A new case, no
+  // permission yet, and the visitor has just refused something: pressing Allow reads
+  // nothing at once, and reads everything a few seconds later when no turn has started.
+  await page.evaluate(async () => {
+    const { App } = await import("/page.js");
+    await App.page.desk.reset();
+    App.page.desk.open();
+    App.page.desk.consent = false;
+    App.page.desk.refusedAt = Date.now();
+    App.page.ui.render();
+  });
+  partnerReads.length = 0;
+  await page.locator("#allow").click();
+  await page.waitForTimeout(3000);
+  assert.deepEqual(partnerReads, [], "right after a no, Allow waits before it reads");
+  for (let waited = 0; waited < 12000 && new Set(partnerReads).size < 5; waited += 500) {
+    await page.waitForTimeout(500);
+  }
+  assert.ok(new Set(partnerReads).size >= 5, "with no turn started, the reads go ahead");
+
+  // 8. Nothing private was in any request to the model: not the case reference, not the
   // stand-in notice, and not one of the real signed notices.
   for (const [index, request] of sent.entries()) {
     for (const token of tokens) {
