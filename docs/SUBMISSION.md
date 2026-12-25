@@ -23,9 +23,9 @@ Additional tools, description:
 > Three things we built for this project and share under Apache 2.0. (1) correction-notice:
 > one file with no dependencies that lets a site take back a fact it gave another site. A
 > notice is signed by the site that made the entry, names one record and one receiver,
-> lasts 15 minutes and works once; 18 tests. (2) institution: a template that turns one
-> entry in a config file into a complete agentic site, with its page, agent network, page
-> actions, bridge and server. Our five sample organisations are five entries. (3) A stand-in
+> lasts 15 minutes and works once; 18 tests. (2) institution: a template that builds
+> a complete agentic site from a config entry and its page texts: its page, agent network,
+> page actions, bridge and server. Our five sample organisations are built from it. (3) A stand-in
 > model server for tests: it answers the runtime's model requests by rules and records every
 > request, so a test can assert what an agentic site sent to a model.
 

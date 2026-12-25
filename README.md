@@ -35,7 +35,7 @@
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). Six agentic websites on six addresses: the main site and five sample organisations, each with its own records, rules, server and assistant. The organisers' browser runtime runs every agent network, unchanged. **No AI model decides a status, checks a signature or changes a record.**
 
 <p align="center">
-  <img src="docs/media/corrected-in-order.gif" alt="Recording of the live site: five records go from deceased to alive, one organisation at a time, and are still alive a month later" width="820"><br>
+  <img src="docs/media/corrected-in-order.gif" alt="Recording of the live site: five records are corrected, one organisation at a time, and still agree a month later" width="820"><br>
   <sub><b>A whole case on the live sites, at five times the speed.</b> Each record is corrected by the organisation that owns it.</sub>
 </p>
 
@@ -63,11 +63,11 @@ The five organisations are made up. So is Wendell Arkwright, the person in the s
 
 ## In one minute
 
-**The problem.** US Social Security posted **12,504 deaths in one year that it then found were wrong**, by its own figure in the [Inspector General's report](https://oig.ssa.gov/~assets/uploads/032311.pdf). The same report counts **24,219 people on benefits** with at least one wrong death record from 2020 through 2024. A clerk types one wrong digit. The bank freezes the account, the health plan ends the cover, the pension stops and the credit file closes. Each organisation copied the error from the one before it, and none of them checked with the person.
+**The problem.** US Social Security posted **12,504 deaths in one year that it then found were wrong**, by its own figure in the [Inspector General's report](https://oig.ssa.gov/~assets/uploads/032311.pdf). The same report counts **24,219 people on benefits** with at least one wrong death record from 2020 through 2024. A clerk types one wrong digit. The bank freezes the account, the health plan ends the cover, the pension stops and the credit file is marked deceased. Each organisation copied the error from another, and none of them checked with the person.
 
 Correcting the source does not correct the copies. The person carries letters from counter to counter for months, and a record fixed today can go back to *deceased* next month when an old file is loaded again.
 
-**What Alive on Paper does.** It reads what each organisation records, on that organisation's own address. It finds the office that made the error, works out the order of work, has each organisation correct its own record in its own window, and reads every record again after each review and after a month.
+**What Alive on Paper does.** It reads what each organisation records, on that organisation's own address. It finds the office that made the error, works out the order of work, has each organisation correct its own record in its own window, and reads every record again after each review and after a month. In the sample case the month is simulated: a button moves each sample organisation's clock forward.
 
 | Claim | Measured result | Check it |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Correcting the source does not correct the copies. The person carries letters fr
 | A stolen or forged notice is useless | Six attacks run from the page against the live sample sites. All six are refused by the organisation's own server | [Try to cheat it](#try-to-cheat-it) |
 | A whole case works on the live sites | A browser test takes five records from deceased to alive, checks them a month later, and runs the six attacks | `npm run test:e2e`, [recording](docs/media/corrected-in-order.gif) |
 | No model sees the case reference or a notice | A test drives the assistants with a scripted model and reads all 18 model requests of the run. None contains the case reference, a notice or a signature | `npm run test:assistant` |
-| The code is tested | 52 of 52 unit tests pass, on every push | [tests/](tests/), [CI](.github/workflows/ci.yml) |
+| The code is tested | 52 of 52 unit tests pass, on every pull request and every push to `main` | [tests/](tests/), [CI](.github/workflows/ci.yml) |
 | You can try it now | No account and no key are needed for the whole case | [Live site](https://alive-on-paper.pages.dev) |
 
 ## For judges: start here
@@ -87,7 +87,7 @@ Two minutes, no account, no key.
 2. Five cards show what each organisation records. All five say *deceased*. **Who told whom** shows how the error travelled.
 3. Press the one button in the card titled **Today, do this one thing**. The records office opens in its own window. Press **Fill in the sample person's details** there, then submit.
 4. Keep pressing the one button. Each change happens in the window of the organisation that owns the record.
-5. When every card says *alive*, press **Let a month pass, then check again**.
+5. When the page says **Every record agrees: you are alive**, press **Let a month pass, then check again**.
 6. Scroll to **Try to cheat it** and press any of the six buttons.
 
 To talk to the assistant, open **Ask in your own words**, add your own model key in the AI model settings, and ask "What do my records say right now, and what should I do first?". The key stays in your browser.
@@ -117,7 +117,7 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 | An interface to talk to the agent network | **Ask in your own words** on the main site and **Ask us** on each organisation's site |
 | An interface to choose a model and a key | The AI model settings in each assistant. The key stays in the browser and goes only to the model provider (check `P6` passes) |
 | The network acts on the website | 7 page actions on the main site and 3 on each organisation's site. The one action that cannot be undone asks first (checks `P3`, `P4`) |
-| It works with other agentic websites | The main site's network calls five partner networks on five other addresses. The page asks before each contact, and a "no" sends nothing (check `P5`) |
+| It works with other agentic websites | The main site's network calls five partner networks on five other addresses. The page asks before it first contacts the organisations and before an assistant calls another one, unless the visitor chose to always allow it. A "no" sends nothing (check `P5`) |
 | A tool shared with the community (optional) | [`packages/correction-notice`](packages/correction-notice/), the [`institution/`](institution/) site template and a stand-in model server for tests. See [Built to be reused](#built-to-be-reused) |
 
 ## The four judging criteria
@@ -128,14 +128,14 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 - **Code decides, agents explain.** The planner, the trace, every status and every signature check are plain code with tests. The agents read the board, explain the next step, read a pasted letter and ask another organisation's assistant.
 - **Private context for anything sensitive.** The case reference and the notices travel as `sly_data` with named fields. A test reads every model request of a run to prove no model saw them.
 - **A real signature scheme.** Notices are compact JWS, ES256 on P-256, made with Web Crypto. Keys are published at `/.well-known/correction-notice-keys.json`. Single use is enforced by one atomic write on the receiver's server.
-- **One database per organisation.** Six Cloudflare Pages projects and five D1 databases. No site can write another site's record.
+- **One database per organisation.** Six Cloudflare Pages projects and five D1 databases. No site can change another site's record; the only calls across sites that write anything are the sample controls that reset a case and move its clock.
 
 ### Design
 
 - **One thing to do today.** A months-long errand becomes a single card with a single button.
 - **Status has a word, not only a colour.** *Deceased*, *corrected*, *under review*, *alive*. "Accepted" is never shown as "alive".
 - **Changes happen where the record lives.** Each organisation opens its own window with its own name, its own identity check and a clear way to cancel.
-- **The page shows its own traffic.** "What left this page" lists every contact with another site.
+- **The page shows its own traffic.** "What left this page" lists the page's reads, changes and notices.
 - **One look across six sites.** Ink, cobalt and stamp red; Outfit, Instrument Serif and JetBrains Mono; motion that respects the reduced-motion setting.
 
 ### Potential impact
@@ -154,7 +154,7 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 
 ## A whole case, step by step
 
-Every picture below is from one run on the live sites. The script that took them is [`scripts/proof.mjs`](scripts/proof.mjs).
+The pictures below are from runs of the sample case on the live sites. [`scripts/proof.mjs`](scripts/proof.mjs) takes them, and [`scripts/proof-gifs.sh`](scripts/proof-gifs.sh) cuts the recordings from a second run.
 
 <table>
 <tr>
@@ -167,18 +167,18 @@ Every picture below is from one run on the live sites. The script that took them
 </tr>
 <tr>
 <td><img src="docs/proof/05-today-one-thing.jpg" alt="Today, do this one thing"><br><sub><b>5. One thing to do today.</b> Code works out the order. The source goes first.</sub></td>
-<td><img src="docs/media/records-office-window.gif" alt="The records office's own window" width="360"><br><sub><b>6. The records office's own window.</b> Its own identity check. The main site never sees these details.</sub></td>
+<td><img src="docs/media/records-office-window.gif" alt="The records office's own window" width="360"><br><sub><b>6. The records office's own window.</b> Its own identity check. The main site never receives what you type there.</sub></td>
 </tr>
 <tr>
 <td><img src="docs/proof/10-notices-issued.jpg" alt="Notices issued"><br><sub><b>7. Signed notices.</b> One for each organisation that copied the error. Each lasts 15 minutes and works once.</sub></td>
 <td><img src="docs/proof/12-under-review.jpg" alt="Under review"><br><sub><b>8. Accepted is not alive.</b> The bank has accepted its notice and started its own review. The card says <i>under review</i>.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/proof/13-all-alive.jpg" alt="All five records say alive"><br><sub><b>9. Every record agrees.</b> Five of five say <i>alive</i>.</sub></td>
-<td><img src="docs/proof/14-month-later.jpg" alt="A month later, still alive"><br><sub><b>10. A month later.</b> The monthly files have arrived, and every record still says <i>alive</i>.</sub></td>
+<td><img src="docs/proof/13-all-alive.jpg" alt="All five records say alive"><br><sub><b>9. Every record agrees.</b> Four say <i>alive</i>, and the records office, which made the error, says <i>corrected</i>.</sub></td>
+<td><img src="docs/proof/14-month-later.jpg" alt="A month later, still alive"><br><sub><b>10. A month later.</b> The sample clock has moved a month, the monthly files have arrived, and every record still agrees.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/proof/16-what-left-this-page.jpg" alt="What left this page"><br><sub><b>11. What left this page.</b> Every contact with another site, newest first.</sub></td>
+<td><img src="docs/proof/16-what-left-this-page.jpg" alt="What left this page"><br><sub><b>11. What left this page.</b> The page's reads, changes and notices, newest first.</sub></td>
 <td><img src="docs/proof/22-assistant.jpg" alt="The assistant and its settings"><br><sub><b>12. Ask in your own words.</b> The organisers' runtime, with the partner networks listed beside the chat.</sub></td>
 </tr>
 </table>
@@ -206,7 +206,7 @@ The sample credit bureau loads the bank's file every month, so a credit file cor
 </tr>
 </table>
 
-All five are built from one template. A sixth organisation is one more entry in [`sites.config.json`](sites.config.json) and `npm run build`.
+All five are built from one template. Each is an entry in [`sites.config.json`](sites.config.json), with its page texts in [`scripts/build.mjs`](scripts/build.mjs) and its place in the "Who told whom" drawing.
 
 ## Architecture
 
@@ -297,9 +297,9 @@ The main site has six buttons that attack the correction notice against the live
 | Use a notice twice | "This notice was already used once." |
 | Revive someone whose death a physician certified | "This death was registered from a physician's certificate. There is no clerical error to correct, so no correction notice can be issued." |
 
-Each button builds the bad notice in your browser and asks the organisation's own server about it. The server runs the same check it runs before it accepts a notice, answers in its own words, and changes nothing. The refusal of the change itself is tested on the server in [`tests/institution.test.mjs`](tests/institution.test.mjs), including three simultaneous uses of one notice and a change posted from another site's page.
+Three buttons build a bad notice in your browser, two misuse a genuine one, and one asks about a death a physician certified. Each asks the organisation's own server. The server runs the same check it runs before it accepts a notice, answers in its own words, and changes nothing. The refusal of the change itself is tested on the server in [`tests/institution.test.mjs`](tests/institution.test.mjs), including three simultaneous uses of one notice and a change posted from another site's page.
 
-<p align="center"><img src="docs/proof/17-cheat-lab.jpg" alt="All six attacks refused" width="820"></p>
+<p align="center"><img src="docs/proof/17-cheat-lab.jpg" alt="All six attacks refused" width="820"><br><sub>A frame of the recording above, after the sixth answer arrived.</sub></p>
 
 ## Measured
 
@@ -348,8 +348,8 @@ A real case takes weeks, so the section also keeps your place. For each organisa
 Three parts of this repository are meant for other people's projects:
 
 - **[`packages/correction-notice`](packages/correction-notice/)**: the notice format and its checks, in one file with its own README. Any site that passes facts to another site can use it to take one back.
-- **[`institution/`](institution/)**: a template that turns one entry in `sites.config.json` into a complete agentic site for an organisation: its page, its agent network, its page actions, its bridge and its server.
-- **[`tests/e2e/assistant.e2e.mjs`](tests/e2e/assistant.e2e.mjs)**: the first sixty lines are a stand-in model server. It answers the runtime's model requests by rules in place of a real model and records every request, so a test can assert what a model was sent. To use it on another site built on the organisers' runtime, keep the server and write your own rules.
+- **[`institution/`](institution/)**: a template that builds a complete agentic site for an organisation from its entry in `sites.config.json` and its page texts: its page, its agent network, its page actions, its bridge and its server.
+- **[`tests/e2e/assistant.e2e.mjs`](tests/e2e/assistant.e2e.mjs)**: lines 26 to 101 are a stand-in model server. It answers the runtime's model requests by rules in place of a real model and records every request, so a test can assert what a model was sent. To use it on another site built on the organisers' runtime, keep the server and write your own rules.
 
 ## Run it yourself
 
@@ -366,15 +366,15 @@ npm run measure        # the comparison in the Measured section
 
 Open http://127.0.0.1:8080.
 
-To deploy your own copy to Cloudflare Pages, with one D1 database per organisation: `node scripts/deploy.mjs`.
+To deploy your own copy: create your own Cloudflare Pages projects and D1 databases, put their names and ids in `sites.config.json`, then run `node scripts/deploy.mjs --setup` once. `--setup` creates each database's table and the records office's signing key.
 
 ## Checks
 
 | Check | Result | How to run it |
 | --- | --- | --- |
 | Unit tests | 52 pass, 0 fail | `npm test` |
-| A whole case in a browser, on the live sites | Passes: five records to alive, still alive a month later, six attacks refused | `DESK_ORIGIN=https://alive-on-paper.pages.dev npm run test:e2e` |
-| The assistants with a scripted model, on the live sites | Passes: 18 model requests, none with the case reference or a notice | `npm run test:assistant` with `DESK_ORIGIN`, `RECORDS_ORIGIN` and `BANK_ORIGIN` set to the live addresses |
+| A whole case in a browser | Passes locally, and passed on the live sites after the last deploy: five records corrected, still agreeing a month later, six attacks refused | `DESK_ORIGIN=https://alive-on-paper.pages.dev npm run test:e2e` |
+| The assistants with a scripted model | Passes locally with 18 model requests, none with the case reference or a notice. The same test passed on the live sites after the last deploy; that run's output was not saved | `npm run test:assistant` with `DESK_ORIGIN`, `RECORDS_ORIGIN` and `BANK_ORIGIN` set to the live addresses |
 | The organisers' Stage 1 check | Passes on six of six live sites, 0 warnings | `node conformance/check_site.mjs <url>` in the organisers' repository; outputs in [docs/conformance](docs/conformance/) |
 
 ## Files
@@ -401,7 +401,8 @@ To deploy your own copy to Cloudflare Pages, with one D1 database per organisati
 - **The assistant has not been run with a real model by us.** The organisers' check and our own tests drive it with a scripted model. With your own key it calls the provider you choose.
 - **The measured comparison is a simulation** on our own sample rules.
 - **The real-rules section covers the United States only**, and rules change.
-- Sample records are kept for seven days.
+- **In the sample case a month is simulated.** The button moves each sample organisation's clock forward.
+- Sample records are ignored after seven days.
 
 ## Credits and licence
 

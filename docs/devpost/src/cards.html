@@ -109,7 +109,7 @@ pre b { color: var(--paper); font-weight: 600; } pre i { color: var(--dim); font
   </svg>
   <div class="label" style="left:596px; top:244px; width:284px"><b class="blue">READ</b> each record through the organisation's hidden bridge frame. Sends the case reference only.</div>
   <div class="label" style="left:596px; top:404px; width:284px"><b class="blue">CHANGE</b> only in the organisation's own window. The visitor confirms there.</div>
-  <div class="label" style="left:596px; top:544px; width:284px"><b class="blue">ASK</b> assistant to assistant, on the partner's own address, after the visitor agrees to each contact.</div>
+  <div class="label" style="left:596px; top:544px; width:284px"><b class="blue">ASK</b> assistant to assistant, on the partner's own address, after the visitor agrees.</div>
   <div class="label" style="left:596px; top:716px; width:284px; border-color:rgba(255,90,95,.6)"><b class="red">NOTICE</b> signed by the records office: one record, one receiver, 15 minutes, works once.</div>
 </section>
 
@@ -123,7 +123,7 @@ pre b { color: var(--paper); font-weight: 600; } pre i { color: var(--dim); font
     <tr><td>An interface to talk to the agent network</td><td>“Ask in your own words” on the main site, and “Ask us” on each organisation's site</td><td class="ok">6 of 6</td></tr>
     <tr><td>An interface to choose a model and a key</td><td>AI model settings in the assistant. The key stays in the browser and goes only to the model provider</td><td class="ok">P6 pass</td></tr>
     <tr><td>The network acts on the website</td><td>7 page actions on the main site and 3 on each organisation's site. A change that cannot be undone asks first</td><td class="ok">P3, P4 pass</td></tr>
-    <tr><td>It works with other agentic websites</td><td>The main site calls five partner networks on five other addresses. The page asks before each contact, and a “no” sends nothing</td><td class="ok">P5 pass</td></tr>
+    <tr><td>It works with other agentic websites</td><td>The main site calls five partner networks on five other addresses. The page asks before the first contact and before an assistant calls another. A “no” sends nothing</td><td class="ok">P5 pass</td></tr>
   </table>
   <div class="box" style="left:64px; right:64px; bottom:70px; height:112px; display:flex; align-items:center; gap:28px; border-color:rgba(123,224,164,.45)">
     <div class="big" style="color:#7be0a4">6 / 6</div>
@@ -176,7 +176,7 @@ pre b { color: var(--paper); font-weight: 600; } pre i { color: var(--dim); font
       <ul style="margin-top:14px">
         <li>A random sandbox case reference.</li>
         <li>A notice, to the organisation it was written for.</li>
-        <li>The page lists every one of these messages under “What left this page”.</li>
+        <li>The page lists its reads, changes and notices under “What left this page”.</li>
       </ul>
     </div>
     <div class="card">
@@ -192,7 +192,7 @@ pre b { color: var(--paper); font-weight: 600; } pre i { color: var(--dim); font
       <ul style="margin-top:14px">
         <li>The name and address you type into a letter stay in the tab.</li>
         <li>The dates of a real case are saved in your browser only.</li>
-        <li>Identity details are typed in the organisation's own window. The main site never sees them.</li>
+        <li>Identity details are typed in the organisation's own window. The main site never receives them.</li>
       </ul>
     </div>
   </div>
