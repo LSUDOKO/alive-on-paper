@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Alive on Paper: cards for the README and the submission page</title>
+<!-- Rendered to ../*.jpg by scripts/cards.mjs. Each <section> is one picture, 1500 x 1000. -->
+<style>
+@font-face { font-family: Outfit; src: url(../../../assets/fonts/outfit-latin-wght-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: "Instrument Serif"; src: url(../../../assets/fonts/instrument-serif-latin-400-normal.woff2); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(../../../assets/fonts/instrument-serif-latin-400-italic.woff2); }
+@font-face { font-family: "JetBrains Mono"; src: url(../../../assets/fonts/jetbrains-mono-latin-wght-normal.woff2); font-weight: 100 800; }
+:root { --ink:#05060a; --ink2:#0b0d16; --cobalt:#2b50ff; --hi:#7f98ff; --pale:#c9d4ff; --stamp:#ff5a5f; --amber:#f2b04a; --paper:#f1eee6; --dim:#a9adba; --line:rgba(241,238,230,.14); }
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; font: 400 20px/1.45 Outfit, sans-serif; color: var(--paper); }
+section { position: relative; width: 1500px; height: 1000px; padding: 56px 64px; overflow: hidden;
+  background: radial-gradient(900px 520px at 88% -8%, rgba(43,80,255,.34), transparent 70%), radial-gradient(700px 420px at -6% 108%, rgba(43,80,255,.2), transparent 70%), var(--ink); }
+section::after { content: "alive on paper"; position: absolute; right: 64px; bottom: 34px; font: 600 19px Outfit; letter-spacing: .01em; color: var(--dim); }
+.kicker { font: 500 16px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--hi); margin-bottom: 14px; }
+h1 { font: 600 56px/1.06 Outfit; letter-spacing: -.02em; max-width: 1180px; }
+h1 em, .serif { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; color: var(--stamp); letter-spacing: 0; }
+.lede { margin-top: 16px; color: var(--dim); max-width: 1050px; font-size: 22px; }
+.box { position: absolute; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(20,24,44,.92), rgba(9,11,20,.92)); padding: 18px 20px; }
+.box h3 { font: 600 22px/1.2 Outfit; }
+.box p, .box li { font-size: 17px; line-height: 1.38; color: var(--pale); }
+.box ul { padding-left: 18px; margin-top: 6px; }
+.mono { font: 500 15px "JetBrains Mono"; color: var(--hi); }
+.tag { display: inline-block; font: 500 13px "JetBrains Mono"; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.red { color: var(--stamp); } .amber { color: var(--amber); } .blue { color: var(--hi); } .paper { color: var(--paper); }
+.paperbox { background: linear-gradient(180deg, #f6f3ec, #e6e1d5); color: #14161f; border-color: transparent; }
+.paperbox p, .paperbox li { color: #2a2d3a; } .paperbox .mono { color: #14237a; }
+svg.wires { position: absolute; inset: 0; width: 1500px; height: 1000px; pointer-events: none; }
+.wire { fill: none; stroke: var(--hi); stroke-width: 2.5; }
+.wire.red { stroke: var(--stamp); } .wire.dash { stroke-dasharray: 7 7; }
+.label { position: absolute; font: 500 14.5px/1.3 "JetBrains Mono"; color: var(--paper); background: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; }
+table { border-collapse: collapse; width: 100%; margin-top: 30px; }
+td, th { text-align: left; vertical-align: top; padding: 13px 16px; border-top: 1px solid var(--line); font-size: 19.5px; line-height: 1.34; }
+th { font: 500 14px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); border-top: 0; }
+td:first-child { color: var(--paper); font-weight: 500; width: 37%; }
+td:nth-child(2) { color: var(--pale); }
+td.ok { width: 92px; font: 600 15px "JetBrains Mono"; color: #7be0a4; white-space: nowrap; }
+.cols { display: grid; gap: 22px; margin-top: 34px; }
+.card { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(20,24,44,.92), rgba(9,11,20,.92)); padding: 24px 26px; }
+.card h3 { font: 600 24px/1.2 Outfit; margin-bottom: 10px; }
+.card li, .card p { font-size: 19px; line-height: 1.4; color: var(--pale); }
+.card ul { padding-left: 20px; } .card li + li { margin-top: 8px; }
+pre { font: 500 16.5px/1.55 "JetBrains Mono"; color: var(--pale); white-space: pre-wrap; }
+pre b { color: var(--paper); font-weight: 600; } pre i { color: var(--dim); font-style: normal; }
+.big { font: 600 86px/1 Outfit; letter-spacing: -.03em; }
+#notice .cols, #privacy .cols { height: 560px; } #measured .cols { height: 470px; }
+#notice .card li, #notice .card p, #privacy .card li { font-size: 22px; } #notice pre { font-size: 18.5px; }
+#privacy .card li + li, #notice .card li + li { margin-top: 14px; } #privacy .card { padding-top: 30px; }
+#measured .big { font-size: 150px; } #measured .card h3 { font-size: 27px; margin-top: 26px !important; } #measured .card p { font-size: 21px; }
+#requirements td { padding-top: 17px; padding-bottom: 17px; font-size: 21px; }
+</style>
+
+<section id="architecture">
+  <p class="kicker">Architecture</p>
+  <h1 style="font-size:50px">Six websites, six addresses. <em>Each corrects its own record.</em></h1>
+
+  <div class="box" style="left:64px; top:200px; width:500px; height:480px; border-color:rgba(127,152,255,.5)">
+    <span class="tag blue">Your browser</span>
+    <h3 style="margin-top:12px">alive-on-paper.pages.dev</h3>
+    <p class="mono" style="margin:4px 0 12px">network: alive_on_paper</p>
+    <ul>
+      <li><b class="paper">The organisers' runtime</b>, unchanged, runs the agent network in the page.</li>
+      <li><b class="paper">Agents:</b> case_desk (front), letter_reader, rules_guide. They explain, read and ask.</li>
+      <li><b class="paper">Code decides:</b> who told whom, the order of work, every status, every re-check.</li>
+      <li><b class="paper">7 page actions</b> let the agents act on this website.</li>
+      <li><b class="paper">Private context</b> carries the case reference and the notices. No model request contains them.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="left:64px; top:704px; width:500px; height:236px">
+    <span class="tag amber">Model provider you choose</span>
+    <p style="margin-top:10px">Your key stays in this browser and goes only to that provider.</p>
+    <p style="margin-top:8px">The provider gets your chat and the page's public facts. It never gets the case reference, a notice or a signature.</p>
+    <p style="margin-top:8px; color:var(--dim)">No accounts, no analytics, no script from another site.</p>
+  </div>
+
+  <div class="box paperbox" style="left:930px; top:200px; width:506px; height:168px">
+    <span class="tag red">Made the error</span>
+    <h3 style="margin-top:8px">Calderbrook Vital Records Office</h3>
+    <p class="mono">calderbrook-records.pages.dev</p>
+    <p style="margin-top:4px">Only this office may sign a correction notice.</p>
+  </div>
+  <div class="box paperbox" style="left:930px; top:400px; width:244px; height:140px"><h3>Windrose Pension</h3><p class="mono" style="font-size:13px">windrose-pension.pages.dev</p><p style="font-size:15px;margin-top:4px">copied it from the records office</p></div>
+  <div class="box paperbox" style="left:1192px; top:400px; width:244px; height:140px"><h3>Mellifera Health</h3><p class="mono" style="font-size:13px">mellifera-health.pages.dev</p><p style="font-size:15px;margin-top:4px">copied it from the records office</p></div>
+  <div class="box paperbox" style="left:930px; top:560px; width:244px; height:140px"><h3 style="font-size:20px">Harrowgate Savings</h3><p class="mono" style="font-size:13px">harrowgate-bank.pages.dev</p><p style="font-size:15px;margin-top:4px">copied it from the pension fund</p></div>
+  <div class="box paperbox" style="left:1192px; top:560px; width:244px; height:140px"><h3>Trianon Credit</h3><p class="mono" style="font-size:13px">trianon-credit.pages.dev</p><p style="font-size:15px;margin-top:4px">copied it from the bank</p></div>
+  <div class="box" style="left:930px; top:724px; width:506px; height:216px">
+    <span class="tag blue">Every organisation is its own agentic site</span>
+    <ul style="margin-top:10px">
+      <li>its own page, rules and assistant (its own agent network)</li>
+      <li>its own bridge, so its record is read on its own address</li>
+      <li>its own window, where the visitor confirms each change</li>
+      <li>its own server and its own database</li>
+    </ul>
+  </div>
+
+  <svg class="wires" viewBox="0 0 1500 1000">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7f98ff"/></marker>
+      <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a5f"/></marker>
+    </defs>
+    <path class="wire" d="M908 204 V936" stroke-linecap="round" opacity=".55"/>
+    <path class="wire" d="M564 290 H902" marker-end="url(#a)"/>
+    <path class="wire" d="M564 440 H902" marker-end="url(#a)"/>
+    <path class="wire dash" d="M564 590 H902" marker-end="url(#a)"/>
+    <path class="wire red" d="M1183 368 V396" marker-end="url(#r)"/>
+  </svg>
+  <div class="label" style="left:596px; top:244px; width:284px"><b class="blue">READ</b> each record through the organisation's hidden bridge frame. Sends the case reference only.</div>
+  <div class="label" style="left:596px; top:404px; width:284px"><b class="blue">CHANGE</b> only in the organisation's own window. The visitor confirms there.</div>
+  <div class="label" style="left:596px; top:544px; width:284px"><b class="blue">ASK</b> assistant to assistant, on the partner's own address, after the visitor agrees to each contact.</div>
+  <div class="label" style="left:596px; top:716px; width:284px; border-color:rgba(255,90,95,.6)"><b class="red">NOTICE</b> signed by the records office: one record, one receiver, 15 minutes, works once.</div>
+</section>
+
+<section id="requirements">
+  <p class="kicker">Open Agentic Web Challenge</p>
+  <h1>What the challenge asks for, <em>and where it is.</em></h1>
+  <table>
+    <tr><th>The challenge asks for</th><th>In Alive on Paper</th><th></th></tr>
+    <tr><td>A public, conforming <span class="mono">.json</span> file that describes an agent network</td><td><span class="mono">agent-manifest.json</span>, <span class="mono">alive_on_paper.network.json</span> and <span class="mono">links.json</span> on each of the six sites, readable by other sites</td><td class="ok">6 of 6</td></tr>
+    <tr><td>A runtime file that runs the network in the browser</td><td>The organisers' own runtime, unchanged, on all six sites</td><td class="ok">6 of 6</td></tr>
+    <tr><td>An interface to talk to the agent network</td><td>“Ask in your own words” on the main site, and “Ask us” on each organisation's site</td><td class="ok">6 of 6</td></tr>
+    <tr><td>An interface to choose a model and a key</td><td>AI model settings in the assistant. The key stays in the browser and goes only to the model provider</td><td class="ok">P6 pass</td></tr>
+    <tr><td>The network acts on the website</td><td>7 page actions on the main site and 3 on each organisation's site. A change that cannot be undone asks first</td><td class="ok">P3, P4 pass</td></tr>
+    <tr><td>It works with other agentic websites</td><td>The main site calls five partner networks on five other addresses. The page asks before each contact, and a “no” sends nothing</td><td class="ok">P5 pass</td></tr>
+  </table>
+  <div class="box" style="left:64px; right:64px; bottom:70px; height:112px; display:flex; align-items:center; gap:28px; border-color:rgba(123,224,164,.45)">
+    <div class="big" style="color:#7be0a4">6 / 6</div>
+    <p style="font-size:21px; color:var(--paper)">The organisers' Stage 1 check passes on all six live sites, with 0 warnings and 0 failures.<br><span style="color:var(--dim); font-size:18px">The check's real-model request was skipped: no model key was set. The output of each run is in docs/conformance.</span></p>
+  </div>
+</section>
+
+<section id="notice">
+  <p class="kicker">The correction notice</p>
+  <h1 style="font-size:50px">A website can now say: <em>“what I told you was wrong.”</em></h1>
+  <div class="cols" style="grid-template-columns: 1.05fr 1fr">
+    <div class="card">
+      <h3>What the records office signs</h3>
+<pre><i>// compact JWS, ES256 on P-256, typ correction-notice+jwt</i>
+{
+  <b>"iss"</b>: "https://calderbrook-records.pages.dev",
+  <b>"aud"</b>: "https://harrowgate-bank.pages.dev",
+  <b>"rec"</b>: <i>hash of issuer + record reference</i>,
+  <b>"corrects"</b>: "death_record",
+  <b>"finding"</b>: "entered_in_error",
+  <b>"effect"</b>: "remove_flag_for_review",
+  <b>"exp"</b>: <i>issued + 900 seconds at most</i>,
+  <b>"jti"</b>: <i>a random id, used once</i>
+}</pre>
+      <p style="margin-top:16px">One file, no dependencies. It runs in a browser, in Node 22 and in a Cloudflare Worker. 18 tests.</p>
+    </div>
+    <div class="card">
+      <h3>What a receiver checks before it acts</h3>
+      <ul>
+        <li>The signature, against keys the issuer publishes on its own address.</li>
+        <li>The issuer is the office that reported this record. A helper site cannot vouch for itself.</li>
+        <li>It was written for this receiver and this record.</li>
+        <li>It has not expired, been used, or been withdrawn.</li>
+        <li>Then the receiver runs its own identity check and its own review.</li>
+      </ul>
+      <p style="margin-top:18px; color:var(--paper)"><span class="serif" style="font-size:25px">A notice never releases money.</span> It removes the marker so the organisation's own process can run.</p>
+    </div>
+  </div>
+  <div class="box" style="left:64px; right:64px; bottom:70px; height:96px; display:flex; align-items:center">
+    <p style="font-size:20px; color:var(--paper)">Six attacks run against the live sample sites from the page: forged, self-signed, extended, re-addressed, replayed, and a death a physician certified. <b style="color:#7be0a4">All six are refused by the organisation's own server.</b></p>
+  </div>
+</section>
+
+<section id="privacy">
+  <p class="kicker">What leaves your browser</p>
+  <h1>No account. No analytics. <em>Your key never reaches us.</em></h1>
+  <div class="cols" style="grid-template-columns: 1fr 1fr 1fr">
+    <div class="card">
+      <span class="tag blue">To the five sample organisations</span>
+      <ul style="margin-top:14px">
+        <li>A random sandbox case reference.</li>
+        <li>A notice, to the organisation it was written for.</li>
+        <li>The page lists every one of these messages under “What left this page”.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag amber">To the model provider you choose</span>
+      <ul style="margin-top:14px">
+        <li>Your chat messages and the page's public facts, only if you add a key.</li>
+        <li>Your key goes to that provider and nowhere else.</li>
+        <li>Never the case reference, a notice or a signature: a test reads all 18 model requests of a run to prove it.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag red">Nowhere</span>
+      <ul style="margin-top:14px">
+        <li>The name and address you type into a letter stay in the tab.</li>
+        <li>The dates of a real case are saved in your browser only.</li>
+        <li>Identity details are typed in the organisation's own window. The main site never sees them.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box" style="left:64px; right:64px; bottom:70px; height:96px; display:flex; align-items:center">
+    <p style="font-size:20px; color:var(--paper)">No script is loaded from another site. The one library the page uses, for animation, is served from the site's own files. The five organisations and Wendell Arkwright are made up, and nothing here changes a real record.</p>
+  </div>
+</section>
+
+<section id="measured">
+  <p class="kicker">Measured</p>
+  <h1>Wrong records left after a month, <em>out of 150.</em></h1>
+  <p class="lede">Thirty simulated cases, five sample organisations each, four ways of working. Run it yourself with <span class="mono" style="font-size:19px">npm run measure</span>.</p>
+  <div class="cols" style="grid-template-columns: repeat(4, 1fr); margin-top: 44px">
+    <div class="card"><div class="big red">120</div><h3 style="margin-top:14px">Correct the source only</h3><p>The records office corrects its register and nobody else is told.</p></div>
+    <div class="card"><div class="big" style="color:#ff8f6b">26</div><h3 style="margin-top:14px">Letters, in any order</h3><p>Each organisation gets its notice once. Nobody checks again. 13 records went back.</p></div>
+    <div class="card"><div class="big amber">13</div><h3 style="margin-top:14px">Letters, and try again</h3><p>Every refusal gets one more attempt. Nobody checks a month later.</p></div>
+    <div class="card" style="border-color:rgba(123,224,164,.5)"><div class="big" style="color:#7be0a4">0</div><h3 style="margin-top:14px">Alive on Paper</h3><p>The site works out the order, waits for each review and checks again after a month.</p></div>
+  </div>
+  <div class="box" style="left:64px; right:64px; bottom:70px; height:132px; display:flex; align-items:center">
+    <p style="font-size:19px; color:var(--pale)"><b class="paper">Read this as a test of the method, not as data about real offices.</b> It is a simulation on our own five made-up organisations and their sample rules. The two letter rows depend on a random order per case: over 12 other random draws they ranged from 22 to 39 and from 11 to 20. Alive on Paper left none wrong every time.</p>
+  </div>
+</section>
