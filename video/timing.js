@@ -1,1088 +1,2504 @@
 // Written by timing.py from the narration files. Seconds.
 window.TIMING = {
- "duration": 102.46,
+ "duration": 226.12,
  "lines": [
   {
    "id": "01-hook",
-   "start": 0.7,
-   "end": 5.22,
-   "text": "Wendell Arkwright is seventy-one. Last Tuesday, his bank wrote to tell him he was dead.",
+   "start": 1.2,
+   "end": 4.198,
+   "text": "This is Wendell. He is seventy-one, and he is alive.",
    "words": [
     [
-     "Wendell",
-     0.7
-    ],
-    [
-     "Arkwright",
-     1.1
+     "This",
+     1.2
     ],
     [
      "is",
-     1.46
+     1.34
     ],
     [
-     "seventy-one.",
-     2.08
+     "Wendell.",
+     1.48
     ],
     [
-     "Last",
-     2.7
+     "He",
+     2.28
     ],
     [
-     "Tuesday,",
+     "is",
+     2.42
+    ],
+    [
+     "seventy-one,",
+     2.66
+    ],
+    [
+     "and",
      2.9
     ],
     [
-     "his",
-     3.54
-    ],
-    [
-     "bank",
-     3.6
-    ],
-    [
-     "wrote",
-     3.82
-    ],
-    [
-     "to",
-     4.0
-    ],
-    [
-     "tell",
-     4.16
-    ],
-    [
-     "him",
-     4.32
-    ],
-    [
      "he",
-     4.48
+     3.36
     ],
     [
-     "was",
-     4.6
+     "is",
+     3.46
     ],
     [
-     "dead.",
-     4.74
+     "alive.",
+     3.54
     ]
    ]
   },
   {
-   "id": "02-chain",
-   "start": 6.02,
-   "end": 11.94,
+   "id": "02-letter",
+   "start": 4.598,
+   "end": 6.495,
+   "text": "His bank just wrote to his estate.",
+   "words": [
+    [
+     "His",
+     4.598
+    ],
+    [
+     "bank",
+     4.718
+    ],
+    [
+     "just",
+     5.018
+    ],
+    [
+     "wrote",
+     5.278
+    ],
+    [
+     "to",
+     5.558
+    ],
+    [
+     "his",
+     5.758
+    ],
+    [
+     "estate.",
+     5.878
+    ]
+   ]
+  },
+  {
+   "id": "03-chain",
+   "start": 7.195,
+   "end": 13.35,
    "text": "One clerk typed one wrong digit. The pension fund copied it. Then the bank. Then the credit bureau.",
    "words": [
     [
      "One",
-     6.02
+     7.195
     ],
     [
      "clerk",
-     6.3
+     7.395
     ],
     [
      "typed",
-     6.54
+     7.675
     ],
     [
      "one",
-     6.82
+     7.995
     ],
     [
      "wrong",
-     7.16
+     8.315
     ],
     [
      "digit.",
-     7.42
+     8.575
     ],
     [
      "The",
-     8.12
+     9.375
     ],
     [
      "pension",
-     8.22
+     9.495
     ],
     [
      "fund",
-     8.46
+     9.795
     ],
     [
      "copied",
-     8.76
+     10.135
     ],
     [
      "it.",
-     9.12
+     10.555
     ],
     [
      "Then",
-     9.66
+     11.055
     ],
     [
      "the",
-     9.9
+     11.275
     ],
     [
      "bank.",
-     10.04
+     11.395
     ],
     [
      "Then",
-     10.64
+     11.995
     ],
     [
      "the",
-     10.86
+     12.335
     ],
     [
      "credit",
-     10.98
+     12.495
     ],
     [
      "bureau.",
-     11.18
+     12.695
     ]
    ]
   },
   {
-   "id": "03-line",
-   "start": 13.24,
-   "end": 16.4,
+   "id": "04-line",
+   "start": 14.05,
+   "end": 16.987,
    "text": "Death travels by itself. Being alive does not.",
    "words": [
     [
      "Death",
-     13.24
+     14.05
     ],
     [
      "travels",
-     13.58
+     14.23
     ],
     [
      "by",
-     13.96
+     14.59
     ],
     [
      "itself.",
-     14.22
+     14.89
     ],
     [
      "Being",
-     15.02
+     15.71
     ],
     [
      "alive",
-     15.22
+     15.87
     ],
     [
      "does",
-     15.54
+     16.21
     ],
     [
      "not.",
-     15.74
+     16.47
     ]
    ]
   },
   {
-   "id": "04-stat",
-   "start": 17.2,
-   "end": 22.04,
-   "text": "Social Security's own count: twelve and a half thousand wrong death entries in a single year.",
+   "id": "05-stat",
+   "start": 17.487,
+   "end": 22.217,
+   "text": "Social Security counted more than twelve thousand wrong death entries in one year.",
    "words": [
     [
      "Social",
-     17.2
+     17.487
     ],
     [
-     "Security's",
-     17.54
+     "Security",
+     17.807
     ],
     [
-     "own",
-     18.2
+     "counted",
+     18.547
     ],
     [
-     "count:",
-     18.36
+     "more",
+     19.147
+    ],
+    [
+     "than",
+     19.427
     ],
     [
      "twelve",
-     18.563
-    ],
-    [
-     "and",
-     18.767
-    ],
-    [
-     "a",
-     18.97
-    ],
-    [
-     "half",
-     19.173
+     19.747
     ],
     [
      "thousand",
-     19.377
+     20.067
     ],
     [
      "wrong",
-     19.58
+     20.387
     ],
     [
      "death",
-     20.22
+     20.607
     ],
     [
      "entries",
-     20.48
+     20.887
     ],
     [
      "in",
-     20.9
+     21.307
     ],
     [
-     "a",
-     21.18
-    ],
-    [
-     "single",
-     21.28
+     "one",
+     21.647
     ],
     [
      "year.",
-     21.48
+     21.887
     ]
    ]
   },
   {
-   "id": "05-product",
-   "start": 24.24,
-   "end": 30.56,
-   "text": "This is Alive on Paper. It reads every organisation's own record, and finds where the error began.",
+   "id": "06-product",
+   "start": 24.617,
+   "end": 28.618,
+   "text": "This is Alive on Paper, built for the Open Agentic Web Challenge.",
    "words": [
     [
      "This",
-     24.24
+     24.617
     ],
     [
      "is",
-     24.64
+     24.757
     ],
     [
      "Alive",
-     24.98
+     24.897
     ],
     [
      "on",
-     25.32
+     25.337
     ],
     [
-     "Paper.",
-     25.58
+     "Paper,",
+     25.457
     ],
     [
-     "It",
-     26.5
-    ],
-    [
-     "reads",
-     26.64
-    ],
-    [
-     "every",
-     26.88
-    ],
-    [
-     "organisation's",
-     27.43
-    ],
-    [
-     "own",
-     27.98
-    ],
-    [
-     "record,",
-     28.12
-    ],
-    [
-     "and",
-     28.44
-    ],
-    [
-     "finds",
-     29.04
-    ],
-    [
-     "where",
-     29.3
-    ],
-    [
-     "the",
-     29.56
-    ],
-    [
-     "error",
-     29.68
-    ],
-    [
-     "began.",
-     29.88
-    ]
-   ]
-  },
-  {
-   "id": "06-today",
-   "start": 31.16,
-   "end": 33.377,
-   "text": "Then it gives you one thing to do today.",
-   "words": [
-    [
-     "Then",
-     31.16
-    ],
-    [
-     "it",
-     31.56
-    ],
-    [
-     "gives",
-     31.78
-    ],
-    [
-     "you",
-     31.98
-    ],
-    [
-     "one",
-     32.12
-    ],
-    [
-     "thing",
-     32.26
-    ],
-    [
-     "to",
-     32.46
-    ],
-    [
-     "do",
-     32.62
-    ],
-    [
-     "today.",
-     32.76
-    ]
-   ]
-  },
-  {
-   "id": "07-notice",
-   "start": 35.077,
-   "end": 43.498,
-   "text": "Only the office that made the mistake can correct it. It signs a notice for one record and one receiver. It works once, and expires in fifteen minutes.",
-   "words": [
-    [
-     "Only",
-     35.077
-    ],
-    [
-     "the",
-     35.377
-    ],
-    [
-     "office",
-     35.537
-    ],
-    [
-     "that",
-     35.857
-    ],
-    [
-     "made",
-     36.157
-    ],
-    [
-     "the",
-     36.297
-    ],
-    [
-     "mistake",
-     36.417
-    ],
-    [
-     "can",
-     36.797
-    ],
-    [
-     "correct",
-     37.137
-    ],
-    [
-     "it.",
-     37.477
-    ],
-    [
-     "It",
-     38.217
-    ],
-    [
-     "signs",
-     38.357
-    ],
-    [
-     "a",
-     38.577
-    ],
-    [
-     "notice",
-     38.737
+     "built",
+     26.177
     ],
     [
      "for",
-     38.977
+     26.437
     ],
     [
-     "one",
-     39.217
+     "the",
+     26.657
     ],
     [
-     "record",
-     39.397
+     "Open",
+     27.017
     ],
     [
-     "and",
-     39.677
+     "Agentic",
+     27.377
     ],
     [
-     "one",
-     39.957
+     "Web",
+     27.737
     ],
     [
-     "receiver.",
-     40.117
-    ],
-    [
-     "It",
-     40.917
-    ],
-    [
-     "works",
-     40.977
-    ],
-    [
-     "once,",
-     41.157
-    ],
-    [
-     "and",
-     41.457
-    ],
-    [
-     "expires",
-     41.777
-    ],
-    [
-     "in",
-     42.177
-    ],
-    [
-     "fifteen",
-     42.397
-    ],
-    [
-     "minutes.",
-     42.617
+     "Challenge.",
+     27.897
     ]
    ]
   },
   {
-   "id": "08-window",
-   "start": 44.398,
-   "end": 50.038,
-   "text": "Each organisation checks that notice on its own site, in its own window, and runs its own review.",
+   "id": "07-open",
+   "start": 29.418,
+   "end": 35.104,
+   "text": "Open the case. Five organisations. Five separate websites. All of them say deceased.",
    "words": [
     [
-     "Each",
-     44.398
-    ],
-    [
-     "organisation",
-     44.728
-    ],
-    [
-     "checks",
-     45.058
-    ],
-    [
-     "that",
-     45.558
-    ],
-    [
-     "notice",
-     45.798
-    ],
-    [
-     "on",
-     46.038
-    ],
-    [
-     "its",
-     46.298
-    ],
-    [
-     "own",
-     46.438
-    ],
-    [
-     "site,",
-     46.658
-    ],
-    [
-     "in",
-     47.378
-    ],
-    [
-     "its",
-     47.518
-    ],
-    [
-     "own",
-     47.638
-    ],
-    [
-     "window,",
-     47.858
-    ],
-    [
-     "and",
-     48.638
-    ],
-    [
-     "runs",
-     48.778
-    ],
-    [
-     "its",
-     48.978
-    ],
-    [
-     "own",
-     49.158
-    ],
-    [
-     "review.",
-     49.338
-    ]
-   ]
-  },
-  {
-   "id": "09-order",
-   "start": 51.238,
-   "end": 57.118,
-   "text": "Order matters. Correct the credit bureau before the bank, and next month the bank's file marks you dead again.",
-   "words": [
-    [
-     "Order",
-     51.238
-    ],
-    [
-     "matters.",
-     51.518
-    ],
-    [
-     "Correct",
-     52.358
+     "Open",
+     29.418
     ],
     [
      "the",
-     52.658
+     29.638
     ],
     [
-     "credit",
-     52.898
+     "case.",
+     29.818
     ],
     [
-     "bureau",
-     53.098
+     "Five",
+     30.538
     ],
     [
-     "before",
-     53.358
+     "organisations.",
+     31.358
     ],
     [
-     "the",
-     53.618
+     "Five",
+     32.178
     ],
     [
-     "bank,",
-     53.798
+     "separate",
+     32.518
     ],
     [
-     "and",
-     54.338
+     "websites.",
+     32.918
     ],
     [
-     "next",
-     54.558
-    ],
-    [
-     "month",
-     54.758
-    ],
-    [
-     "the",
-     54.998
-    ],
-    [
-     "bank's",
-     55.218
-    ],
-    [
-     "file",
-     55.518
-    ],
-    [
-     "marks",
-     55.778
-    ],
-    [
-     "you",
-     56.078
-    ],
-    [
-     "dead",
-     56.238
-    ],
-    [
-     "again.",
-     56.398
-    ]
-   ]
-  },
-  {
-   "id": "10-recheck",
-   "start": 58.018,
-   "end": 60.738,
-   "text": "So the site waits. Then it checks again.",
-   "words": [
-    [
-     "So",
-     58.018
-    ],
-    [
-     "the",
-     58.258
-    ],
-    [
-     "site",
-     58.498
-    ],
-    [
-     "waits.",
-     58.718
-    ],
-    [
-     "Then",
-     59.398
-    ],
-    [
-     "it",
-     59.718
-    ],
-    [
-     "checks",
-     59.938
-    ],
-    [
-     "again.",
-     60.118
-    ]
-   ]
-  },
-  {
-   "id": "11-agents",
-   "start": 63.838,
-   "end": 71.558,
-   "text": "Every organisation runs its own assistant. Ours asks theirs. The case number and the notices travel as private context. No model ever sees them.",
-   "words": [
-    [
-     "Every",
-     63.838
-    ],
-    [
-     "organisation",
-     64.228
-    ],
-    [
-     "runs",
-     64.618
-    ],
-    [
-     "its",
-     64.998
-    ],
-    [
-     "own",
-     65.178
-    ],
-    [
-     "assistant.",
-     65.318
-    ],
-    [
-     "Ours",
-     66.118
-    ],
-    [
-     "asks",
-     66.378
-    ],
-    [
-     "theirs.",
-     66.658
-    ],
-    [
-     "The",
-     67.498
-    ],
-    [
-     "case",
-     67.578
-    ],
-    [
-     "number",
-     67.778
-    ],
-    [
-     "and",
-     68.038
-    ],
-    [
-     "the",
-     68.278
-    ],
-    [
-     "notices",
-     68.338
-    ],
-    [
-     "travel",
-     68.638
-    ],
-    [
-     "as",
-     69.038
-    ],
-    [
-     "private",
-     69.258
-    ],
-    [
-     "context.",
-     69.478
-    ],
-    [
-     "No",
-     70.258
-    ],
-    [
-     "model",
-     70.378
-    ],
-    [
-     "ever",
-     70.618
-    ],
-    [
-     "sees",
-     70.818
-    ],
-    [
-     "them.",
-     71.058
-    ]
-   ]
-  },
-  {
-   "id": "12-cheat",
-   "start": 73.058,
-   "end": 80.178,
-   "text": "A tool that revives the dead would be a gift to thieves. So try to cheat it. Forged. Replayed. Redirected. Refused.",
-   "words": [
-    [
-     "A",
-     73.058
-    ],
-    [
-     "tool",
-     73.258
-    ],
-    [
-     "that",
-     73.458
-    ],
-    [
-     "revives",
-     73.618
-    ],
-    [
-     "the",
-     73.978
-    ],
-    [
-     "dead",
-     74.098
-    ],
-    [
-     "would",
-     74.338
-    ],
-    [
-     "be",
-     74.598
-    ],
-    [
-     "a",
-     74.778
-    ],
-    [
-     "gift",
-     74.858
-    ],
-    [
-     "to",
-     75.078
-    ],
-    [
-     "thieves.",
-     75.318
-    ],
-    [
-     "So",
-     76.038
-    ],
-    [
-     "try",
-     76.238
-    ],
-    [
-     "to",
-     76.638
-    ],
-    [
-     "cheat",
-     76.758
-    ],
-    [
-     "it.",
-     76.958
-    ],
-    [
-     "Forged.",
-     77.378
-    ],
-    [
-     "Replayed.",
-     77.978
-    ],
-    [
-     "Redirected.",
-     78.638
-    ],
-    [
-     "Refused.",
-     79.438
-    ]
-   ]
-  },
-  {
-   "id": "13-measured",
-   "start": 81.578,
-   "end": 84.738,
-   "text": "In thirty simulated cases, it left zero records wrong.",
-   "words": [
-    [
-     "In",
-     81.578
-    ],
-    [
-     "thirty",
-     81.778
-    ],
-    [
-     "simulated",
-     81.978
-    ],
-    [
-     "cases,",
-     82.398
-    ],
-    [
-     "it",
-     83.098
-    ],
-    [
-     "left",
-     83.178
-    ],
-    [
-     "zero",
-     83.448
-    ],
-    [
-     "records",
-     83.718
-    ],
-    [
-     "wrong.",
-     84.118
-    ]
-   ]
-  },
-  {
-   "id": "14-real",
-   "start": 86.138,
-   "end": 92.051,
-   "text": "And for real life: the published rules of seven real offices, in their own words, with the letter to send.",
-   "words": [
-    [
-     "And",
-     86.138
-    ],
-    [
-     "for",
-     86.538
-    ],
-    [
-     "real",
-     86.658
-    ],
-    [
-     "life:",
-     86.878
-    ],
-    [
-     "the",
-     87.318
-    ],
-    [
-     "published",
-     87.398
-    ],
-    [
-     "rules",
-     87.658
+     "All",
+     33.718
     ],
     [
      "of",
-     88.018
+     33.878
     ],
     [
-     "seven",
-     88.218
+     "them",
+     33.978
     ],
     [
-     "real",
-     88.458
+     "say",
+     34.118
     ],
     [
-     "offices,",
-     88.698
-    ],
-    [
-     "in",
-     89.158
-    ],
-    [
-     "their",
-     89.638
-    ],
-    [
-     "own",
-     89.778
-    ],
-    [
-     "words,",
-     89.958
-    ],
-    [
-     "with",
-     90.378
-    ],
-    [
-     "the",
-     90.618
-    ],
-    [
-     "letter",
-     90.758
-    ],
-    [
-     "to",
-     90.918
-    ],
-    [
-     "send.",
-     91.098
+     "deceased.",
+     34.338
     ]
    ]
   },
   {
-   "id": "15-close",
-   "start": 93.991,
-   "end": 98.511,
+   "id": "08-today",
+   "start": 35.504,
+   "end": 39.565,
+   "text": "The page finds where the error began, and gives you one thing to do today.",
+   "words": [
+    [
+     "The",
+     35.504
+    ],
+    [
+     "page",
+     35.584
+    ],
+    [
+     "finds",
+     35.864
+    ],
+    [
+     "where",
+     36.284
+    ],
+    [
+     "the",
+     36.564
+    ],
+    [
+     "error",
+     36.664
+    ],
+    [
+     "began,",
+     36.944
+    ],
+    [
+     "and",
+     37.364
+    ],
+    [
+     "gives",
+     37.944
+    ],
+    [
+     "you",
+     38.144
+    ],
+    [
+     "one",
+     38.304
+    ],
+    [
+     "thing",
+     38.544
+    ],
+    [
+     "to",
+     38.764
+    ],
+    [
+     "do",
+     38.924
+    ],
+    [
+     "today.",
+     39.064
+    ]
+   ]
+  },
+  {
+   "id": "09-ask",
+   "start": 40.165,
+   "end": 48.226,
+   "text": "So ask the assistant. It cannot change anyone's record. It asks the records office's own assistant, on the office's own site.",
+   "words": [
+    [
+     "So",
+     40.165
+    ],
+    [
+     "ask",
+     40.305
+    ],
+    [
+     "the",
+     40.645
+    ],
+    [
+     "assistant.",
+     40.845
+    ],
+    [
+     "It",
+     41.845
+    ],
+    [
+     "cannot",
+     41.985
+    ],
+    [
+     "change",
+     42.245
+    ],
+    [
+     "anyone's",
+     42.665
+    ],
+    [
+     "record.",
+     43.245
+    ],
+    [
+     "It",
+     44.105
+    ],
+    [
+     "asks",
+     44.225
+    ],
+    [
+     "the",
+     44.465
+    ],
+    [
+     "records",
+     44.665
+    ],
+    [
+     "office's",
+     45.125
+    ],
+    [
+     "own",
+     45.685
+    ],
+    [
+     "assistant,",
+     45.905
+    ],
+    [
+     "on",
+     46.365
+    ],
+    [
+     "the",
+     46.885
+    ],
+    [
+     "office's",
+     47.025
+    ],
+    [
+     "own",
+     47.545
+    ],
+    [
+     "site.",
+     47.745
+    ]
+   ]
+  },
+  {
+   "id": "10-consent",
+   "start": 48.726,
+   "end": 51.755,
+   "text": "You say yes. And the office corrects its own mistake.",
+   "words": [
+    [
+     "You",
+     48.726
+    ],
+    [
+     "say",
+     48.846
+    ],
+    [
+     "yes.",
+     49.086
+    ],
+    [
+     "And",
+     49.846
+    ],
+    [
+     "the",
+     49.946
+    ],
+    [
+     "office",
+     50.046
+    ],
+    [
+     "corrects",
+     50.346
+    ],
+    [
+     "its",
+     50.846
+    ],
+    [
+     "own",
+     50.926
+    ],
+    [
+     "mistake.",
+     51.106
+    ]
+   ]
+  },
+  {
+   "id": "11-notice",
+   "start": 52.455,
+   "end": 58.166,
+   "text": "Now it signs a correction notice. One record. One receiver. Fifteen minutes. One use.",
+   "words": [
+    [
+     "Now",
+     52.455
+    ],
+    [
+     "it",
+     52.675
+    ],
+    [
+     "signs",
+     52.875
+    ],
+    [
+     "a",
+     53.095
+    ],
+    [
+     "correction",
+     53.255
+    ],
+    [
+     "notice.",
+     53.535
+    ],
+    [
+     "One",
+     54.435
+    ],
+    [
+     "record.",
+     54.675
+    ],
+    [
+     "One",
+     55.435
+    ],
+    [
+     "receiver.",
+     55.575
+    ],
+    [
+     "Fifteen",
+     56.105
+    ],
+    [
+     "minutes.",
+     56.635
+    ],
+    [
+     "One",
+     57.395
+    ],
+    [
+     "use.",
+     57.615
+    ]
+   ]
+  },
+  {
+   "id": "12-windows",
+   "start": 58.766,
+   "end": 65.59,
+   "text": "Each organisation checks the notice, checks who you are, and decides for itself. Under review. Then, alive.",
+   "words": [
+    [
+     "Each",
+     58.766
+    ],
+    [
+     "organisation",
+     59.126
+    ],
+    [
+     "checks",
+     59.486
+    ],
+    [
+     "the",
+     59.926
+    ],
+    [
+     "notice,",
+     60.166
+    ],
+    [
+     "checks",
+     60.846
+    ],
+    [
+     "who",
+     61.046
+    ],
+    [
+     "you",
+     61.226
+    ],
+    [
+     "are,",
+     61.346
+    ],
+    [
+     "and",
+     61.726
+    ],
+    [
+     "decides",
+     61.786
+    ],
+    [
+     "for",
+     62.126
+    ],
+    [
+     "itself.",
+     62.366
+    ],
+    [
+     "Under",
+     63.326
+    ],
+    [
+     "review.",
+     63.566
+    ],
+    [
+     "Then,",
+     64.406
+    ],
+    [
+     "alive.",
+     64.746
+    ]
+   ]
+  },
+  {
+   "id": "13-month",
+   "start": 66.19,
+   "end": 68.736,
+   "text": "A month later, it checks again. Still alive.",
+   "words": [
+    [
+     "A",
+     66.19
+    ],
+    [
+     "month",
+     66.27
+    ],
+    [
+     "later,",
+     66.43
+    ],
+    [
+     "it",
+     66.81
+    ],
+    [
+     "checks",
+     66.87
+    ],
+    [
+     "again.",
+     67.11
+    ],
+    [
+     "Still",
+     67.91
+    ],
+    [
+     "alive.",
+     68.03
+    ]
+   ]
+  },
+  {
+   "id": "14-forge",
+   "start": 69.636,
+   "end": 73.557,
+   "text": "Could a thief use this? We forged a notice. The other site refused it.",
+   "words": [
+    [
+     "Could",
+     69.636
+    ],
+    [
+     "a",
+     69.756
+    ],
+    [
+     "thief",
+     69.876
+    ],
+    [
+     "use",
+     70.076
+    ],
+    [
+     "this?",
+     70.356
+    ],
+    [
+     "We",
+     70.876
+    ],
+    [
+     "forged",
+     70.936
+    ],
+    [
+     "a",
+     71.236
+    ],
+    [
+     "notice.",
+     71.436
+    ],
+    [
+     "The",
+     72.176
+    ],
+    [
+     "other",
+     72.276
+    ],
+    [
+     "site",
+     72.496
+    ],
+    [
+     "refused",
+     72.796
+    ],
+    [
+     "it.",
+     73.136
+    ]
+   ]
+  },
+  {
+   "id": "15-measured",
+   "start": 74.257,
+   "end": 81.54,
+   "text": "In a simulation of a hundred and fifty records, letters and retries left thirteen wrong. Alive on Paper left none.",
+   "words": [
+    [
+     "In",
+     74.257
+    ],
+    [
+     "a",
+     74.357
+    ],
+    [
+     "simulation",
+     74.457
+    ],
+    [
+     "of",
+     74.957
+    ],
+    [
+     "a",
+     75.177
+    ],
+    [
+     "hundred",
+     75.397
+    ],
+    [
+     "and",
+     75.617
+    ],
+    [
+     "fifty",
+     75.837
+    ],
+    [
+     "records,",
+     76.057
+    ],
+    [
+     "letters",
+     77.017
+    ],
+    [
+     "and",
+     77.397
+    ],
+    [
+     "retries",
+     77.677
+    ],
+    [
+     "left",
+     78.157
+    ],
+    [
+     "thirteen",
+     78.517
+    ],
+    [
+     "wrong.",
+     78.877
+    ],
+    [
+     "Alive",
+     79.777
+    ],
+    [
+     "on",
+     80.277
+    ],
+    [
+     "Paper",
+     80.417
+    ],
+    [
+     "left",
+     80.757
+    ],
+    [
+     "none.",
+     81.077
+    ]
+   ]
+  },
+  {
+   "id": "16-map",
+   "start": 82.34,
+   "end": 91.758,
+   "text": "Underneath: six websites, each with its own assistant and its own database. Ours can only ask. Each organisation changes its own record.",
+   "words": [
+    [
+     "Underneath:",
+     82.34
+    ],
+    [
+     "six",
+     82.92
+    ],
+    [
+     "websites,",
+     83.46
+    ],
+    [
+     "each",
+     84.38
+    ],
+    [
+     "with",
+     84.62
+    ],
+    [
+     "its",
+     84.8
+    ],
+    [
+     "own",
+     84.94
+    ],
+    [
+     "assistant",
+     85.16
+    ],
+    [
+     "and",
+     85.58
+    ],
+    [
+     "its",
+     85.96
+    ],
+    [
+     "own",
+     86.1
+    ],
+    [
+     "database.",
+     86.36
+    ],
+    [
+     "Ours",
+     87.12
+    ],
+    [
+     "can",
+     87.88
+    ],
+    [
+     "only",
+     88.06
+    ],
+    [
+     "ask.",
+     88.3
+    ],
+    [
+     "Each",
+     89.22
+    ],
+    [
+     "organisation",
+     89.61
+    ],
+    [
+     "changes",
+     90.0
+    ],
+    [
+     "its",
+     90.7
+    ],
+    [
+     "own",
+     90.96
+    ],
+    [
+     "record.",
+     91.2
+    ]
+   ]
+  },
+  {
+   "id": "17-half",
+   "start": 92.358,
+   "end": 94.126,
+   "text": "So being alive can travel too.",
+   "words": [
+    [
+     "So",
+     92.358
+    ],
+    [
+     "being",
+     92.498
+    ],
+    [
+     "alive",
+     92.658
+    ],
+    [
+     "can",
+     93.058
+    ],
+    [
+     "travel",
+     93.298
+    ],
+    [
+     "too.",
+     93.618
+    ]
+   ]
+  },
+  {
+   "id": "18-asks",
+   "start": 96.726,
+   "end": 100.469,
+   "text": "Now, what the challenge asks for, piece by piece, on the live site.",
+   "words": [
+    [
+     "Now,",
+     96.726
+    ],
+    [
+     "what",
+     96.946
+    ],
+    [
+     "the",
+     97.166
+    ],
+    [
+     "challenge",
+     97.266
+    ],
+    [
+     "asks",
+     97.606
+    ],
+    [
+     "for,",
+     97.966
+    ],
+    [
+     "piece",
+     98.586
+    ],
+    [
+     "by",
+     98.806
+    ],
+    [
+     "piece,",
+     99.046
+    ],
+    [
+     "on",
+     99.366
+    ],
+    [
+     "the",
+     99.626
+    ],
+    [
+     "live",
+     99.726
+    ],
+    [
+     "site.",
+     99.966
+    ]
+   ]
+  },
+  {
+   "id": "19-files",
+   "start": 101.069,
+   "end": 108.075,
+   "text": "A public agent network. Anyone can open this file, and read every agent, every instruction, and every tool.",
+   "words": [
+    [
+     "A",
+     101.069
+    ],
+    [
+     "public",
+     101.169
+    ],
+    [
+     "agent",
+     101.449
+    ],
+    [
+     "network.",
+     101.829
+    ],
+    [
+     "Anyone",
+     102.909
+    ],
+    [
+     "can",
+     103.229
+    ],
+    [
+     "open",
+     103.529
+    ],
+    [
+     "this",
+     103.809
+    ],
+    [
+     "file,",
+     104.069
+    ],
+    [
+     "and",
+     104.409
+    ],
+    [
+     "read",
+     104.749
+    ],
+    [
+     "every",
+     104.929
+    ],
+    [
+     "agent,",
+     105.269
+    ],
+    [
+     "every",
+     106.129
+    ],
+    [
+     "instruction,",
+     106.329
+    ],
+    [
+     "and",
+     107.209
+    ],
+    [
+     "every",
+     107.289
+    ],
+    [
+     "tool.",
+     107.529
+    ]
+   ]
+  },
+  {
+   "id": "20-runtime",
+   "start": 108.675,
+   "end": 112.738,
+   "text": "A runtime in the browser. The network runs right here, in the page.",
+   "words": [
+    [
+     "A",
+     108.675
+    ],
+    [
+     "runtime",
+     108.775
+    ],
+    [
+     "in",
+     109.095
+    ],
+    [
+     "the",
+     109.495
+    ],
+    [
+     "browser.",
+     109.575
+    ],
+    [
+     "The",
+     110.535
+    ],
+    [
+     "network",
+     110.615
+    ],
+    [
+     "runs",
+     110.895
+    ],
+    [
+     "right",
+     111.235
+    ],
+    [
+     "here,",
+     111.515
+    ],
+    [
+     "in",
+     111.815
+    ],
+    [
+     "the",
+     112.095
+    ],
+    [
+     "page.",
+     112.175
+    ]
+   ]
+  },
+  {
+   "id": "21-key",
+   "start": 113.338,
+   "end": 118.222,
+   "text": "Your own model, and your own key. It goes from your browser to the provider you choose.",
+   "words": [
+    [
+     "Your",
+     113.338
+    ],
+    [
+     "own",
+     113.458
+    ],
+    [
+     "model,",
+     113.698
+    ],
+    [
+     "and",
+     114.078
+    ],
+    [
+     "your",
+     114.398
+    ],
+    [
+     "own",
+     114.538
+    ],
+    [
+     "key.",
+     114.718
+    ],
+    [
+     "It",
+     115.558
+    ],
+    [
+     "goes",
+     115.678
+    ],
+    [
+     "from",
+     115.878
+    ],
+    [
+     "your",
+     116.118
+    ],
+    [
+     "browser",
+     116.218
+    ],
+    [
+     "to",
+     116.638
+    ],
+    [
+     "the",
+     116.918
+    ],
+    [
+     "provider",
+     117.018
+    ],
+    [
+     "you",
+     117.358
+    ],
+    [
+     "choose.",
+     117.598
+    ]
+   ]
+  },
+  {
+   "id": "22-acts",
+   "start": 118.822,
+   "end": 124.281,
+   "text": "Agents that use the website. This one reads the live board, and tells you what to do first.",
+   "words": [
+    [
+     "Agents",
+     118.822
+    ],
+    [
+     "that",
+     119.162
+    ],
+    [
+     "use",
+     119.442
+    ],
+    [
+     "the",
+     119.642
+    ],
+    [
+     "website.",
+     119.802
+    ],
+    [
+     "This",
+     120.802
+    ],
+    [
+     "one",
+     121.062
+    ],
+    [
+     "reads",
+     121.262
+    ],
+    [
+     "the",
+     121.542
+    ],
+    [
+     "live",
+     121.782
+    ],
+    [
+     "board,",
+     122.022
+    ],
+    [
+     "and",
+     122.342
+    ],
+    [
+     "tells",
+     122.762
+    ],
+    [
+     "you",
+     123.022
+    ],
+    [
+     "what",
+     123.222
+    ],
+    [
+     "to",
+     123.362
+    ],
+    [
+     "do",
+     123.502
+    ],
+    [
+     "first.",
+     123.642
+    ]
+   ]
+  },
+  {
+   "id": "23-reads",
+   "start": 124.781,
+   "end": 127.577,
+   "text": "Paste a letter, and it finds the sentence that matters.",
+   "words": [
+    [
+     "Paste",
+     124.781
+    ],
+    [
+     "a",
+     125.001
+    ],
+    [
+     "letter,",
+     125.201
+    ],
+    [
+     "and",
+     125.381
+    ],
+    [
+     "it",
+     125.821
+    ],
+    [
+     "finds",
+     125.921
+    ],
+    [
+     "the",
+     126.141
+    ],
+    [
+     "sentence",
+     126.341
+    ],
+    [
+     "that",
+     126.681
+    ],
+    [
+     "matters.",
+     126.941
+    ]
+   ]
+  },
+  {
+   "id": "24-partner",
+   "start": 128.177,
+   "end": 137.051,
+   "text": "And agents that call other websites. It asks you first. Here the pension fund's own assistant says why it refused. The bank has to go first.",
+   "words": [
+    [
+     "And",
+     128.177
+    ],
+    [
+     "agents",
+     128.297
+    ],
+    [
+     "that",
+     128.617
+    ],
+    [
+     "call",
+     128.897
+    ],
+    [
+     "other",
+     129.157
+    ],
+    [
+     "websites.",
+     129.377
+    ],
+    [
+     "It",
+     130.357
+    ],
+    [
+     "asks",
+     130.517
+    ],
+    [
+     "you",
+     130.817
+    ],
+    [
+     "first.",
+     130.997
+    ],
+    [
+     "Here",
+     131.957
+    ],
+    [
+     "the",
+     132.137
+    ],
+    [
+     "pension",
+     132.277
+    ],
+    [
+     "fund's",
+     132.577
+    ],
+    [
+     "own",
+     133.117
+    ],
+    [
+     "assistant",
+     133.337
+    ],
+    [
+     "says",
+     133.817
+    ],
+    [
+     "why",
+     134.157
+    ],
+    [
+     "it",
+     134.457
+    ],
+    [
+     "refused.",
+     134.597
+    ],
+    [
+     "The",
+     135.537
+    ],
+    [
+     "bank",
+     135.637
+    ],
+    [
+     "has",
+     135.857
+    ],
+    [
+     "to",
+     136.117
+    ],
+    [
+     "go",
+     136.257
+    ],
+    [
+     "first.",
+     136.417
+    ]
+   ]
+  },
+  {
+   "id": "25-tour",
+   "start": 137.851,
+   "end": 150.745,
+   "text": "All five are agentic sites in their own right. The records office. The bank. The health plan. The credit bureau. And the pension fund. Each has its own page, its own assistant, and its own public files.",
+   "words": [
+    [
+     "All",
+     137.851
+    ],
+    [
+     "five",
+     138.011
+    ],
+    [
+     "are",
+     138.331
+    ],
+    [
+     "agentic",
+     138.611
+    ],
+    [
+     "sites",
+     139.251
+    ],
+    [
+     "in",
+     139.471
+    ],
+    [
+     "their",
+     139.711
+    ],
+    [
+     "own",
+     139.831
+    ],
+    [
+     "right.",
+     140.204
+    ],
+    [
+     "The",
+     140.578
+    ],
+    [
+     "records",
+     140.951
+    ],
+    [
+     "office.",
+     141.311
+    ],
+    [
+     "The",
+     142.351
+    ],
+    [
+     "bank.",
+     142.451
+    ],
+    [
+     "The",
+     143.111
+    ],
+    [
+     "health",
+     143.231
+    ],
+    [
+     "plan.",
+     143.411
+    ],
+    [
+     "The",
+     144.191
+    ],
+    [
+     "credit",
+     144.231
+    ],
+    [
+     "bureau.",
+     144.431
+    ],
+    [
+     "And",
+     145.151
+    ],
+    [
+     "the",
+     145.251
+    ],
+    [
+     "pension",
+     145.371
+    ],
+    [
+     "fund.",
+     145.631
+    ],
+    [
+     "Each",
+     146.671
+    ],
+    [
+     "has",
+     146.911
+    ],
+    [
+     "its",
+     147.151
+    ],
+    [
+     "own",
+     147.291
+    ],
+    [
+     "page,",
+     147.531
+    ],
+    [
+     "its",
+     148.211
+    ],
+    [
+     "own",
+     148.311
+    ],
+    [
+     "assistant,",
+     148.531
+    ],
+    [
+     "and",
+     149.311
+    ],
+    [
+     "its",
+     149.371
+    ],
+    [
+     "own",
+     149.491
+    ],
+    [
+     "public",
+     149.711
+    ],
+    [
+     "files.",
+     150.011
+    ]
+   ]
+  },
+  {
+   "id": "26-check",
+   "start": 151.445,
+   "end": 155.246,
+   "text": "The organisers' own check passes on all six, with no warnings.",
+   "words": [
+    [
+     "The",
+     151.445
+    ],
+    [
+     "organisers'",
+     151.845
+    ],
+    [
+     "own",
+     152.245
+    ],
+    [
+     "check",
+     152.425
+    ],
+    [
+     "passes",
+     152.705
+    ],
+    [
+     "on",
+     153.145
+    ],
+    [
+     "all",
+     153.325
+    ],
+    [
+     "six,",
+     153.505
+    ],
+    [
+     "with",
+     154.205
+    ],
+    [
+     "no",
+     154.385
+    ],
+    [
+     "warnings.",
+     154.585
+    ]
+   ]
+  },
+  {
+   "id": "27-inside",
+   "start": 156.146,
+   "end": 162.753,
+   "text": "Look inside. The case desk talks to you. The letter reader reads. The rules guide knows the real offices.",
+   "words": [
+    [
+     "Look",
+     156.146
+    ],
+    [
+     "inside.",
+     156.286
+    ],
+    [
+     "The",
+     157.166
+    ],
+    [
+     "case",
+     157.246
+    ],
+    [
+     "desk",
+     157.466
+    ],
+    [
+     "talks",
+     157.746
+    ],
+    [
+     "to",
+     158.026
+    ],
+    [
+     "you.",
+     158.286
+    ],
+    [
+     "The",
+     158.766
+    ],
+    [
+     "letter",
+     158.886
+    ],
+    [
+     "reader",
+     159.086
+    ],
+    [
+     "reads.",
+     159.366
+    ],
+    [
+     "The",
+     160.306
+    ],
+    [
+     "rules",
+     160.466
+    ],
+    [
+     "guide",
+     160.746
+    ],
+    [
+     "knows",
+     161.126
+    ],
+    [
+     "the",
+     161.486
+    ],
+    [
+     "real",
+     161.746
+    ],
+    [
+     "offices.",
+     161.986
+    ]
+   ]
+  },
+  {
+   "id": "28-private",
+   "start": 163.353,
+   "end": 170.349,
+   "text": "The case number and the signed notices travel beside the chat, as private context. No model ever sees them.",
+   "words": [
+    [
+     "The",
+     163.353
+    ],
+    [
+     "case",
+     163.433
+    ],
+    [
+     "number",
+     163.673
+    ],
+    [
+     "and",
+     164.013
+    ],
+    [
+     "the",
+     164.453
+    ],
+    [
+     "signed",
+     164.553
+    ],
+    [
+     "notices",
+     164.913
+    ],
+    [
+     "travel",
+     165.373
+    ],
+    [
+     "beside",
+     165.833
+    ],
+    [
+     "the",
+     166.113
+    ],
+    [
+     "chat,",
+     166.353
+    ],
+    [
+     "as",
+     166.653
+    ],
+    [
+     "private",
+     167.173
+    ],
+    [
+     "context.",
+     167.533
+    ],
+    [
+     "No",
+     168.753
+    ],
+    [
+     "model",
+     169.033
+    ],
+    [
+     "ever",
+     169.333
+    ],
+    [
+     "sees",
+     169.613
+    ],
+    [
+     "them.",
+     169.913
+    ]
+   ]
+  },
+  {
+   "id": "29-own",
+   "start": 170.949,
+   "end": 176.661,
+   "text": "To change a record, the organisation opens its own window, and writes to its own database.",
+   "words": [
+    [
+     "To",
+     170.949
+    ],
+    [
+     "change",
+     171.049
+    ],
+    [
+     "a",
+     171.349
+    ],
+    [
+     "record,",
+     171.489
+    ],
+    [
+     "the",
+     172.289
+    ],
+    [
+     "organisation",
+     172.669
+    ],
+    [
+     "opens",
+     173.049
+    ],
+    [
+     "its",
+     173.529
+    ],
+    [
+     "own",
+     173.769
+    ],
+    [
+     "window,",
+     173.969
+    ],
+    [
+     "and",
+     174.689
+    ],
+    [
+     "writes",
+     174.969
+    ],
+    [
+     "to",
+     175.209
+    ],
+    [
+     "its",
+     175.469
+    ],
+    [
+     "own",
+     175.649
+    ],
+    [
+     "database.",
+     175.849
+    ]
+   ]
+  },
+  {
+   "id": "30-order",
+   "start": 177.461,
+   "end": 183.423,
+   "text": "Order matters. Correct the credit bureau too early, and next month the bank's file marks you dead again.",
+   "words": [
+    [
+     "Order",
+     177.461
+    ],
+    [
+     "matters.",
+     177.641
+    ],
+    [
+     "Correct",
+     178.601
+    ],
+    [
+     "the",
+     178.901
+    ],
+    [
+     "credit",
+     179.181
+    ],
+    [
+     "bureau",
+     179.401
+    ],
+    [
+     "too",
+     179.781
+    ],
+    [
+     "early,",
+     180.021
+    ],
+    [
+     "and",
+     180.381
+    ],
+    [
+     "next",
+     180.961
+    ],
+    [
+     "month",
+     181.181
+    ],
+    [
+     "the",
+     181.461
+    ],
+    [
+     "bank's",
+     181.641
+    ],
+    [
+     "file",
+     182.021
+    ],
+    [
+     "marks",
+     182.281
+    ],
+    [
+     "you",
+     182.601
+    ],
+    [
+     "dead",
+     182.781
+    ],
+    [
+     "again.",
+     182.941
+    ]
+   ]
+  },
+  {
+   "id": "31-left",
+   "start": 184.123,
+   "end": 186.725,
+   "text": "And the page keeps a receipt of everything that left it.",
+   "words": [
+    [
+     "And",
+     184.123
+    ],
+    [
+     "the",
+     184.223
+    ],
+    [
+     "page",
+     184.303
+    ],
+    [
+     "keeps",
+     184.623
+    ],
+    [
+     "a",
+     185.003
+    ],
+    [
+     "receipt",
+     185.163
+    ],
+    [
+     "of",
+     185.443
+    ],
+    [
+     "everything",
+     185.683
+    ],
+    [
+     "that",
+     185.983
+    ],
+    [
+     "left",
+     186.263
+    ],
+    [
+     "it.",
+     186.463
+    ]
+   ]
+  },
+  {
+   "id": "32-real",
+   "start": 187.325,
+   "end": 194.133,
+   "text": "If this happened to you, the real rules are here. Seven real offices, the letters to send, and the dates to keep.",
+   "words": [
+    [
+     "If",
+     187.325
+    ],
+    [
+     "this",
+     187.425
+    ],
+    [
+     "happened",
+     187.605
+    ],
+    [
+     "to",
+     187.885
+    ],
+    [
+     "you,",
+     188.105
+    ],
+    [
+     "the",
+     188.485
+    ],
+    [
+     "real",
+     188.585
+    ],
+    [
+     "rules",
+     188.845
+    ],
+    [
+     "are",
+     189.185
+    ],
+    [
+     "here.",
+     189.425
+    ],
+    [
+     "Seven",
+     190.345
+    ],
+    [
+     "real",
+     190.645
+    ],
+    [
+     "offices,",
+     190.945
+    ],
+    [
+     "the",
+     191.845
+    ],
+    [
+     "letters",
+     191.945
+    ],
+    [
+     "to",
+     192.145
+    ],
+    [
+     "send,",
+     192.405
+    ],
+    [
+     "and",
+     193.065
+    ],
+    [
+     "the",
+     193.205
+    ],
+    [
+     "dates",
+     193.285
+    ],
+    [
+     "to",
+     193.525
+    ],
+    [
+     "keep.",
+     193.725
+    ]
+   ]
+  },
+  {
+   "id": "33-attacks",
+   "start": 194.933,
+   "end": 205.569,
+   "text": "Try to cheat it. Forge a notice. Vouch for yourself. Stretch the date. Send it elsewhere. Use it twice. Revive someone who really died. Refused, all six.",
+   "words": [
+    [
+     "Try",
+     194.933
+    ],
+    [
+     "to",
+     195.093
+    ],
+    [
+     "cheat",
+     195.213
+    ],
+    [
+     "it.",
+     195.433
+    ],
+    [
+     "Forge",
+     195.973
+    ],
+    [
+     "a",
+     196.153
+    ],
+    [
+     "notice.",
+     196.273
+    ],
+    [
+     "Vouch",
+     197.093
+    ],
+    [
+     "for",
+     197.373
+    ],
+    [
+     "yourself.",
+     197.633
+    ],
+    [
+     "Stretch",
+     198.453
+    ],
+    [
+     "the",
+     198.733
+    ],
+    [
+     "date.",
+     198.993
+    ],
+    [
+     "Send",
+     199.573
+    ],
+    [
+     "it",
+     199.793
+    ],
+    [
+     "elsewhere.",
+     199.913
+    ],
+    [
+     "Use",
+     200.813
+    ],
+    [
+     "it",
+     200.973
+    ],
+    [
+     "twice.",
+     201.113
+    ],
+    [
+     "Revive",
+     202.113
+    ],
+    [
+     "someone",
+     202.513
+    ],
+    [
+     "who",
+     202.733
+    ],
+    [
+     "really",
+     202.973
+    ],
+    [
+     "died.",
+     203.253
+    ],
+    [
+     "Refused,",
+     204.093
+    ],
+    [
+     "all",
+     204.473
+    ],
+    [
+     "six.",
+     204.993
+    ]
+   ]
+  },
+  {
+   "id": "34-reuse",
+   "start": 206.369,
+   "end": 213.881,
+   "text": "Everything is open source. The notice is one file. The organisation site is a template, so the next website can join.",
+   "words": [
+    [
+     "Everything",
+     206.369
+    ],
+    [
+     "is",
+     206.689
+    ],
+    [
+     "open",
+     206.989
+    ],
+    [
+     "source.",
+     207.269
+    ],
+    [
+     "The",
+     208.269
+    ],
+    [
+     "notice",
+     208.349
+    ],
+    [
+     "is",
+     208.629
+    ],
+    [
+     "one",
+     208.909
+    ],
+    [
+     "file.",
+     209.169
+    ],
+    [
+     "The",
+     210.009
+    ],
+    [
+     "organisation",
+     210.329
+    ],
+    [
+     "site",
+     210.649
+    ],
+    [
+     "is",
+     211.169
+    ],
+    [
+     "a",
+     211.389
+    ],
+    [
+     "template,",
+     211.489
+    ],
+    [
+     "so",
+     211.809
+    ],
+    [
+     "the",
+     212.349
+    ],
+    [
+     "next",
+     212.509
+    ],
+    [
+     "website",
+     212.689
+    ],
+    [
+     "can",
+     213.109
+    ],
+    [
+     "join.",
+     213.369
+    ]
+   ]
+  },
+  {
+   "id": "35-close",
+   "start": 216.181,
+   "end": 220.621,
    "text": "Alive on Paper. Every record corrected. And still corrected next month.",
    "words": [
     [
      "Alive",
-     93.991
+     216.181
     ],
     [
      "on",
-     94.431
+     216.561
     ],
     [
      "Paper.",
-     94.551
+     216.681
     ],
     [
      "Every",
-     95.271
+     217.481
     ],
     [
      "record",
-     95.511
+     217.741
     ],
     [
      "corrected.",
-     95.791
+     218.081
     ],
     [
      "And",
-     96.731
+     218.621
     ],
     [
      "still",
-     96.831
+     219.081
     ],
     [
      "corrected",
-     97.111
+     219.321
     ],
     [
      "next",
-     97.511
+     219.781
     ],
     [
      "month.",
-     97.791
+     220.081
     ]
    ]
   }

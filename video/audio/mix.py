@@ -1,6 +1,6 @@
 """Mix narration, music and effects to the picture.
 
-    python3 video/audio/mix.py events.json out.wav [music.oga]
+    python3 video/audio/mix.py events.json out.wav [music]
 
 The narration places come from timing.js, the effects from the events the film writes when it renders,
 so the sound always follows the picture. Ends at about -14 LUFS with true peaks under -1 dB.
@@ -20,7 +20,7 @@ db = lambda g: 10 ** (g / 20)
 
 
 def load(path, *filters):
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path), *(["-af", ",".join(filters)] if filters else []), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-t", str(timing["duration"]), *(["-af", ",".join(filters)] if filters else []), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 
 
@@ -48,8 +48,8 @@ def smooth(x, seconds):
 def fast(x, k):
     n = len(x) + len(k) - 1
     size = 1 << (n - 1).bit_length()
-    y = np.fft.irfft(np.fft.rfft(np.pad(x, (len(k) // 2, len(k) // 2), mode="edge"), size * 2) * np.fft.rfft(k, size * 2))
-    return y[len(k) - 1:len(k) - 1 + len(x)]
+    y = np.fft.irfft(np.fft.rfft(np.pad(x, (len(k) // 2, len(k) // 2), mode="edge"), size) * np.fft.rfft(k, size))
+    return y[len(k) - 1:len(k) - 1 + len(x)].astype(np.float32)
 
 
 # ---- the effects, one sound per name; "lead" is the part before the moment it belongs to
@@ -67,12 +67,16 @@ stamp += body[:, None] * 0.62
 for (part, _), start in ((cut("stamp", 1.108, 1.33, level=0.42), 0), (cut("thump", 0.148, 0.5, level=0.5), 0)):
     stamp[:len(part)] += part[:len(stamp)]
 hush = np.concatenate([np.linspace(0, 1, int(0.1 * SR)) ** 2, np.linspace(1, 0, int(0.03 * SR))])
+tr = np.arange(int(1.5 * SR)) / (1.5 * SR)                              # air that swells into the last cut
+rise = np.stack([fast(rng.standard_normal(len(tr)), np.hanning(48) / 24) for _ in range(2)], 1) * (tr ** 2.4 * np.minimum(1, (1 - tr) * 40))[:, None]
+rise *= 0.2 / np.abs(rise).max()
 SOUNDS = {
     "stamp": (stamp, 0.004), "paper": cut("page", 0.02, level=0.34, lead=0.03), "pen": cut("pen", 0, 0.95, level=0.16), "tick": cut("tick", level=0.22, lead=0.01),
     "click": cut("click", 0.03, level=0.42, lead=0.02), "key": cut("key-press", 0.06, 0.2, level=0.16), "whoosh": cut("whoosh", 0.03, level=0.24, lead=0.1), "pop": cut("pop", 0.09, 0.3, level=0.2),
-    "ping": cut("ping", 0.3, level=0.16), "chime": cut("chime", 0.38, level=0.2), "impact": cut("impact-bass-1", 0.02, 1.7, 0.03, 0.4, "lowpass=f=240"),
+    "ping": cut("ping", 0.3, level=0.16), "chime": cut("chime", 0.38, level=0.2), "thud": (body[:, None] * np.ones(2) * 0.45, 0.004), "riser": (rise, 0.0),
+    "impact": cut("impact-bass-1", 0.02, 1.7, 0.03, 0.22, "lowpass=f=240"),
 }
-effects, hits = np.zeros((N, 2)), []
+effects, hits = np.zeros((N, 2), np.float32), []          # single precision: the whole film is in memory several times
 for e in events:
     if e["type"] != "sfx":
         continue
@@ -83,50 +87,43 @@ for e in events:
         hits.append(e["t"])
 
 # ---- the narration, each line at the same loudness
-voice, talk = np.zeros((N, 2)), np.zeros(N)
+voice, talk = np.zeros((N, 2), np.float32), np.zeros(N, np.float32)
 for line in timing["lines"]:
+    if not (HERE / "vo" / f"{line['id']}.wav").exists():
+        print("no voice for", line["id"]); continue
     a = load(HERE / "vo" / f"{line['id']}.wav", "highpass=f=75", "equalizer=f=220:t=q:w=1:g=-1.5", "equalizer=f=3800:t=q:w=1.2:g=2", "acompressor=threshold=-22dB:ratio=2.4:attack=8:release=140")
     loud = np.sqrt((a[np.abs(a[:, 0]) > 0.012] ** 2).mean())
     put(voice, a / loud * db(-19.5), line["start"])
     talk[int((line["start"] - 0.12) * SR):int((line["end"] + 0.1) * SR)] = 1
 
-# ---- the music: its first lift falls on the logo, its second on the close
-mix = voice + effects
+# ---- the music: one song under the whole film, held back until the name appears, never lower than audible
+UNDER, DUCK = 8.5, 6.0          # loudness units the music sits below the voice, and how much it drops when someone speaks
+mix, on = voice + effects, talk > 0
 if len(sys.argv) > 3:
     cues = {e["label"]: e["t"] for e in events if e["type"] == "cut"}
-    song = load(sys.argv[3])
-    first, second, bar = 16.3, 80.07, 60 / 110 * 4
-    one, two = cues["s5"] + 0.1 - first, cues["s15"] + 0.2 - second       # where the song starts for each half
-    want = two
-    two = one + round((two - one) / bar) * bar                             # whole bars, so the beat never stumbles
-    join = round((cues["s11"] - one) / bar) * bar + one                    # change over on a bar line
-    bed, half = np.zeros((N, 2)), int(0.6 * SR)
-    a = song[int(max(0, -one) * SR):int((join - one + 0.6) * SR)].copy()
-    a[-half:] *= np.cos(np.linspace(0, np.pi / 2, half))[:, None]
-    if one > 0:
-        a[:SR * 2] *= np.linspace(0, 1, SR * 2)[:, None]
-    put(bed, a, max(0, one))
-    b = song[int((join - two) * SR):int((timing["duration"] - two) * SR)].copy()
-    b[:half] *= np.sin(np.linspace(0, np.pi / 2, half))[:, None]
-    put(bed, b, join)
-    print(f"music in at {one:.2f} s, changes over at {join:.2f} s, skips {(one - two) / bar:.0f} bars; the close lift is {two - want:+.2f} s from the cut")
-    # a low held note before the song comes in
-    tt = np.arange(int(max(one, 0) * SR) + 3 * SR) / SR
-    low = sum(np.sin(2 * np.pi * f * tt + p) * g for f, p, g in ((55, 0, 1), (55.3, 1, 0.8), (110, 2, 0.35), (164.8, 0.4, 0.10)))
-    env = np.minimum(1, tt / 2.5) * np.minimum(1, (tt[-1] - tt) / 3)
-    put(bed, (low * env)[:, None] * np.ones(2) * 0.03, 0)
-    calm = np.full(N, 1.0)
-    for start, end, gain in ((cues["s4"], cues["s5"], -2), (cues["s5"], cues["s5"] + 2.2, 1.5), (cues["s9"], cues["s10"], -3), (cues["s15"], timing["duration"], 1.0)):
-        calm[int(start * SR):int(end * SR)] = db(gain)
-    duck = 1 - (1 - db(-12)) * fast(talk, np.hanning(int(0.34 * SR)) / np.hanning(int(0.34 * SR)).sum())
-    dip = np.ones(N)
-    for h in hits:                                                          # a breath under every stamp
-        dip[int((h - 0.06) * SR):int((h + 0.16) * SR)] = db(-4)
-    ride = fast(calm, np.hanning(SR) / np.hanning(SR).sum()) * duck * fast(dip, np.hanning(2400) / np.hanning(2400).sum())
-    ref = np.sqrt((song[30 * SR:70 * SR] ** 2).mean())
-    bed *= (ride / ref * db(-22.0))[:, None]
-    tail = int(1.4 * SR)
-    bed[-tail:] *= np.cos(np.linspace(0, np.pi / 2, tail))[:, None] ** 1.5
+    ease = lambda x, seconds: fast(x, np.hanning(int(seconds * SR) | 1) / np.hanning(int(seconds * SR) | 1).sum())
+
+    def fit(*filters):
+        a = load(sys.argv[3], *filters)[:N]
+        return np.pad(a, ((0, N - len(a)), (0, 0)))
+
+    opening = int((cues["s6"] + 0.4) * SR)                                      # the hit on the logo
+    talking = talk.copy()
+    edges = np.flatnonzero(np.diff(talking))
+    for end, start in zip(edges[1::2], edges[2::2]):                             # short breaths stay ducked
+        if start - end < 0.5 * SR:
+            talking[end:start + 1] = 1
+    talking = ease(talking, 0.3)
+    full = fit()
+    full += (fit("equalizer=f=2000:t=o:w=2:g=-4") - full) * talking[:, None]      # room for consonants
+    held = ease((np.arange(N) < opening).astype(np.float32), 0.05)
+    full += (fit("lowpass=f=1800:p=1", "volume=2dB") - full) * held[:, None]
+    ride = 1 - (1 - db(-DUCK)) * talking
+    ride[opening - int(0.36 * SR):opening] *= db(-26)                             # a held breath before the name
+    bed = full * ease(ride, 0.04)[:, None]
+    bed[:SR // 2] *= np.linspace(0, 1, SR // 2)[:, None]
+    bed[-3 * SR:] *= np.cos(np.linspace(0, np.pi / 2, 3 * SR))[:, None]
+    bed *= db(lufs(voice[on])[0] - UNDER - lufs(bed[on])[0])
     mix = mix + bed
 
 # ---- level: up to -14 LUFS, with a look-ahead limiter keeping the peaks down
@@ -149,6 +146,5 @@ with wave.open(sys.argv[2], "wb") as f:
     f.writeframes((np.clip(out, -1, 1) * 32767).astype("<i2").tobytes())
 print(f"{sys.argv[2]}: {loud:.1f} LUFS, true peak {true:.1f} dBTP, {len(hits)} stamps")
 if len(sys.argv) > 3:
-    on = talk > 0
-    level = lambda a: 20 * np.log10(np.sqrt((a[on] ** 2).mean()))
-    print(f"while someone speaks, the voice is {level(voice) - level(bed):.1f} dB over the music")
+    said, under, alone = lufs(voice[on])[0] + gain, lufs(bed[on])[0] + gain, lufs(bed[~on])[0] + gain
+    print(f"voice {said:.1f} LUFS, music under it {under:.1f} LUFS ({said - under:.1f} below), music alone {alone:.1f} LUFS")

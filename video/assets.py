@@ -5,7 +5,7 @@
 letter.jpg        the bank's letter with its printed stamp removed
 letter-stamp.png  that same stamp on its own, so the film can land it on the letter
 mark.js           the logo, copied so the film can bring in its parts one after another
-paper.jpg, ink.png  paper grain for the record cards, worn ink for the stamps
+ink.png           worn ink for the stamps
 """
 import json
 from pathlib import Path
@@ -54,10 +54,6 @@ Image.fromarray(stamp, "RGBA").crop((1112, 528, 1500, 736)).save(OUT / "letter-s
 n = 0.55 * noise(700, 1400, 1.1) + 0.6 * noise(700, 1400, 9) + 0.5 * noise(700, 1400, 40)
 alpha = np.clip(1.0 - np.clip((n - 1.25) * 1.6, 0, 0.85), 0, 1) * np.clip(0.93 + 0.05 * noise(700, 1400, 3), 0, 1)
 Image.fromarray(np.dstack([np.full((700, 1400, 3), 255), alpha * 255]).astype(np.uint8), "RGBA").save(OUT / "ink.png", optimize=True)
-
-# ---- paper: near white, multiplied over the card colour
-p = 243 + 3.2 * noise(900, 900, 0.6) + 2.4 * noise(900, 900, 2.5) + 3.0 * noise(900, 900, 45)
-Image.fromarray(np.clip(p, 0, 255).astype(np.uint8), "L").save(OUT / "paper.jpg", quality=88)
 
 # ---- the logo as it is on the site: one cream group (the letter) and one cobalt group (corner, then pulse)
 mark = (HERE.parent / "sites" / "desk" / "media" / "mark.svg").read_text()
