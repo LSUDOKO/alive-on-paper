@@ -19,6 +19,8 @@ Built for the Open Agentic Web Challenge.
 
 The five organisations are made up. Each one is a separate website on its own origin, with its own records, its own rules, its own server and its own assistant. Wendell Arkwright, the person in the sample case, is made up too. Nothing here changes a real record.
 
+A film of 1:42 shows the whole case. Its source is in [`video/`](video/README.md).
+
 ## Try it in two minutes
 
 1. Open the main site and press **Open the sample case**, then **Allow**.
