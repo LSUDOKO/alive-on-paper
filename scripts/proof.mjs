@@ -20,6 +20,7 @@ const ORGS = {
 const out = path.resolve("docs/proof");
 const FILM = Boolean(process.env.FILM);   // FILM=1: no pictures, so the recording is not interrupted by them
 const raw = path.join(out, FILM ? "raw/film" : "raw");
+const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const VIEW = { width: 1680, height: 1000 };   // five record cards in one row
 await mkdir(raw, { recursive: true });
 
@@ -34,8 +35,9 @@ let count = 0;
 
 /** Save the part of a page that holds the given elements, or the visible window when none is given. */
 async function snap(target, name, selector, pad = 28) {
-  if (FILM) { return; }
   count += 1;
+  // ONLY=cheat-lab,measured retakes just those pictures and keeps their numbers.
+  if (FILM || (ONLY && !ONLY.includes(name))) { return; }
   const file = path.join(out, `${String(count).padStart(2, "0")}-${name}.jpg`);
   if (selector) {
     // Sections fade in as they are scrolled to, so walk through the whole area first.
@@ -174,8 +176,13 @@ try {
   const attacks = page.locator("#cheat-grid .cheat-card");
   for (let index = 0; index < await attacks.count(); index += 1) {
     await attacks.nth(index).scrollIntoViewIfNeeded();
-    await attacks.nth(index).locator("button").first().click();
-    await attacks.nth(index).locator(".verdict").waitFor({ state: "visible", timeout: 40000 });
+    // "Not run" means the organisation did not answer in time: press again, so the picture shows its real answer.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      await attacks.nth(index).locator("button").first().click();
+      const held = await page.waitForFunction(at => document.querySelectorAll("#cheat-grid .cheat-card")[at].querySelector(".verdict")?.dataset.held === "true", index, { timeout: 45000 }).then(() => true, () => false);
+      if (held) { break; }
+      console.warn("attack", index + 1, "got no answer, trying again");
+    }
     await page.waitForTimeout(900);
   }
   mark("cheat-end");
@@ -198,6 +205,16 @@ try {
     await site.goto(origin, { waitUntil: "networkidle", timeout: 90000 });
     await site.waitForTimeout(2500);
     await snap(site, `site-${id}`);
+    if (id === "pension") {
+      // One organisation's own assistant, further down its page.
+      const records = await context.newPage();
+      await records.goto(ORGS.records, { waitUntil: "networkidle", timeout: 90000 });
+      await records.locator("#assistant, [id*=assistant], #ask").first().scrollIntoViewIfNeeded();
+      await records.evaluate(() => scrollBy(0, 300));
+      await records.waitForTimeout(2500);
+      await snap(records, "site-records-assistant");
+      await records.close();
+    }
     await site.close();
   }
 } finally {
