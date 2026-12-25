@@ -3,9 +3,6 @@ Key: everything else runs, and the result can still PASS, but it won't confirm t
 Page check: try 1 of up to 3.
 Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check: turn A ended: the page sent no model request.
-Page check: opening the page, typing a stand-in OpenAI key (your key never goes into the page).
-Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
 Page check:   model request 1 from credit_assistant (5 tools); the check's script answered: call website_get_correction_rules {}.
 Page check:   model request 2 from credit_assistant (5 tools); the check's script answered: its final text.
 Page check: turn A ended: the page showed the answer.
@@ -15,11 +12,11 @@ Page check:   model request 4 from credit_assistant (5 tools); the check's scrip
 Page check:   model request 5 from credit_assistant (5 tools); the check's script answered: call website_show_page_section {"section":"lookup"}.
 Page check:   model request 6 from credit_assistant (5 tools); the check's script answered: its final text.
 Page check: turn B ended: the page showed the answer.
-Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OPENAI_API_KEY is not set, so a request to OpenAI will be skipped.
+Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
 Page check:   model request 1 from credit_assistant (5 tools); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
-Page check:   the page sent its request to api.openai.com, model gpt-5.5; the check skipped it, since CONFORMANCE_OPENAI_API_KEY is not set.
+Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
 Conformance check, published files: https://trianon-credit.pages.dev
 Read: https://trianon-credit.pages.dev/agent-manifest.json (200)
 Read: https://trianon-credit.pages.dev/links.json (200)
@@ -74,12 +71,11 @@ PASS    R1 runtime.reference: How the reference runtime would run the network (n
 
 Page check: https://trianon-credit.pages.dev/ (Chrome/158.0.8127.88, data-agent-check marks)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
-          The page made 6 model requests for api.openai.com with the instructions of credit_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+          The page made 6 model requests for api.otari.ai with the instructions of credit_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the page's data-agent-check marks.
           INFO: The check typed its key in the AI model settings, as a visitor would.
-          INFO: The page ran nothing with a key for Otari. It ran with a key for OpenAI.
 INFO    P2 page.model: A real model accepts the page's request (§3, §6)
-          The check skipped the real model request, since CONFORMANCE_OPENAI_API_KEY is not set, so it didn't confirm that OpenAI accepts the page's requests.
+          The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
           website_get_correction_rules was offered to credit_assistant, called, and its result came back.
           INFO: credit_assistant lists the site action website_check_correction_notice in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
@@ -89,6 +85,6 @@ INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
 PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
           No partner.
 PASS    P6 page.key: The visitor's key goes only to the model router (§4)
-          The check's key went only to the model router (api.openai.com, api.otari.ai), and the page sent no provider a key of its own.
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
 
 Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.

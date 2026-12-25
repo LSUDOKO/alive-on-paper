@@ -14,11 +14,6 @@ Page check:   model request 6 from bank_assistant (5 tools); the check's script 
 Page check: turn B ended: the page showed the answer.
 Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page sent no model request.
-Page check:   no real request was sent in this visit.
-Page check: waiting 30 seconds before the real request again.
-Page check: the real request, visit 2 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
-Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
 Page check:   model request 1 from bank_assistant (5 tools); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
 Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
