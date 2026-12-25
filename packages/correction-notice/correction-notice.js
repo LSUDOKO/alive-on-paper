@@ -232,7 +232,8 @@ export async function verifyNotice(token, options) {
   } catch {
     return refuse("unknown_key");
   }
-  const jwk = Array.isArray(keys) ? keys.find(candidate => candidate?.kid === header.kid) : null;
+  const named = typeof header.kid === "string" && header.kid !== "";
+  const jwk = named && Array.isArray(keys) ? keys.find(candidate => candidate?.kid === header.kid) : null;
   if (!jwk || jwk.kty !== "EC" || jwk.crv !== "P-256") {
     return refuse("unknown_key");
   }

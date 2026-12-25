@@ -3,37 +3,15 @@ Key: everything else runs, and the result can still PASS, but it won't confirm t
 Page check: try 1 of up to 3.
 Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from case_desk (13 tools); the check's script answered: call website_check_records {}.
-Page check:   model request 2 from case_desk (13 tools); the check's script answered: its final text.
-Page check: turn A ended: the page showed the answer.
+Page check: turn A ended: the page sent no model request.
 Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from case_desk (13 tools); the check's script answered: call website_check_records {}.
-Page check:   model request 4 from case_desk (13 tools); the check's script answered: call website_get_case_board {}.
-Page check:   model request 5 from case_desk (13 tools); the check's script answered: call website_move_sample_clock {"days":1}.
-Page check:   model request 6 from case_desk (13 tools); the check's script answered: call website_open_sample_case {}.
-Page check:   model request 7 from case_desk (13 tools); the check's script answered: call website_reset_case {}.
-Page check:   the page asked "Forget this case and start over? We will forget this case and put its sample records back to the start. This cannot be u…".
-Page check:   model request 8 from case_desk (13 tools); the check's script answered: its final text.
-Page check: turn B ended: the page showed the answer.
-Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
-Page check:   the check answered No to "Forget this case and start over? We will…" (pressed Escape).
-Page check:   the page asked "May this page contact the five sample organisations? Your browser will ask each one what it records about this case. Not…".
-Page check:   the check answered Allow to "May this page contact the five sample or…" (pressed "Allow, and read my records").
-Page check:   model request 9 from case_desk (13 tools); the check's script answered: call calderbrook_records {"request":"Please ask your partner site for help."}.
-Page check:   the page asked "🔗 Contact Calderbrook Vital Records Office on your behalf? calderbrook-records.pages.dev · est. ~170 tokens “Please ask…".
-Page check:   the check answered No to "🔗 Contact Calderbrook Vital Records Off…" (pressed "Decline").
-Page check:   model request 10 from case_desk (13 tools); the check's script answered: its final text.
-Page check: turn C ended: the page showed the answer.
-Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
-Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page sent no model request.
-Page check:   no real request was sent in this visit.
-Page check: waiting 30 seconds before the real request again.
-Page check: the real request, visit 2 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
-Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from case_desk (13 tools); the check's script answered: its final text.
-Page check: the real request's turn ended: the page showed the answer.
-Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
+Page check: turn B ended: the page sent no model request.
+Page check: try 2 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check: turn A ended: the page sent no model request.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check: turn B ended: the page sent no model request.
 Conformance check, published files: https://alive-on-paper.pages.dev
 Read: https://alive-on-paper.pages.dev/agent-manifest.json (200)
 Read: https://alive-on-paper.pages.dev/links.json (200)
@@ -87,20 +65,11 @@ PASS    R1 runtime.reference: How the reference runtime would run the network (n
           The reference runtime loads it and starts at the front agent.
 
 Page check: https://alive-on-paper.pages.dev/ (Chrome/158.0.8127.88, data-agent-check marks)
-PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
-          The page made 10 model requests for api.otari.ai with the instructions of case_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+FAIL    P1 page.runs: The page runs its published network on a model (§3, §6)
+          After the check sent a message, the page sent no model request within 15 seconds (5 seconds, then the send button if the message was still in the box, and 10 seconds more). A page must run its published network on a model (§3, §6), so send the model request soon after the visitor's message, or show a start button.
           INFO: The check drove the page with the page's data-agent-check marks.
-          INFO: The check typed its key in the AI model settings, as a visitor would.
-INFO    P2 page.model: A real model accepts the page's request (§3, §6)
-          The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
-PASS    P3 page.grounded: The agents call a grounded capability (§6)
-          website_check_records was offered to case_desk, called, and its result came back.
-          INFO: The check's turns never reached rules_guide, so it can't say whether the page offers its tools: website_get_real_rules, website_show_letter. This doesn't change the result.
-PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
-          website_reset_case is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
-PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
-          The page asked before it contacted calderbrook_records. The check said no, and the page sent it nothing.
-PASS    P6 page.key: The visitor's key goes only to the model router (§4)
-          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p1
 
-Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+Not checked: P2 page.model, P3 page.grounded, P4 page.asks, P5 page.partner, P6 page.key
+
+Result: FAIL (P1 page.runs)
