@@ -160,6 +160,27 @@ test("the credit bureau puts the marker back when the bank still reports the dea
   assert.match(relapsed.body.history.at(-1).text, /Harrowgate Savings still reports/);
 });
 
+test("the credit bureau does not call someone dead because the bank could not be reached", async () => {
+  const world = await makeWorld();
+  const reference = caseReference();
+  await world.visit(reference);
+  await world.present("bank", reference);
+  world.wait(CONFIG.sites.bank.reviewSeconds + 1);
+  await world.present("credit", reference);
+  world.wait(CONFIG.sites.credit.fileSeconds + CONFIG.sites.credit.reviewSeconds + 5);
+  const reach = world.sites.credit.fetcher;
+  world.sites.credit.fetcher = async () => {
+    throw new Error("network down");
+  };
+  const during = await world.call("credit", "GET", `/api/record?case=${reference}`);
+  assert.equal(during.body.status, "alive", "no answer from the bank is not a death");
+  assert.equal(during.body.relapses, 0);
+  world.sites.credit.fetcher = reach;
+  const after = await world.call("credit", "GET", `/api/record?case=${reference}`);
+  assert.equal(after.body.status, "alive");
+  assert.ok(after.body.history.some(entry => entry.event === "file_clean"), "the file is read once the bank answers");
+});
+
 test("the credit bureau stays corrected when the bank was corrected first", async () => {
   const world = await makeWorld();
   const reference = caseReference();

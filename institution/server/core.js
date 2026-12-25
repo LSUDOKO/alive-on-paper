@@ -274,14 +274,20 @@ export class Institution {
     const now = this.timeFor(record);
     let changed = false;
     if (this.site.relearnsFrom && record.acceptedAt && !record.fileChecked && now >= record.acceptedAt + this.site.fileSeconds * 1000) {
-      record.fileChecked = true;
-      changed = true;
       const furnisher = this.config.sites[this.site.relearnsFrom];
       // The file says what the furnisher recorded on the day it was sent, however late we read it.
       const dueAt = record.acceptedAt + this.site.fileSeconds * 1000;
-      if (await this.wasAliveAt(this.site.relearnsFrom, record.case, dueAt)) {
+      const alive = await this.wasAliveAt(this.site.relearnsFrom, record.case, dueAt);
+      if (alive === null) {
+        // The furnisher could not be reached. That says nothing about the person, so the
+        // file stays unread and the next look tries again.
+      } else if (alive) {
+        record.fileChecked = true;
+        changed = true;
         record.history.push({ at: dueAt, event: "file_clean", text: `The monthly file from ${furnisher.name} arrived. It no longer reports a death.` });
       } else {
+        record.fileChecked = true;
+        changed = true;
         record.status = "deceased";
         record.acceptedAt = null;
         record.reference = null;
@@ -301,17 +307,20 @@ export class Institution {
   }
 
   /** Ask another sample organisation's server for a record's status. */
-  /** Whether another site's record said "alive" at a given time, from that record's own history. */
+  /**
+   * Whether another site's record said "alive" at a given time, from that record's own
+   * history. Null when that site could not be asked: no answer is not an answer.
+   */
   async wasAliveAt(siteId, reference, time) {
     try {
       const response = await this.fetcher(`${this.originOf(siteId)}/api/record?case=${encodeURIComponent(reference)}`);
       if (!response.ok) {
-        return false;
+        return null;
       }
       const theirs = await response.json();
       return theirs.status === "alive" && theirs.history.some(entry => entry.event === "restored" && entry.at <= time);
     } catch {
-      return false;
+      return null;
     }
   }
 
