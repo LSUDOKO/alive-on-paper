@@ -78,6 +78,11 @@ All 15 are in `docs/devpost/gallery/`, 2400 x 1600.
       key. The form asks for your Otari account email and one problem you faced with it
       only "if your project uses Mozilla Otari". We never ran it with an Otari key, so
       answer this yourself.
+- [ ] **Gallery picture 8.** The picture on Devpost was taken while the connection was down
+      and shows four attacks as "not run". In the Devpost editor, delete it and upload
+      `docs/devpost/gallery/08-six-attacks-refused.jpg`, then drag it back to place 8.
+      Pictures 10, 11, 12 and 15 had small wording fixes; replace them the same way if
+      you have a minute. Devpost's connector cannot replace a picture, so this is by hand.
 - [ ] **Employee question** and the rules agreement: yours to answer.
 - [ ] Open each of the six sites once, and keep them live until the judging ends.
 - [ ] Press Submit. Nothing is submitted until you do.
