@@ -10,7 +10,7 @@ Ready to paste into the Devpost form. Check every link once more before you subm
 | Tagline | Death travels by itself. Being alive does not. |
 | Agentic website URL | https://alive-on-paper.pages.dev |
 | Source code | https://github.com/LSUDOKO/alive-on-paper |
-| Video | *your YouTube link, under 2 minutes* |
+| Video | *your YouTube link* (the film is `video/out/alive-on-paper.mp4`, 1:42) |
 | Tool shared with the community | https://github.com/LSUDOKO/alive-on-paper/tree/main/packages/correction-notice |
 
 The five sample organisations, each its own agentic website on its own address:
@@ -142,7 +142,10 @@ Cloudflare D1, GSAP, Playwright.
 
 ## Before you submit
 
-- [ ] Upload the film to YouTube and paste the link above and in the README.
+- [ ] Upload the film, `video/out/alive-on-paper.mp4` (1:42, 1080p), to YouTube and paste
+      the link above and in the README. Put this line in the video's description, since
+      the music's licence asks for it:
+      `Music: "Affirmations" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au`
 - [ ] The event rules ask that the video include the entrant explaining the project and
       say it must not be AI generated. The film's narration is a synthetic voice. Decide
       whether to record the narration yourself: each line is a separate file in

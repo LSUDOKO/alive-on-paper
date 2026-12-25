@@ -15,3 +15,12 @@ video/reference/
 .jury/
 video/audio/voice.log
 video/audio/*.log
+# Sounds under the Pixabay Content License, which does not allow passing them on as loose
+# files. video/README.md says where they come from.
+video/audio/sfx/chime.mp3
+video/audio/sfx/click.mp3
+video/audio/sfx/impact-bass-1.mp3
+video/audio/sfx/key-press.mp3
+video/audio/sfx/ping.mp3
+video/audio/sfx/pop.mp3
+video/audio/sfx/whoosh.mp3
