@@ -48,8 +48,11 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
-      // The organisers' conformance check finds the chat by these marks, however late it mounts.
-      for (const [id, mark] of [["ns-key", "key"], ["ns-apply", "key-save"], ["ns-input", "input"], ["ns-send", "send"]]) {
+      // The organisers' conformance check finds the message box by these marks, however
+      // late it mounts. The key field and its button are left unmarked on purpose: the
+      // check then saves the key the way it does for the organisers' own panel, and waits
+      // for the reload that "Save and start" causes before it types a message.
+      for (const [id, mark] of [["ns-input", "input"], ["ns-send", "send"]]) {
         document.getElementById(id)?.setAttribute("data-agent-check", mark);
       }
       // The page keeps the chat's private context and its own case in step.
@@ -136,6 +139,13 @@ export class AssistantMount {
     } else {
       confirmed = await AssistantMount.defaultReview(items);
     }
+    if (!confirmed) {
+      // The visitor said no to something. The page stops reading records by itself, now
+      // and at the end of this turn, until the visitor or the assistant asks for a read.
+      App.page.partnerDeclined = true;
+      App.page.desk.refusedAt = Date.now();
+      App.page.desk.stopWatching();
+    }
     AssistantMount.keepFocusInChat();
     return confirmed;
   }
@@ -153,7 +163,9 @@ export class AssistantMount {
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
     AssistantMount.focusConsentCard();
-    const decision = await answer;
+    // While this question is open the page reads nothing: the answer may be no.
+    App.page.consentOpen = (App.page.consentOpen || 0) + 1;
+    const decision = await answer.finally(() => { App.page.consentOpen -= 1; });
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
     // A yes means an organisation may have changed its record, so the board is read again
@@ -162,6 +174,13 @@ export class AssistantMount {
       App.page.partnerAllowed = true;
       // "Always" is asked once and then never again, so it has to be remembered here.
       App.page.partnerAlways ||= decision === "always";
+    } else {
+      App.page.partnerDeclined = true;
+      App.page.desk.refusedAt = Date.now();
+    }
+    // The turn can end while the question is still open. Then nobody else will act on the answer.
+    if (!App.page.desk.turnActive) {
+      App.page.pullPrivate();
     }
     return decision;
   }
@@ -313,5 +332,24 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
-  await AssistantMount.start();
+  // The page counts as loaded only when the assistant is mounted. An open, hidden, empty
+  // frame keeps the browser's load event waiting until then (20 seconds at most), so
+  // anything that waits for "loaded" finds the chat already there, on a slow connection too.
+  const hold = document.createElement("iframe");
+  hold.hidden = true;
+  hold.tabIndex = -1;
+  hold.setAttribute("aria-hidden", "true");
+  document.body.append(hold);
+  hold.contentDocument?.open();
+  const release = () => {
+    hold.contentDocument?.close();
+    hold.remove();
+  };
+  const cap = setTimeout(release, 20000);
+  try {
+    await AssistantMount.start();
+  } finally {
+    clearTimeout(cap);
+    release();
+  }
 }

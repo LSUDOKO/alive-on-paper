@@ -1,15 +1,17 @@
 // The assistant in a real browser, driven by a scripted model in place of a real one.
 // It reads the board through a page action, then asks the records office's own assistant,
 // which runs its own network and its own page action on its own origin. Then it asks that
-// assistant to correct the register, which opens the office's own window for the visitor
-// to confirm. The test proves what the unit tests cannot: the agent-to-agent path works
-// end to end for a read and for a change, and no model request ever contains the case
-// reference or a correction notice.
+// assistant to correct the register and to issue the notices, and asks the bank's
+// assistant to accept its notice. Each change opens that organisation's own window for
+// the visitor to confirm. The test proves what the unit tests cannot: the whole
+// agent-to-agent path works, signed notices travel between sites as private context, and
+// no model request ever contains the case reference or a notice.
 //
 //   node scripts/serve.mjs &        (after npm run build)
 //   node tests/e2e/assistant.e2e.mjs [--headed]
 // Against the live sites: DESK_ORIGIN=https://alive-on-paper.pages.dev
-//   RECORDS_ORIGIN=https://calderbrook-records.pages.dev node tests/e2e/assistant.e2e.mjs
+//   RECORDS_ORIGIN=https://calderbrook-records.pages.dev BANK_ORIGIN=https://harrowgate-bank.pages.dev
+//   node tests/e2e/assistant.e2e.mjs
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { chromium } from "playwright-core";
@@ -17,7 +19,9 @@ import { chromium } from "playwright-core";
 const DESK = process.env.DESK_ORIGIN || "http://127.0.0.1:8080";
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome-stable";
 const RECORDS = process.env.RECORDS_ORIGIN || "http://localhost:8091";
+const BANK = process.env.BANK_ORIGIN || "http://localhost:8092";
 const PARTNER_TOOL = "calderbrook_records";
+const BANK_TOOL = "harrowgate_savings";
 
 /** Every request the page sent to the model, as the text that left the browser. */
 const sent = [];
@@ -31,11 +35,19 @@ function streamOf(answer) {
   return `${chunk(delta, null)}${chunk({}, answer.tool ? "tool_calls" : "stop")}data: [DONE]\n\n`;
 }
 
-/** Fill a tool's required text fields, so the call is valid whatever the partner names them. */
+/** Fill a tool's required fields from its own schema, as a model would. */
 function argsFor(tool, words) {
   const schema = tool.function.parameters || {};
-  const names = schema.required?.length ? schema.required : Object.keys(schema.properties || {}).slice(0, 1);
-  return Object.fromEntries(names.map(name => [name, words]));
+  const fill = property => {
+    if (property.type === "array") {
+      return property.items?.enum || [];
+    }
+    if (property.enum) {
+      return property.enum[0];
+    }
+    return property.type === "boolean" ? true : words;
+  };
+  return Object.fromEntries((schema.required || []).map(name => [name, fill(schema.properties?.[name] || {})]));
 }
 
 /** The script: what a model would decide, written as plain rules. */
@@ -47,18 +59,19 @@ function decide(body) {
     return { words: `FINAL: ${String(last.content).slice(0, 4000)}` };
   }
   const asked = typeof last.content === "string" ? last.content : JSON.stringify(last.content);
-  const partner = named(new RegExp(`^${PARTNER_TOOL}$`));
+  const board = named(/check_records$/);
   const ownRecord = named(/get_record_status$/);
-  if (ownRecord && !partner) {
-    // This is the records office's own assistant. Asked to correct, it opens its own
-    // office's window. Asked anything else, it reads its own record.
-    const correct = named(/correct_register_entry$/);
-    return { tool: (/correct/i.test(asked) && correct ? correct : ownRecord).function.name };
+  if (ownRecord && !board) {
+    // This is an organisation's own assistant. It picks its own page action from what it
+    // was asked: accept a notice, issue notices, correct its entry, or read its record.
+    const wanted = /accept|present/i.test(asked) ? /present_correction_notice$/ : /issue/i.test(asked) ? /issue_correction_notices$/ : /correct/i.test(asked) ? /correct_register_entry$/ : null;
+    const chosen = (wanted && named(wanted)) || ownRecord;
+    return { tool: chosen.function.name, args: argsFor(chosen, asked) };
   }
-  if (partner && /records office/i.test(asked)) {
+  const partner = named(/\bbank\b/i.test(asked) ? new RegExp(`^${BANK_TOOL}$`) : /records office/i.test(asked) ? new RegExp(`^${PARTNER_TOOL}$`) : /^$/);
+  if (partner) {
     return { tool: partner.function.name, args: argsFor(partner, asked) };
   }
-  const board = named(/check_records$/);
   if (board) {
     return { tool: board.function.name };
   }
@@ -101,6 +114,10 @@ context.on("page", async popup => {
   const sample = popup.getByRole("button", { name: /sample person/i });
   await sample.waitFor({ timeout: 15000 });
   await sample.click();
+  const boxes = popup.locator('input[type="checkbox"]');
+  for (let index = 0; index < await boxes.count(); index += 1) {
+    await boxes.nth(index).check();
+  }
   await popup.locator('button[type="submit"]').click();
 });
 
@@ -174,6 +191,7 @@ try {
   const second = await ask("Ask the records office what it records about my case.");
   assert.ok(second.some(request => request.answer.tool === PARTNER_TOOL), "the assistant called the partner network");
   const partner = second.filter(request => !request.tools.includes(PARTNER_TOOL));
+  assert.ok(partner.length, "the records office's assistant got its own model requests");
   assert.ok(partner.some(request => /get_record_status$/.test(request.answer.tool || "")), "the records office's assistant ran its own page action");
   const partnerAnswer = partner.find(request => request.answer.words);
   assert.match(partnerAnswer?.answer.words || "", /deceased|death|record/i, "the records office read this case's record, so the case reference reached it privately");
@@ -187,12 +205,83 @@ try {
   assert.ok(windows[0].startsWith(RECORDS), `the window is on the records office's own origin: ${windows[0]}`);
   await page.waitForFunction(() => document.querySelector('#board [data-site="records"]')?.dataset.status === "corrected", null, { timeout: 30000 });
 
-  // 4. Nothing private was in any request to the model.
+  // 4. The assistant asks the records office's assistant for the notices. They come back
+  // to this page as private context, one for each organisation that holds a copy.
+  const marker = secrets.notice;
+  const fourth = await ask("Ask the records office to issue my correction notices.");
+  if (process.env.DEBUG_SCRIPT) console.log(JSON.stringify(fourth.map(request => [request.tools.length, request.answer.tool || request.answer.words.slice(0, 500)])));
+  assert.equal(windows.length, 2, "the records office opened its window again to issue the notices");
+  await page.waitForFunction(async fake => {
+    const { App } = await import("/page.js");
+    const held = App.page.desk.notices.bank;
+    return Boolean(held && held.token !== fake);
+  }, marker, { timeout: 30000 });
+  const tokens = await page.evaluate(async () => Object.values((await import("/page.js")).App.page.desk.notices).map(notice => notice.token));
+  assert.ok(tokens.length >= 4, `a notice for each holder: ${tokens.length}`);
+
+  // 5. The assistant asks the bank's assistant to accept its notice. The bank opens its own
+  // window, checks the notice and the visitor's identity there, and starts its review.
+  await ask("Ask the bank to accept my correction notice.");
+  assert.equal(windows.length, 3, "the bank opened one window of its own");
+  assert.ok(windows[2].startsWith(BANK), `the window is on the bank's own origin: ${windows[2]}`);
+  await page.waitForFunction(() => ["under_review", "alive"].includes(document.querySelector('#board [data-site="bank"]')?.dataset.status), null, { timeout: 30000 });
+
+  // 6. A no stops the page reading by itself. While the bank reviews, the page looks again
+  // every few seconds. The visitor is asked whether to forget the case and says no: from
+  // then on the page contacts no organisation until someone asks it to.
+  const partnerReads = [];
+  page.on("request", request => {
+    const to = new URL(request.url()).origin;
+    if (to !== new URL(DESK).origin && !request.url().startsWith(router)) {
+      partnerReads.push(to);
+    }
+  });
+  await page.waitForTimeout(6000);
+  assert.ok(partnerReads.length > 0, "before the no, the page was looking again by itself");
+  const answered = page.evaluate(async () => {
+    const { AssistantMount } = await import("/site.js");
+    return AssistantMount.review([{ action: "reset_case", origin: location.origin, effect: "irreversible", arguments: {} }]);
+  });
+  await page.locator(".assistant-decline").click();
+  assert.equal(await answered, false, "the visitor kept the case");
+  await page.waitForTimeout(500);
+  partnerReads.length = 0;
+  await page.waitForTimeout(9000);
+  assert.deepEqual(partnerReads, [], "after the no, the page read nothing by itself");
+
+  // 7. Just after a no, the Allow button waits for the assistant too. A new case, no
+  // permission yet, and the visitor has just refused something: pressing Allow reads
+  // nothing at once, and reads everything a few seconds later when no turn has started.
+  await page.evaluate(async () => {
+    const { App } = await import("/page.js");
+    await App.page.desk.reset();
+    App.page.desk.open();
+    App.page.desk.consent = false;
+    App.page.desk.refusedAt = Date.now();
+    App.page.ui.render();
+  });
+  partnerReads.length = 0;
+  await page.locator("#allow").click();
+  await page.waitForTimeout(3000);
+  assert.deepEqual(partnerReads, [], "right after a no, Allow waits before it reads");
+  for (let waited = 0; waited < 12000 && new Set(partnerReads).size < 5; waited += 500) {
+    await page.waitForTimeout(500);
+  }
+  assert.ok(new Set(partnerReads).size >= 5, "with no turn started, the reads go ahead");
+
+  // 8. Nothing private was in any request to the model: not the case reference, not the
+  // stand-in notice, and not one of the real signed notices.
+  for (const [index, request] of sent.entries()) {
+    for (const token of tokens) {
+      assert.ok(!request.text.includes(token), `model request ${index + 1} contains a signed notice`);
+      assert.ok(!request.text.includes(token.split(".")[2]), `model request ${index + 1} contains a notice's signature`);
+    }
+  }
   for (const [index, request] of sent.entries()) {
     assert.ok(!request.text.includes(secrets.reference), `model request ${index + 1} contains the case reference`);
     assert.ok(!request.text.includes("private-notice-marker"), `model request ${index + 1} contains a notice`);
   }
-  console.log(`PASS: ${sent.length} model requests, the partner assistant read and corrected its own record, and none contained the case reference or a notice`);
+  console.log(`PASS: ${sent.length} model requests. The records office corrected its entry and issued the notices, the bank accepted its notice, each through its own assistant and its own window, and no request contained the case reference or a notice`);
 } finally {
   await browser.close();
   model.close();

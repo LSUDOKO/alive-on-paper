@@ -140,6 +140,13 @@ export class Institution {
       if (request.method !== "POST") {
         return json({ ok: false, reason: "Not found." }, 404);
       }
+      // A change may only come from one of this organisation's own pages. A page on another
+      // site cannot post here, even with a plain form that skips the browser's preflight.
+      // The sample controls (clock, reset) are the one exception. A server has no Origin.
+      const from = request.headers.get("origin");
+      if (from && from !== this.origin && !url.pathname.startsWith("/api/sim/")) {
+        return json({ ok: false, reason: "Changes are only accepted from this organisation's own pages." }, 403);
+      }
       const body = await readBody(request);
       if (route === "POST /api/desk/visit") {
         return json(await this.deskVisit(body));

@@ -76,7 +76,7 @@ agentic web is for.
 - Private context (`sly_data`) with named fields carries the case reference and the
   notices, so they never enter a prompt.
 - A small open package, `correction-notice`: ES256 signed notices with Web Crypto, no
-  dependencies, 16 tests.
+  dependencies, 18 tests.
 - Cloudflare Pages for the six sites, one D1 database per organisation.
 - No accounts, no analytics, no script loaded from another site. The visitor's model key
   stays in the browser and goes only to the model provider they choose.
@@ -85,13 +85,14 @@ agentic web is for.
 
 - The organisers' Stage 1 check passes on all six live sites with no warnings. The
   output of each run is in `docs/conformance/`.
-- 48 unit tests, including the attacks on the notice and three simultaneous uses of one
-  notice.
+- 51 unit tests, including the attacks on the notice, three simultaneous uses of one
+  notice, and a change posted from another site.
 - A browser test of a whole case on the live sites: every record from deceased to alive,
   still alive a month later, and all six attacks refused.
 - An assistant test with a scripted model on the live sites: our assistant asks the
-  records office's assistant to correct its entry, that assistant opens its own window,
-  and no model request contains the case reference or a notice.
+  records office's assistant to correct its entry and issue the notices, then asks the
+  bank's assistant to accept its notice. Each opens its own window, and none of the 18
+  model requests contains the case reference or a notice.
 - A measured comparison on thirty sample cases: wrong records left after a month were
   120 of 150 when only the source is corrected, 26 with letters in any order, 13 with
   letters and one retry, and 0 with Alive on Paper. This is a simulation on our own

@@ -186,6 +186,15 @@ export class RealRules {
     };
     const waits = waitingOn(item, this.entries).map(id => this.byId[id]?.name).filter(Boolean);
     const parts = [];
+    // Someone arriving midway through a real case needs to record a day that has passed.
+    const when = el("input");
+    when.type = "date";
+    when.value = today;
+    when.max = today;
+    when.setAttribute("aria-label", `Date for ${item.name}`);
+    const day = () => (/^\d{4}-\d{2}-\d{2}$/.test(when.value) && when.value <= today ? when.value : today);
+    const dated = el("label", "on ", "track-date");
+    dated.append(when);
     if (state.stage === "held") {
       parts.push(el("span", `Corrected on ${longDate(state.since)}, and still correct when you looked again on ${longDate(state.heldOn)}. Done.`, "track-words"));
       parts.push(button("Undo", () => this.mark(item.id, { heldOn: undefined })));
@@ -194,18 +203,19 @@ export class RealRules {
         ? `It went back to deceased on ${longDate(state.wentBackOn)}. Ask who sent them the old file, correct that organisation, then send this again.`
         : waits.length ? `Wait: ${waits.join(" and ")} must be corrected first.` : "Nothing sent yet.";
       parts.push(el("span", words, "track-words"));
-      parts.push(button("I sent this today", () => this.mark(item.id, { sentOn: today })));
+      parts.push(button("I sent this", () => this.mark(item.id, { sentOn: day() })), dated);
     } else if (state.stage === "sent") {
       parts.push(el("span", `Sent on ${longDate(state.since)}. ${state.due ? "No answer in 30 days: write or call again." : `No answer by ${longDate(state.chaseOn)}? Write or call again.`}`, "track-words"));
-      parts.push(button("They corrected it", () => this.mark(item.id, { correctedOn: today })), button("Undo", () => this.mark(item.id, null)));
+      parts.push(button("They corrected it", () => this.mark(item.id, { correctedOn: day() })), dated, button("Undo", () => this.mark(item.id, null)));
     } else {
       parts.push(el("span", `Corrected on ${longDate(state.since)}. ${state.due ? "Look again now: ask what they record about you today." : `Look again on ${longDate(state.recheckOn)}: an old file can put the entry back.`}`, "track-words"));
       const reminder = el("a", "Add the re-check to my calendar", "chip");
       reminder.download = `recheck-${item.id}.ics`;
       reminder.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(calendarFor(`Check ${item.name} again`, state.recheckOn, `Ask ${item.name} what it records about you today. A record corrected once can go back to deceased when an old file is loaded again.`))}`;
       parts.push(
-        button("I looked again: still correct", () => this.mark(item.id, { heldOn: today })),
-        button("It went back to deceased", () => this.replace(item.id, { wentBackOn: today })),
+        button("I looked again: still correct", () => this.mark(item.id, { heldOn: day() })),
+        button("It went back to deceased", () => this.replace(item.id, { wentBackOn: day() })),
+        dated,
         reminder,
         button("Undo", () => this.mark(item.id, { correctedOn: undefined })),
       );

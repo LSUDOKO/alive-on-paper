@@ -230,6 +230,7 @@ export class CaseDesk {
     if (refusal) {
       return refusal;
     }
+    this.readsOwed = false;
     await Promise.all(Object.keys(this.sites).map(id => this.check(id, options)));
     this.watch();
     return { ok: true };
@@ -351,6 +352,9 @@ export class CaseDesk {
     if (this.watchTimer || !this.consent) {
       return;
     }
+    // A stop that arrives while a tick is still reading must also keep that tick from
+    // starting the next one, so each watch carries the number of stops it began after.
+    const stops = this.watchStops || 0;
     const tick = async () => {
       this.watchTimer = null;
       const reviewing = Object.values(this.records).some(record => record?.status === "under_review");
@@ -360,6 +364,9 @@ export class CaseDesk {
       }
       if (!this.busy && !document.hidden) {
         await Promise.all(Object.keys(this.sites).map(id => this.check(id, { quiet: true })));
+      }
+      if ((this.watchStops || 0) !== stops) {
+        return;
       }
       this.watchTimer = setTimeout(tick, WATCH_MS);
       this.changed("watch");
@@ -372,6 +379,7 @@ export class CaseDesk {
   }
 
   stopWatching() {
+    this.watchStops = (this.watchStops || 0) + 1;
     clearTimeout(this.watchTimer);
     this.watchTimer = null;
   }

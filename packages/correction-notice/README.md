@@ -71,7 +71,8 @@ The issuer publishes its public keys as `{ "keys": [ …JWK ] }` at
 3. The signature matches a key the issuer publishes under that `kid`.
 4. `aud` is the receiver's own origin.
 5. `rec` matches the record the receiver is being asked to change.
-6. `finding` is `entered_in_error`.
+6. `finding` is `entered_in_error`, `corrects` is the kind of record the receiver expects
+   (`death_record` unless it says otherwise), and `effect` is `remove_flag_for_review`.
 7. The notice is not dated in the future, has not expired, and was not issued to last
    longer than 900 seconds.
 8. The receiver has not used this `jti` before (`isUsed`).
@@ -108,8 +109,8 @@ Each refusal has a code and a sentence a person can read. They are listed in `RE
 node --test packages/correction-notice
 ```
 
-The tests forge, re-address, extend, replay, withdraw and re-sign notices and check that
-each one is refused with the right code.
+The 18 tests forge, re-address, extend, replay, withdraw and re-sign notices and check
+that each one is refused with the right code.
 
 ## Licence
 
