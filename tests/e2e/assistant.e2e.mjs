@@ -182,6 +182,25 @@ try {
   }, [router]);
   await page.waitForTimeout(1000);
 
+  // A notice signed after a press on the page's own button reaches the chat's private context
+  // at once, and one that was already used never comes back.
+  const reach = await page.evaluate(async () => {
+    const { App } = await import("/page.js");
+    for (let i = 0; i < 80 && !App.page.engine?.slyData; i += 1) {
+      await new Promise(resolve => { setTimeout(resolve, 250); });
+    }
+    const { desk, engine } = App.page;
+    desk.keepNotices({ notice_health: "a.page.notice" }, Date.now() + 600000);
+    const held = engine.slyData.notice_health;
+    desk.spent.health = "a.page.notice";
+    delete desk.notices.health;
+    const again = desk.keepNotices({ notice_health: "a.page.notice" });
+    delete desk.spent.health;
+    delete engine.slyData.notice_health;
+    return { held, again };
+  });
+  assert.deepEqual(reach, { held: "a.page.notice", again: 0 });
+
   // 1. The assistant reads the board through this page's own action.
   const first = await ask("What do my records say right now?");
   assert.ok(first.some(request => /check_records$/.test(request.answer.tool || "")), "the assistant called the page's check_records action");

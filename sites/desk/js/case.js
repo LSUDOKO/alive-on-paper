@@ -300,7 +300,7 @@ export class CaseDesk {
     let kept = 0;
     for (const id of this.holders) {
       const token = slyData[`notice_${id}`];
-      if (typeof token === "string" && token && this.notices[id]?.token !== token) {
+      if (typeof token === "string" && token && this.notices[id]?.token !== token && this.spent[id] !== token) {
         this.notices[id] = { token, expiresAt: expiresAt || CaseDesk.expiryOf(token) };
         kept += 1;
       }
