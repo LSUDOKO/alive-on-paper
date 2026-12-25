@@ -12,10 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VO, CACHE = HERE / "audio" / "vo", HERE / "out" / "words"
-# Seconds of picture before each line, and after the last one.
-AIR = {"01-hook": 0.7, "02-chain": 0.8, "03-line": 1.3, "04-stat": 0.8, "05-product": 2.2, "06-today": 0.6, "07-notice": 1.7,
-       "08-window": 0.9, "09-order": 1.2, "10-recheck": 0.9, "11-agents": 3.1, "12-cheat": 1.5, "13-measured": 1.4, "14-real": 1.4, "15-close": 1.94}
-TAIL = 3.95
+# Seconds of picture after the last line. The picture before each line is its "air" in script.json.
+TAIL = 5.5
 
 
 def tokens(text):
@@ -26,14 +24,23 @@ def seconds(wav):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)], capture_output=True, text=True, check=True).stdout)
 
 
-def heard(wav):
-    """Words with times from Whisper, cached per version of the file."""
-    out = CACHE / f"{wav.stem}-{int(wav.stat().st_mtime)}.json"
-    if not out.exists() and shutil.which("whisper-ctranslate2"):
+def cached(wav):
+    """Whisper's words for this version of the file."""
+    return CACHE / f"{wav.stem}-{int(wav.stat().st_mtime)}.json"
+
+
+def listen(wavs):
+    """Transcribe every new line in one Whisper run."""
+    new = [w for w in wavs if w.exists() and not cached(w).exists()]
+    if new and shutil.which("whisper-ctranslate2"):
         CACHE.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["whisper-ctranslate2", str(wav), "--model", "small", "--language", "en", "--output_format", "json", "--word_timestamps", "True", "--output_dir", str(CACHE)], check=True, capture_output=True)
-        (CACHE / f"{wav.stem}.json").rename(out)
-    return [w for s in json.loads(out.read_text())["segments"] for w in s.get("words", [])] if out.exists() else []
+        subprocess.run(["whisper-ctranslate2", *map(str, new), "--model", "small", "--language", "en", "--output_format", "json", "--word_timestamps", "True", "--output_dir", str(CACHE)], check=True, capture_output=True)
+        for wav in new:
+            (CACHE / f"{wav.stem}.json").rename(cached(wav))
+
+
+def heard(wav):
+    return [w for s in json.loads(cached(wav).read_text())["segments"] for w in s.get("words", [])] if cached(wav).exists() else []
 
 
 def words(text, wav, length):
@@ -61,12 +68,13 @@ def stamp(t):
     return f"{int(t // 3600):02}:{int(t // 60 % 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}"
 
 
-now, lines = 0.0, []
-for line in json.loads((HERE / "script.json").read_text()):
+now, lines, script = 0.0, [], json.loads((HERE / "script.json").read_text())
+listen([VO / f"{line['id']}.wav" for line in script])
+for line in script:
     wav = VO / f"{line['id']}.wav"
     real = wav.exists() and wav.stat().st_size > 1000
     length = seconds(wav) if real else len(line["text"].split()) / 2.7
-    now += AIR[line["id"]]
+    now += line["air"]
     lines.append({"id": line["id"], "start": round(now, 3), "end": round(now + length, 3), "text": line["text"], "words": [[w, round(now + t, 3)] for w, t in words(line["text"], wav if real else Path("/none"), length)]})
     now += length
 table = {"duration": round(now + TAIL, 2), "lines": lines}

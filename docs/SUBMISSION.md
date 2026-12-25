@@ -67,10 +67,11 @@ All 15 are in `docs/devpost/gallery/`, 2400 x 1600.
 
 ## Before you submit
 
-- [ ] **Video.** Upload the film to YouTube as Public and paste the link into Devpost and
+- [ ] **Video.** Upload one film to YouTube as Public and paste the link into Devpost and
       the README. The rules say the video "should be less than two (2) minutes. Judges are
-      not required to watch beyond two minutes", so the first two minutes carry the whole
-      case. Put the music credit from `video/README.md` in the description.
+      not required to watch beyond two minutes". There are two files in `video/out/`:
+      `alive-on-paper-short.mp4` fits that limit, and `alive-on-paper.mp4` (3:46) goes
+      through every feature. Put the music credit from `video/README.md` in the description.
 - [ ] **Voice.** The rules say the video "must include the Entrant explaining the Project
       (not AI generated)". The film's narration is a synthetic voice. To use your own,
       replace the line files in `video/audio/vo/` as `video/README.md` describes.

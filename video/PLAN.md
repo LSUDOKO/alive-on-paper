@@ -1,84 +1,83 @@
-# Alive on Paper: launch film plan
+# Alive on Paper, the film: version 2
 
-## Brief
+Length 3:46. The first 1:35 stands alone, because the event says judges need not watch past two minutes. The rest goes deeper: what the challenge asks for, the architecture, every other feature.
 
-- Length 1:45 to 1:55. Hard limit 2:00 (the hackathon rejects longer films). 1920x1080, 60 fps if the render allows, else 30.
-- Audience: hackathon judges who score technology, design, impact and idea. They must understand the problem in 20 seconds, see the real product working, and remember one line.
-- Tone: calm, serious, humane. A man was declared dead by a typing error. No jokes, no mascot.
-- The one idea only this film owns: **the rubber stamp**. DECEASED is stamped once and copies itself from card to card. The film ends when every stamp says ALIVE, and stays ALIVE a month later.
-- Line to remember: "Death travels by itself. Being alive does not."
+## What changes from version 1
 
-## Brand
+| Version 1 | Version 2 |
+|---|---|
+| Still captures in boxes | Real Chrome windows recorded on the live sites, address bar visible, cursor moving |
+| Dark from start to end | Three grounds that alternate: cream paper, cobalt, ink |
+| Slow holds | Every shot carries a shape into the next: a stamp, a torn sheet, a button that opens into a world |
+| Music too quiet to notice | Music from the first frame, full level between lines, dipped but present under the voice |
+| One line about agents | The challenge named on screen, each requirement tied to live footage |
 
-- Ground: ink black `#05060a`. Accent: cobalt `#2B50FF`, highlight `#7F98FF`, pale `#C9D4FF`. Stamp red `#FF5A5F` (deep `#B3261E`). Paper cream `#F1EEE6`. Amber `#F2B04A` for "under review".
-- Type: Outfit (UI and headlines, weight 600, tight tracking), Instrument Serif italic (the quoted line and emphasis), JetBrains Mono (small labels). Files in `assets/fonts/`.
-- Texture: fine film grain, torn paper edges (`sites/desk/media/tear-*.svg`, `fringe-*.svg`), liquid-glass pills, chrome-gradient wordmark. See `sites/desk/styles.css` for the exact tokens.
-- Logo: `sites/desk/media/mark.svg` (may be replaced by a new mark before the render: read the file at build time, do not hard-code its shape).
-- Photographic plates (made for this project): `assets/generated/letter.png`, `stamp.png`, `cards.png`, `wendell.png`.
+## Look
 
-## What to take from the reference film
+- Type: Outfit for statements, Instrument Serif italic for the human line, JetBrains Mono for addresses and labels. Nothing under 28 px.
+- Colour: paper `#F1EEE6`, cobalt `#2B50FF`, ink `#05060A`, red only for "deceased".
+- Objects: photoreal 3D renders made with Codex image generation. Each organisation has one: register (records office), coins and passbook (pension fund), vault door (bank), folders (credit bureau), pill bottle (health plan). Also a stamp, a sealed envelope (the notice), a database, a key, a glass window, a torn sheet.
+- Footage sits in large windows and the camera goes to the part being talked about.
 
-Full notes: `video/reference/REFERENCE.md`. Use its craft, not its brand, copy, mascot or colours.
+## Renderer
 
-1. Leave fast with blur, land soft and sharpen (4 to 8 frames out, about 0.2 s in).
-2. A shape in the headline grows to become the next scene (their pill; ours is the red stamp rectangle and the paper card).
-3. Cursor order: cursor arrives and waits, camera pushes in about 1.25x, cursor lands, the button answers, the picture changes on the click.
-4. Jump zoom to a click, 1.8x to 2.4x, with a large cursor (black arrow, thick white outline).
-5. Carry one object across scenes: the stamp, and the five record cards.
-6. Whip scroll between product sections.
-7. New text arrives in cobalt and settles to cream in 0.2 to 0.4 s. One idea on screen at a time, 2 to 5 words.
-8. End card: line first, then button, then logo, a click, a sheen, then 1.5 s still.
+The existing one (HTML, GSAP, headless Chrome, ffmpeg). It already takes its timing from the words of the narration and it can hold recorded video frame by frame. Remotion would render at the same speed and would mean rebuilding the timing, the sound events and the checks for no visible gain.
 
-With narration, hold each idea 2.5 to 4 s. Do not copy the reference's 1.7 s pace.
+## Beats
 
-## Narration
+Times are targets. The narration sets the real ones (`timing.py`).
 
-`video/script.json` has 15 lines. `video/audio/vo/<id>.wav` holds one local synthetic voice file per line (Chatterbox). Read each file's real duration and build the timeline from them, with 0.25 to 0.6 s of air between lines. If the total passes 1:55, tighten the air first, then shorten holds; do not speed up the voice beyond 1.06x.
+### Part one, 0:00 to 1:55
 
-Narration must be swappable: keep one audio file per line and one timing table, so a recorded human voice can replace the files and the film re-times from durations.
+| Time | Beat | Picture | Ground | Sound |
+|---|---|---|---|---|
+| 0:00 | Wendell, 71, alive | Portrait, large; name and age arrive as words | paper | music, muffled as if from another room |
+| 0:05 | The bank writes to his estate | Folded letter rises, stamp comes down: DECEASED | paper | stamp, music dips |
+| 0:09 | One wrong digit, copied | Register, then coins, vault, folders and pills; the red mark jumps from each to the next | ink | a hit per copy |
+| 0:16 | Death travels by itself. Being alive does not. | Two lines of type | red, then paper | silence before the second line |
+| 0:20 | 12,504 in one year | Number counts up, fills the frame | cobalt | ticks |
+| 0:26 | Alive on Paper, for the Open Agentic Web Challenge | Logo draws itself, chrome wordmark, then the site opens behind it | cobalt to ink | music opens fully here |
+| 0:32 | Five organisations say deceased | Live: open the case, allow, five cards | window | clicks, five stamps |
+| 0:40 | One thing to do today | Live: trace, then the Today card | window | |
+| 0:46 | Ask the assistant | Live: "Do the next step for me", the records office's assistant is called | window, label "scripted model" | keys, ping |
+| 0:55 | You say yes, the office corrects | Live: consent card, the office's own window, the card flips to corrected | window | click, chime |
+| 1:01 | The signed notice | Envelope with cobalt seal; four facts snap on: one record, one receiver, 15 minutes, one use | cobalt | four hits |
+| 1:09 | Each decides for itself | Live: the bank's window, identity, review, alive | window | |
+| 1:17 | A month later | Live: clock forward, still alive | window | |
+| 1:22 | Forged, refused | Live: the cheat lab, the verdict in close-up | window, red flash | hit |
+| 1:28 | Measured | Bars: 120, 26, 13, 0 of 150, labelled simulation | paper | |
+| 1:37 | Architecture, short | Six glass windows on a ring, database under each, one line at a time | ink | |
+| 1:49 | Being alive can travel too | Red marks turn cobalt along the same chain | cobalt | music resolves |
 
-## Shots
+### Part two, 1:55 to 4:15
 
-Times are targets; the voice files decide.
-
-| # | Line | Picture | Move |
-|---|---|---|---|
-| 1 | 01-hook | Black. `wendell.png` fades up, slow push. Cut to `letter.png`: camera drifts along "To the estate of the late Mr W. Arkwright". | Slow drift. On "dead": a red DECEASED stamp slams onto frame (scale 2.4 to 1, 5 frames, 1-frame shake). |
-| 2 | 02-chain | The stamp rectangle becomes a cream record card "Calderbrook Vital Records Office". Four more cards fan in: Windrose Pension Fund, Mellifera Health Plan, Harrowgate Savings, Trianon Credit Bureau. A stamp lands on each as it is named, in the order the error travelled, with a cobalt line drawing from the card it was copied from. | 3D card stack in perspective, one hit per name. |
-| 3 | 03-line | All cards drop away. Serif italic line, centred: "Death travels by itself." in stamp red, then "Being alive does not." in cream. | Per-word reveal. Hold. |
-| 4 | 04-stat | Big rolling counter to **12,504**. Small mono label: "deaths Social Security posted in 2025 and later found were wrong (its Inspector General)". | Rolling digits, 0.8 s. |
-| 5 | 05-product | Logo animation: the mark draws on, wordmark "alive on paper" rises per letter in chrome gradient. Then the real site: hero, then the case board with five cards all stamped Deceased. | Logo 1.5 s. Pull back to reveal the product in a rounded window on black. |
-| 6 | 06-today | Real UI: the "Today, do this one thing" card. Cursor arrives, camera pushes in, click on the one button. | Cursor order from the reference. |
-| 7 | 07-notice | The records office's own window opens (real capture). Then a designed close-up of the correction notice as a paper slip: issuer, one record, one receiver, "works once", a 15:00 countdown ticking, a signature line drawn in cobalt. | Jump zoom. Countdown ticks. |
-| 8 | 08-window | Real capture: the bank's own window with its identity check; status goes "Under review" (amber, dashed stamp) and then "Alive" (cobalt stamp lands). | Stamp motif again, now cobalt. |
-| 9 | 09-order | Diagram from the real trace: bank to credit bureau. Credit card flips to Alive, a calendar page turns to "next month", the bank's file arrives and the red stamp slams back on. Card shakes. | The relapse must be clear with the sound off. |
-| 10 | 10-recheck | Real UI: all five cards Alive; cursor clicks "Let a month pass, then check again"; tally reads "All 5 records say you are alive". | Whip scroll in, hold. |
-| 11 | 11-agents | Architecture, animated: six sites as six separate rounded tiles, each with its own small assistant dot and its own database cylinder. The main site's assistant sends a request line to one organisation's assistant; a consent card pops; a sealed envelope labelled "private context: case number, notice" travels beside the line and never passes through the box labelled "model". | Lines draw, envelope travels on a curve. This is the architecture scene: keep it readable. |
-| 12 | 12-cheat | Real UI: the cheat lab. Four fast hits, one per word: "Forged", "Replayed", "Redirected", then a big red "Refused" verdict with the organisation's own words. Use `stamp.png` as the lead-in plate. | Volley cuts, 0.45 s each. |
-| 13 | 13-measured | Three bars from the real Measured section: 120, 26, 0 of 150. The 0 bar in cobalt. Small label: "simulation on sample organisations". | Bars grow, counter rolls. |
-| 14 | 14-real | Real UI: the real-rules list (Social Security first) and the letter filling in. | Whip scroll, typed letter. |
-| 15 | 15-close | Five cards in a row, each takes a cobalt ALIVE stamp in turn. A small "one month later" tick, they stay ALIVE. Then end card: wordmark, the line "Every record corrected. Still corrected next month.", a glass button that widens to `alive-on-paper.pages.dev`, one click, a sheen. Hold 1.5 s. | End card pattern from the reference. |
-
-## Real product footage
-
-Capture from the live site with Playwright at device scale 2: `https://alive-on-paper.pages.dev`. `tests/e2e/case.e2e.mjs` shows how to drive a whole case, including the organisations' windows. Capture stills of each state (and short frame sequences where the UI itself animates), then move the camera and the cursor in the composition. Do not fake UI that exists; mock only the designed scenes (notice close-up, architecture, relapse diagram).
+| Time | Beat | Picture |
+|---|---|---|
+| 1:55 | What the challenge asks for | Title, then five requirement tiles; each one opens into footage and gets its tick |
+| 2:01 | 1. Public agent network | Live: `alive_on_paper.network.json`, `agent-manifest.json`, `links.json` by address |
+| 2:08 | 2. Runtime in the browser | Live: `runtime/index.js` |
+| 2:13 | 3. Your own model and key | Live: the settings; drawn path from browser to provider |
+| 2:20 | 4. Agents that use the website | Live: "What do my records say, and what should I do first?"; a pasted letter |
+| 2:31 | 5. Agents that call other sites | Live: consent card, the pension fund's own window, its refusal and reason |
+| 2:41 | The five partner sites | Live tabs, one after another: page, assistant, manifest, network, each with its address |
+| 2:56 | Stage 1 check | Six rows, PASS, 0 warnings, from `docs/conformance` |
+| 3:01 | Architecture, inside | Case desk, letter reader, rules guide; private context on its own lane that never touches the model; the organisation's window writing to its own database |
+| 3:22 | Order matters | Live: credit corrected too early, a month passes, deceased again |
+| 3:29 | What left this page | Live: the receipt |
+| 3:33 | Real rules | Live: seven offices, the letter, the dates |
+| 3:41 | Six attacks | Live: the cheat lab, one refusal per phrase |
+| 3:52 | Reuse | One file, one template, a seventh window joins the ring |
+| 4:00 | Volley and close | Fast cuts of everything seen, then logo, promise, address |
 
 ## Sound
 
-- Voice: the files above.
-- Music: one calm, modern bed, about 100 to 120 BPM, low at the start, lifts at shot 5 and at the close. No vocals. Duck 8 to 10 dB under the voice.
-- Effects: a stamp thud on every stamp hit (the signature sound), paper slides for cards, a soft tick for the countdown, short whooshes on whips, a soft click for cursor clicks.
-- Loudness: about -14 LUFS, true peak under -1 dB.
+- Music: "Inspired" by Kevin MacLeod, incompetech.com, CC BY 4.0. 120 beats a minute, steady from the first second, longer than the film. A low-pass filter holds it back until the logo and then opens.
+- Voice: the local synthetic voice. Music about 9 dB under it, never lower than audible.
+- Effects on cuts, clicks and stamps, placed by the film itself.
+- Target: -14 LUFS, true peak under -1 dB.
 
-## Review gates before hand-over
+## What is real
 
-1. Stills of every shot checked for overflow, overlap, tiny text (nothing under 28 px at 1080p) and spelling.
-2. Every number and quoted line matches the product and the README.
-3. The film makes sense with the sound off (captions optional, on-screen text carries it).
-4. `ffprobe`: under 2:00, 1920x1080, audio present.
-5. The organisations are named as made-up samples at least once on screen.
-
-## Output
-
-- `video/out/alive-on-paper.mp4` (git-ignored), plus `video/out/poster.png`.
-- Source of the film under `video/` in the repo, with a short `video/README.md` saying how to re-render and how to swap the narration.
+- Every window with an address bar is a recording of the live sites (`record.mjs`). The cursor is redrawn larger at the recorded positions. Waiting time is cut.
+- No real model key was used. In the assistant footage the words come from a stand-in model; the calls, consent cards, windows, signatures and record changes are the live product. This is labelled on screen.
+- Portrait, objects, architecture, bars and check table are drawn or generated. The numbers come from `docs/measured.json` and `docs/conformance`.

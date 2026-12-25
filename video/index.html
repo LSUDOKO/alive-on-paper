@@ -16,33 +16,47 @@ html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; backgro
 .scene { overflow: hidden; }
 .at { position: absolute; }
 .o0 { transform-origin: 0 0; }
-.glow { background: radial-gradient(60% 60% at 50% 45%, rgba(43,80,255,.30), rgba(20,35,122,.12) 55%, transparent 78%); }
-.vignette { background: radial-gradient(75% 75% at 50% 50%, transparent 55%, rgba(2,3,6,.62)); pointer-events: none; }
 .serif { font-family: "Instrument Serif"; font-weight: 400; letter-spacing: -.01em; }
-.mono { font-family: "JetBrains Mono"; font-weight: 500; }
+.mono { font-family: "JetBrains Mono"; font-weight: 500; letter-spacing: -.02em; }
 .line { position: absolute; left: 0; width: 1920px; text-align: center; white-space: pre; }
+.big { font: 600 150px/1.02 "Outfit"; letter-spacing: -.045em; }
 .chrome { background: linear-gradient(180deg,#fff 0%,#eef0f6 34%,#9a9fb2 58%,#5d6275 64%,#f5f6fb 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pic { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-size: 100% 100%; background-repeat: no-repeat; }
-.frame { position: absolute; overflow: hidden; border-radius: 30px; background: var(--ink); box-shadow: 0 0 0 1.5px rgba(201,212,255,.28), 0 50px 120px rgba(0,0,0,.75), 0 0 140px rgba(43,80,255,.22); }
-.bar { position: absolute; left: 0; right: 0; top: 0; height: 66px; background: #10131f; color: #dfe3f0; display: flex; align-items: center; justify-content: center; font: 500 30px "JetBrains Mono"; z-index: 2; border-bottom: 1px solid var(--line); }
-.hot { position: absolute; background-repeat: no-repeat; }
 
-/* record cards and stamps */
-.rec { position: absolute; width: 620px; height: 400px; border-radius: 26px; color: #14151b; background: url("assets/paper.jpg"), linear-gradient(170deg,#f9f6ef,#ddd8cb); background-blend-mode: multiply; box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1.5px rgba(20,21,27,.12), 0 34px 70px rgba(0,0,0,.55); }
-.rec .kick { position: absolute; left: 40px; top: 34px; right: 30px; font: 500 28px/1.2 "JetBrains Mono"; color: #5a5d6b; white-space: nowrap; letter-spacing: -.02em; }
-.rec .name { position: absolute; left: 40px; top: 84px; width: 540px; font: 600 48px/1.06 "Outfit"; letter-spacing: -.02em; }
-.rec .body { position: absolute; left: 40px; bottom: 34px; width: 540px; font: 400 30px/1.28 "Outfit"; color: #3b3d49; }
-.rec .seal { position: absolute; left: 40px; top: 196px; }
-.stamp { display: inline-block; white-space: nowrap; border: 7px solid currentColor; border-radius: 15px; padding: 8px 24px 9px 30px; font: 700 60px/1 "Outfit"; letter-spacing: .12em; text-transform: uppercase; color: var(--red-deep); -webkit-mask: url("assets/ink.png") 0 0 / 900px 450px; mask: url("assets/ink.png") 0 0 / 900px 450px; }
+/* three grounds */
+.paper { background: #e8e4d9 url("assets/sheet.jpg") 0 0 / 1100px 560px; color: #11131b; }
+.paper::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 80% at 50% 40%, rgba(255,255,255,.55), transparent 60%), radial-gradient(90% 90% at 50% 50%, transparent 60%, rgba(60,50,30,.18)); }
+.cobalt { background: #2b50ff; color: #fff; }
+.cloud { position: absolute; inset: -260px; background: radial-gradient(34% 26% at 18% 20%, rgba(255,255,255,.62), transparent), radial-gradient(38% 30% at 86% 78%, rgba(214,224,255,.60), transparent), radial-gradient(30% 34% at 78% 12%, rgba(120,150,255,.65), transparent), radial-gradient(44% 40% at 22% 92%, rgba(14,32,150,.65), transparent); }
+.ink { background: var(--ink); }
+.ink .cloud { background: radial-gradient(46% 40% at 50% 44%, rgba(43,80,255,.42), transparent), radial-gradient(30% 26% at 86% 12%, rgba(43,80,255,.24), transparent), radial-gradient(34% 34% at 8% 92%, rgba(43,80,255,.22), transparent); }
+.red { background: #c9261f; color: #fff6ef; }
+.red .cloud { background: radial-gradient(40% 40% at 20% 20%, rgba(255,140,120,.5), transparent), radial-gradient(50% 44% at 84% 86%, rgba(90,8,6,.6), transparent); }
+.sheet { position: absolute; left: -192px; width: 2304px; height: 1500px; background: #e8e4d9 url("assets/sheet.jpg") 0 0 / 1100px 560px; z-index: 9002; filter: drop-shadow(0 -14px 40px rgba(0,0,0,.45)); }
+.sheet i { position: absolute; left: 0; width: 2304px; height: 450px; background: url("assets/torn.webp"); }
+.sheet .t { top: -112px; } .sheet .u { bottom: -112px; transform: scaleY(-1); }
+
+/* recorded browser */
+.rig { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+.win { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #202124; box-shadow: 0 0 0 1px rgba(255,255,255,.20), 0 34px 80px rgba(3,8,40,.50), 0 6px 18px rgba(3,8,40,.35); }
+.win video, .pane video { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; display: block; }
+.pane { position: absolute; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.35), 0 40px 90px rgba(3,8,40,.45); }
+.pane .in { position: absolute; transform-origin: 0 0; width: 1440px; height: 810px; }
+.cursor { position: absolute; left: 0; top: 0; width: 74px; height: 92px; transform-origin: 0 0; z-index: 9; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+.ping { position: absolute; left: -45px; top: -45px; width: 90px; height: 90px; border-radius: 50%; border: 9px solid #fff; box-shadow: 0 0 0 5px rgba(43,80,255,.95), 0 0 50px rgba(43,80,255,.9); z-index: 8; }
+.spot { position: absolute; border-radius: 16px; box-shadow: 0 0 0 3px #5b7bff, 0 0 34px rgba(91,123,255,.85), 0 0 0 2600px rgba(4,6,16,.58); z-index: 6; }
+
+/* labels */
+.tag { position: absolute; display: inline-flex; align-items: center; gap: 18px; height: 78px; padding: 0 36px; border-radius: 39px; white-space: pre; font: 600 38px/1 "Outfit"; letter-spacing: -.02em; color: #fff; background: linear-gradient(180deg, rgba(38,46,84,.96), rgba(12,15,30,.97)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.42), inset 0 0 0 1.5px rgba(201,212,255,.24), 0 22px 50px rgba(3,8,40,.45); z-index: 30; }
+.tag.light { color: #11131b; background: linear-gradient(180deg,#fff,#ece8dd); box-shadow: inset 0 0 0 1.5px rgba(17,19,27,.10), 0 22px 50px rgba(3,8,40,.30); }
+.note { position: absolute; left: 0; width: 1920px; text-align: center; z-index: 30; }
+.note span { display: inline-block; padding: 11px 26px; border-radius: 28px; font: 500 28px/1.2 "JetBrains Mono"; letter-spacing: -.03em; color: #eef1ff; background: rgba(6,8,18,.88); }
+.obj { position: absolute; filter: drop-shadow(0 36px 40px rgba(20,16,8,.38)); }
+.ink .obj, .cobalt .obj { filter: drop-shadow(0 30px 44px rgba(0,0,20,.55)); }
+
+/* stamps, cards, glass */
+.stamp { display: inline-block; white-space: nowrap; border: 9px solid currentColor; border-radius: 18px; padding: 10px 28px 12px 34px; font: 700 76px/1 "Outfit"; letter-spacing: .12em; text-transform: uppercase; color: #c9261f; -webkit-mask: url("assets/ink.png") 0 0 / 760px; mask: url("assets/ink.png") 0 0 / 760px; }
 .stamp.alive { color: #2146f0; }
-.stamp.review { color: var(--amber); border-style: dashed; }
-.tilt { transform: rotate(-5deg); transform-origin: 50% 50%; }
-.tilt2 { transform: rotate(4deg); }
-
-/* liquid glass, as on the site */
-.glass { position: absolute; border-radius: 999px; color: #fff; background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.40), rgba(255,255,255,0) 55%), linear-gradient(180deg, rgba(110,139,255,.80), rgba(43,80,255,.62) 58%, rgba(20,35,122,.80)); box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(255,255,255,.12), inset 0 -18px 34px rgba(0,0,0,.28), inset 0 0 0 1.5px rgba(255,255,255,.24), 0 24px 70px rgba(43,80,255,.35); overflow: hidden; }
-.tile { position: absolute; border-radius: 30px; background: linear-gradient(180deg, rgba(28,33,56,.96), rgba(11,13,22,.97)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.26), inset 0 0 0 1.5px rgba(201,212,255,.20), 0 40px 90px rgba(0,0,0,.55); }
-.cursor { position: absolute; left: 0; top: 0; width: 74px; height: 92px; z-index: 40; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+.glass { position: absolute; border-radius: 34px; background: linear-gradient(180deg, rgba(34,42,82,.90), rgba(10,13,28,.94)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1.5px rgba(201,212,255,.20), 0 34px 80px rgba(0,0,0,.5); }
 svg { overflow: visible; }
 </style>
 </head>
@@ -51,8 +65,13 @@ svg { overflow: visible; }
 <script src="runtime/vendor/gsap.min.js"></script>
 <script src="runtime/motion.js"></script>
 <script src="assets/mark.js"></script>
-<script src="captures/shots.js"></script>
+<script src="out/footage/takes.js"></script>
 <script src="timing.js"></script>
 <script src="film.js"></script>
+<script src="part1a.js"></script>
+<script src="part1c.js"></script>
+<script src="part1b.js"></script>
+<script src="part2.js"></script>
+<script src="part2b.js"></script>
 </body>
 </html>
