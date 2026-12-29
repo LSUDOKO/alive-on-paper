@@ -4,6 +4,8 @@
 // It follows the agentify-website skill's site.js template. The greeting, the dialog
 // words, reviewDetails() and the attachEngine() call are this site's own.
 import { App } from "./page.js";
+import { offerTools } from "./js/webmcp.js";
+import { registerActions } from "./site-actions.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -16,7 +18,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can tell you what each organisation records about you, what to do next and why, read a letter you paste, and ask another organisation's assistant why it refused. For a real case, ask me what Social Security, the IRS, Medicare or a credit bureau needs.";
+  static GREETING = "I can tell you what each organisation records about you, what to do next and why, read a letter you paste, and ask another organisation's assistant why it refused. For a real case in the United States, India or the United Kingdom, ask me what each office needs.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -64,7 +66,9 @@ export class AssistantMount {
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        : booted.engine.publisherFundedLLM
+          ? "Assistant connected. This site pays for a small daily allowance, so you need no key."
+          : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -210,6 +214,24 @@ export class AssistantMount {
   }
 
   /**
+   * Ask the visitor before an outside agent, connected through WebMCP, runs an
+   * irreversible action. It is the same dialog and the same check as for this page's own
+   * assistant.
+   *
+   * :param action: The action name.
+   * :param args: The action's arguments.
+   * :return: True when the visitor confirms.
+   * :raises Error: The site's reason, when its own check refuses the action.
+   */
+  static async confirmForAgent(action, args) {
+    const content = AssistantMount.dialogContent({ action, arguments: args, origin: new URL(document.URL).origin, effect: "irreversible" });
+    if (content.refusal) {
+      throw new Error(content.refusal);
+    }
+    return new Promise(AssistantMount.openDialog.bind(null, content));
+  }
+
+  /**
    * Work out what the dialog says for one action: its words from DIALOGS, the readable
    * details and the exact call. This is plain data, so tests can check it.
    *
@@ -332,6 +354,10 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
+  // An agent in the visitor's own browser gets this page's actions, with or without the chat.
+  offerTools({ registerActions, confirm: AssistantMount.confirmForAgent })
+    .then(names => { document.documentElement.dataset.webmcp = String(names.length); })
+    .catch(error => console.error("WebMCP did not start", error));
   // The page counts as loaded only when the assistant is mounted. An open, hidden, empty
   // frame keeps the browser's load event waiting until then (20 seconds at most), so
   // anything that waits for "loaded" finds the chat already there, on a slow connection too.

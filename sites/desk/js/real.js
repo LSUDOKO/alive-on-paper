@@ -1,6 +1,7 @@
 // Real organisations: their own words, the order to work in, and a letter to send.
 import { el } from "./ui.js";
 import { calendarFor, progressOf, waitingOn } from "./progress.js";
+import { CHANNEL_WORDS, COUNTRIES, KIND_WORDS, countryFor, letterFor, orderReal, ruleDetail, ruleSummary } from "./rules.js";
 
 const TRACK_KEY = "alive-on-paper.real.v1";
 const longDate = isoDate => new Date(`${isoDate}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -10,81 +11,21 @@ const todayIso = () => {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 };
 
-const KIND_WORDS = { source: "Start here", credit_bureau: "Credit bureau", tax: "Tax", health: "Health cover", benefits: "Benefits" };
-const CHANNEL_WORDS = { in_person: "In person", mail: "By post", phone: "By phone", online: "Online" };
-
-/** Put each organisation after the ones it needs corrected first. */
-export function orderReal(organisations) {
-  const byId = new Map(organisations.map(item => [item.id, item]));
-  const done = [];
-  const visit = item => {
-    if (done.includes(item)) {
-      return;
-    }
-    for (const id of item.needs_first || []) {
-      if (byId.has(id) && byId.get(id) !== item) {
-        visit(byId.get(id));
-      }
-    }
-    done.push(item);
-  };
-  for (const item of organisations.filter(entry => entry.kind === "source")) {
-    visit(item);
-  }
-  for (const item of organisations) {
-    visit(item);
-  }
-  return done;
-}
-
-/** Write the letter for one organisation from its own list of papers. */
-export function letterFor(organisation, { name = "", address = "", checkedOn = "", byId = {} } = {}) {
-  const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-  const needs = (organisation.needs_first || []).map(id => byId[id]).filter(Boolean);
-  const lines = [
-    name || "[Your full name]",
-    address || "[Your mailing address]",
-    today,
-    "",
-    `To: ${organisation.name}`,
-    ...(organisation.contact ? organisation.contact.split("\n") : []),
-    "",
-    "Subject: I have been recorded as deceased by mistake",
-    "",
-    `Your records show me as deceased. That is a mistake. I am alive, and I am writing to ask you to correct it.`,
-    "",
-  ];
-  if (needs.length) {
-    // The letter must not claim what the sender has not done, so these lines are for the sender to keep or strike out.
-    lines.push(
-      `[Keep this line only if it is true. If it is not, correct ${needs.map(item => item.name).join(" and ")} first.]`,
-      `${needs.map(item => item.name).join(" and ")} has corrected its own record.${needs.some(item => item.gives) ? " I enclose its letter that says so." : ""}`,
-      "",
-    );
-  }
-  if (organisation.documents?.length) {
-    lines.push("I enclose (tick each one you put in the envelope, and strike out the rest):", ...organisation.documents.map(document => `  [ ] ${document}`), "");
-  }
-  lines.push(
-    "Please remove the deceased notice from my record, and tell me in writing when you have done so.",
-    "",
-    "Yours faithfully,",
-    "",
-    "",
-    name || "[Sign here]",
-    "",
-    `Before you send this: read ${organisation.steps[0]?.url || "the organisation's own page"}. We read it on ${checkedOn}, and rules change.`,
-  );
-  return lines.join("\n");
-}
-
 export class RealRules {
   constructor(data) {
     this.data = data;
-    this.order = orderReal(data.organisations);
+    this.all = orderReal(data.organisations);
     this.byId = Object.fromEntries(data.organisations.map(item => [item.id, item]));
-    this.selected = this.order[0]?.id || null;
     this.entries = this.loadEntries();
+    // Someone who has started keeps their country. Otherwise the browser's own language says.
+    const begun = this.all.find(item => this.entries[item.id]);
+    this.country = begun?.country || countryFor(navigator.languages?.[0] || navigator.language);
+    this.selected = this.order[0]?.id || null;
+  }
+
+  /** The organisations of the chosen country, in the order to work in. */
+  get order() {
+    return this.all.filter(item => item.country === this.country);
   }
 
   loadEntries() {
@@ -225,9 +166,20 @@ export class RealRules {
   }
 
   start() {
-    document.getElementById("real-checked").textContent = `We read each page on ${new Date(`${this.data.checked_on}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Rules change: open the link before you send anything.`;
-    const list = document.getElementById("real-list");
-    list.replaceChildren(...this.order.map(item => this.row(item)));
+    document.getElementById("real-checked").textContent = `We read the United States pages on ${new Date(`${this.data.checked_on}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Every quote shows its own date. Rules change: open the link before you send anything.`;
+    const choices = document.getElementById("real-countries");
+    choices.append(...COUNTRIES.map(({ code, name }) => {
+      const label = el("label", "", "country");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = "country";
+      radio.value = code;
+      radio.checked = code === this.country;
+      radio.addEventListener("change", () => this.setCountry(code));
+      label.append(radio, el("span", name));
+      return label;
+    }));
+    this.renderList();
     for (const input of document.querySelectorAll("#letter-form input")) {
       input.addEventListener("input", () => this.renderLetter());
     }
@@ -241,6 +193,25 @@ export class RealRules {
       pack.replaceChildren(el("pre", document.getElementById("letter-text").textContent));
       window.print();
     });
+    this.renderLetter();
+    this.renderProgress();
+  }
+
+  renderList() {
+    document.getElementById("real-list").replaceChildren(...this.order.map(item => this.row(item)));
+  }
+
+  /** Show another country's organisations. Marked dates in every country are kept. */
+  setCountry(code) {
+    if (code === this.country || !COUNTRIES.some(country => country.code === code)) {
+      return;
+    }
+    this.country = code;
+    this.selected = this.order[0]?.id || null;
+    for (const radio of document.querySelectorAll('#real-countries input')) {
+      radio.checked = radio.value === code;
+    }
+    this.renderList();
     this.renderLetter();
     this.renderProgress();
   }
@@ -285,9 +256,12 @@ export class RealRules {
       const link = el("a", step.page_title || new URL(step.url).host);
       link.href = step.url;
       link.rel = "noopener";
-      cite.append(link, ` · read ${this.data.checked_on}`);
+      cite.append(link, ` · read ${step.read_on || this.data.checked_on}`);
       quote.append(cite);
       entry.append(quote);
+      if (step.note) {
+        entry.append(el("p", step.note, "rule-note"));
+      }
       steps.append(entry);
     }
     const track = el("div", "", "track");
@@ -307,6 +281,7 @@ export class RealRules {
     if (!this.byId[id]) {
       return false;
     }
+    this.setCountry(this.byId[id].country);
     this.selected = id;
     for (const details of document.querySelectorAll(".real-item")) {
       details.dataset.selected = String(details.dataset.org === id);
@@ -334,20 +309,11 @@ export class RealRules {
   }
 
   /** The rules as data, for the assistant. */
-  summary() {
-    return this.order.map(item => ({ id: item.id, name: item.name, kind: item.kind, how: CHANNEL_WORDS[item.channel] || item.channel, summary: item.summary, correctFirst: item.needs_first || [] }));
+  summary(country) {
+    return ruleSummary(this.all, country);
   }
 
   detail(id) {
-    const item = this.byId[id];
-    if (!item) {
-      return null;
-    }
-    return {
-      id: item.id, name: item.name, summary: item.summary, correctFirst: item.needs_first || [], youLeaveWith: item.gives || null,
-      papers: item.documents || [], contact: item.contact || null,
-      steps: item.steps.map(step => ({ step: step.text, theirWords: step.quote, link: step.url })),
-      readOn: this.data.checked_on, warning: this.data.note,
-    };
+    return this.byId[id] ? ruleDetail(this.byId[id], this.data) : null;
   }
 }

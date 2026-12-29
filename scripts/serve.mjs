@@ -3,14 +3,23 @@
 //
 //   node scripts/serve.mjs [--target local] [--only desk,bank]
 //
+// To try the assistant without a key, name a model server on this machine that speaks the
+// chat-completions format, for the build and for this script:
+//   SITE_MODEL_URL=http://127.0.0.1:8099/v1 npm start
+//
 // Static files get the headers in each site's _headers file, as Cloudflare Pages applies them.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPair } from "../packages/correction-notice/correction-notice.js";
 import { Institution, MemoryStore } from "../institution/server/core.js";
+import { DeskServer } from "../sites/desk/server/desk.js";
+import { MemoryMeter } from "../sites/desk/server/site-model.js";
+import { declaredModels } from "./build-desk.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TYPES = {
@@ -45,7 +54,20 @@ function matches(pattern, pathname) {
   return pattern.endsWith("*") ? pathname.startsWith(pattern.slice(0, -1)) : pattern === pathname;
 }
 
-export async function startSites({ target = "local", only = null, quiet = false } = {}) {
+/** The desk's server on this machine. The site's model is a local one, or off. */
+async function localDesk(config, upstream) {
+  const rules = JSON.parse(await readFile(path.join(ROOT, "sites/desk/data/real-rules.json"), "utf8"));
+  const run = async (model, body) => {
+    const reply = await fetch(`${upstream}/chat/completions`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model, ...body }) });
+    if (!reply.ok) {
+      throw new Error(`The local model answered ${reply.status}.`);
+    }
+    return reply.body;
+  };
+  return new DeskServer({ config, target: "local", rules, declared: await declaredModels(ROOT), model: upstream ? { run, meter: new MemoryMeter() } : {} });
+}
+
+export async function startSites({ target = "local", only = null, quiet = false, siteModelUrl = process.env.SITE_MODEL_URL } = {}) {
   const config = JSON.parse(await readFile(path.join(ROOT, "sites.config.json"), "utf8"));
   const { privateJwk } = await generateKeyPair("calderbrook-local");
   const servers = [];
@@ -61,23 +83,33 @@ export async function startSites({ target = "local", only = null, quiet = false 
     const institution = site.kind
       ? new Institution({ id, config, target: "local", store: new MemoryStore(), privateJwk: id === "records" ? privateJwk : null })
       : null;
+    const api = institution || await localDesk(config, siteModelUrl);
     const rules = parseHeaders(path.join(root, "_headers"));
     const handler = async (request, response) => {
       const url = new URL(request.url, site.local);
       try {
-        if (institution) {
+        if (institution || url.pathname.startsWith("/api/")) {
           const chunks = [];
           for await (const chunk of request) {
             chunks.push(chunk);
           }
-          const answer = await institution.handle(new Request(url, {
+          const answer = await api.handle(new Request(url, {
             method: request.method,
             headers: request.headers,
             body: ["GET", "HEAD"].includes(request.method) ? undefined : Buffer.concat(chunks),
           }));
           if (answer) {
             response.writeHead(answer.status, Object.fromEntries(answer.headers));
-            response.end(Buffer.from(await answer.arrayBuffer()));
+            if (answer.body) {
+              // A model's answer arrives in pieces, so pass each piece on as it comes.
+              await pipeline(Readable.fromWeb(answer.body), response).catch(error => {
+                if (error.code !== "ERR_STREAM_PREMATURE_CLOSE") {
+                  throw error;
+                }
+              });
+            } else {
+              response.end();
+            }
             return;
           }
         }
@@ -107,7 +139,11 @@ export async function startSites({ target = "local", only = null, quiet = false 
         response.end(await readFile(file));
       } catch (error) {
         console.error(`${id}: ${error.stack || error}`);
-        response.writeHead(500).end("Server error");
+        if (response.headersSent) {
+          response.destroy();
+        } else {
+          response.writeHead(500).end("Server error");
+        }
       }
     };
     // "localhost" may resolve to either loopback address, so listen on both.
@@ -116,8 +152,14 @@ export async function startSites({ target = "local", only = null, quiet = false 
       // SERVE_DELAY_MS answers every request late, to try the sites on a slow connection.
       const late = Number(process.env.SERVE_DELAY_MS) || 0;
       const server = createServer(late ? (request, response) => setTimeout(handler, late, request, response) : handler);
-      await new Promise((resolve, reject) => server.once("error", reject).listen(Number(origin.port), host, resolve));
-      servers.push(server);
+      const listening = await new Promise((resolve, reject) => {
+        // Some machines and containers have no IPv6. The other address is then enough.
+        server.once("error", error => (host === "::1" && ["EAFNOSUPPORT", "EADDRNOTAVAIL"].includes(error.code) ? resolve(false) : reject(error)));
+        server.listen(Number(origin.port), host, () => resolve(true));
+      });
+      if (listening) {
+        servers.push(server);
+      }
     }
     if (!quiet) {
       console.log(`${site.name.padEnd(34)} ${site.local}`);

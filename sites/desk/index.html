@@ -136,7 +136,7 @@
           <p>Your browser will ask each one what it records about this case. Nothing is changed by asking.</p>
           <div class="consent-grid">
             <div><h4>What is sent</h4><ul><li>The sandbox case reference, to each organisation's own site</li></ul></div>
-            <div><h4>What is never sent</h4><ul><li>A name, a date of birth or any personal detail</li><li>Your AI key, if you add one</li><li>Anything to a server of ours: this page has none</li></ul></div>
+            <div><h4>What is never sent</h4><ul><li>A name, a date of birth or any personal detail</li><li>Your AI key, if you add one</li><li>__SERVER_NOTE__</li></ul></div>
           </div>
           <ul class="origins" id="consent-origins"></ul>
           <div class="start-actions">
@@ -189,7 +189,7 @@
               <h3 id="receipt-title">What left this page</h3>
               <p class="fine">Every contact with another site, newest first. Repeat reads that found no change are counted in one line, and the newest 80 entries are kept. No model saw the case reference or a notice: they travel as private context.</p>
             </div>
-            <ol id="receipt" class="receipt-list"></ol>
+            <ol id="receipt" class="receipt-list" tabindex="0" aria-label="Every contact with another site"></ol>
           </section>
         </div>
       </div>
@@ -201,7 +201,7 @@
         <h2 id="assistant-heading" tabindex="-1">Ask in your own words</h2>
         <p class="section-lede">The assistant reads the same records as the buttons above, explains each rule, reads a letter you paste, and can ask another organisation's assistant why it refused. Code decides every status and checks every signature. The assistant explains them.</p>
         <div class="try" id="try-queries" aria-label="Things to ask"></div>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Your key stays in your browser. Every button above works without one.</p>
+        <p class="assistant-note">__MODEL_NOTE__</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -218,7 +218,8 @@
       <div class="wrap">
         <p class="kicker">Real rules</p>
         <h2 id="real-title" tabindex="-1">If this happened to you</h2>
-        <p class="section-lede">These are real organisations in the United States, and their own words. No real office accepts a signed notice from a website yet, so here we give you the order, the papers and the letters. <span id="real-checked"></span></p>
+        <p class="section-lede">These are real organisations in the United States, India and the United Kingdom, and their own words. No real office accepts a signed notice from a website yet, so here we give you the order, the papers and the letters. <span id="real-checked"></span></p>
+        <fieldset class="countries" id="real-countries"><legend>Where did it happen?</legend></fieldset>
         <div class="real-layout">
           <div>
             <p class="real-progress" id="real-progress"></p>
@@ -271,7 +272,7 @@
           <article class="panel">
             <h3>The correction notice</h3>
             <p>Today the proof is a paper letter you carry from office to office. A correction notice is that letter in a form a website can check: signed by the office that made the error, written for one organisation and one record, good for 15 minutes, and used once.</p>
-            <pre class="code"><code>import { verifyNotice, fetchIssuerKeys } from "./correction-notice.js";
+            <pre class="code" tabindex="0"><code>import { verifyNotice, fetchIssuerKeys } from "./correction-notice.js";
 
 const verdict = await verifyNotice(token, {
   audience: "https://bank.example",
@@ -302,7 +303,7 @@ const verdict = await verifyNotice(token, {
     <div class="wrap">
       <p class="brand"><img src="media/mark.svg" alt="" width="26" height="26"> alive on paper</p>
       <p class="fine">Built for the Open Agentic Web Challenge. The five organisations and Wendell Arkwright are made up. Rules quoted from real organisations are theirs, with a link and the date we read them: check the page before you act. This is not legal advice.</p>
-      <p class="fine"><a href="__REPO__">Source on GitHub</a> · <a href="agent-manifest.json">agent-manifest.json</a> · Network: <code>__ORIGIN__/alive_on_paper</code></p>
+      <p class="fine"><a href="__REPO__">Source on GitHub</a> · <a href="agent-manifest.json">agent-manifest.json</a> · <a href="llms.txt">For agents</a> · Network: <code>__ORIGIN__/alive_on_paper</code></p>
     </div>
   </footer>
 

@@ -49,12 +49,25 @@ function headersFile(network, extra = "") {
     + extra;
 }
 
-function manifest({ brand, network, front, description, queries, peers, primary, agentTools, bridge }) {
+/**
+ * The address of the model this project pays for, or null when this build has none.
+ * A live build has one once the desk has its spending table: without a count there is no
+ * cap, so there is no free model either. A local build has one when SITE_MODEL_URL names
+ * a model server on this machine.
+ */
+export function siteModelUrl(config, target) {
+  const on = target === "prod" ? config.sites.desk.databaseId : process.env.SITE_MODEL_URL;
+  return on ? `${config.sites.desk[target]}/api/llm/v1` : null;
+}
+
+function manifest({ brand, network, front, description, queries, peers, primary, agentTools, bridge, siteModel }) {
   const agentMcp = { protocol: "nsdeploy-agent-mcp/v1", network, front_man: front, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." };
   return {
     brand,
     networks: [{ name: network, front_man: front, hocon: `./${network}.network.json`, description, tags: ["agentified-website"], sample_queries: queries }],
-    llm_router: { base_url: ROUTER, mock: false, byok_router: ROUTER },
+    llm_router: siteModel
+      ? { base_url: siteModel, publisher_funded: true, mock: false, byok_router: ROUTER }
+      : { base_url: ROUTER, mock: false, byok_router: ROUTER },
     allowed_peers: peers,
     peer_policy: {
       mode: "closed",
@@ -245,6 +258,9 @@ export const SAMPLE_ANSWERS = ${JSON.stringify(sampleAnswers)};
     TAGLINE: escapeHtml(text.tagline), CORRECT_NAV: text.correctNav, ACCEPTS: text.accepts,
     RULES_HTML: site.rules.map(rule => `        <li>${escapeHtml(rule)}</li>`).join("\n"),
     CORRECT_HTML: correctSection(config, id),
+    MODEL_NOTE: siteModelUrl(config, target)
+      ? `You need no key. The Alive on Paper demonstration pays for a small daily allowance of an open model, so your messages and what the assistant reads here pass through ${desk[target]} to Cloudflare, which runs the model. If you add your own key below, they go to your provider instead, and your key stays in your browser.`
+      : "Your messages and this page's data go to the LLM provider you choose in the settings below. No key reaches our server.",
   });
   await writeFile(path.join(out, "index.html"), html);
   await writeFile(path.join(out, "favicon.svg"), favicon(initials, site.accent));
@@ -257,7 +273,7 @@ export const SAMPLE_ANSWERS = ${JSON.stringify(sampleAnswers)};
   await writeFile(path.join(out, `${site.network}.hocon`), hocon);
   await writeFile(path.join(out, "agent-manifest.json"), `${JSON.stringify(manifest({
     brand: `${site.name} Assistant`, network: site.network, front: text.front, description: text.description,
-    queries: text.queries, peers: [], primary: "#1d4f91", agentTools: text.agentTools, bridge: true,
+    queries: text.queries, peers: [], primary: "#1d4f91", agentTools: text.agentTools, bridge: true, siteModel: siteModelUrl(config, target),
   }), null, 2)}\n`);
   await writeFile(path.join(out, "links.json"), `${JSON.stringify({ version: 1, networks: { [site.network]: {} } }, null, 2)}\n`);
   runBuilder(out, site.network);
@@ -290,7 +306,7 @@ async function buildDesk(config, target, outRoot) {
     return null;
   }
   const { buildDeskSite } = await import("./build-desk.mjs");
-  return buildDeskSite({ config, target, outRoot, ROOT, VENDOR, helpers: { fill, manifest, headersFile, copyShared, runBuilder, escapeHtml, holdersOf } });
+  return buildDeskSite({ config, target, outRoot, ROOT, VENDOR, helpers: { siteModelUrl, fill, manifest, headersFile, copyShared, runBuilder, escapeHtml, holdersOf } });
 }
 
 async function main() {

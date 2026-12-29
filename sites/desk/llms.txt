@@ -1,0 +1,18 @@
+# Alive on Paper
+
+> Helps a living person whom an office recorded as dead by mistake. It shows who has to correct the record first, what each real organisation asks for in its own words, and how a signed correction notice could carry the correction from one organisation to the next.
+
+The case on the page, Wendell Arkwright and his five organisations, is a made-up sample. The rules under "If this happened to you" are real: each is quoted with a link and the date it was read.
+
+## For agents
+
+- [MCP endpoint](__ORIGIN__/api/mcp): Streamable HTTP, read-only, no key. Tools: list_organisations, get_rules, write_letter, check_correction_notice. Never send a person's name, date of birth or identity number: no tool needs one.
+- [Agent network](__ORIGIN__/__NETWORK__.network.json): the agents on this page and the partner sites they may ask.
+- [Agent manifest](__ORIGIN__/agent-manifest.json)
+- WebMCP: in a browser that supports it, the page offers its own actions as tools.
+
+## Data and code
+
+- [Rules in the United States, India and the United Kingdom](__ORIGIN__/data/real-rules.json)
+- [Correction notice format and code](__REPO__/tree/main/packages/correction-notice)
+- [Source](__REPO__)

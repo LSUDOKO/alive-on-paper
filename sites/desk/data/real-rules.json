@@ -296,6 +296,214 @@
       "contact": "(800) 300-1506",
       "needs_first": [],
       "gives": ""
+    },
+    {
+      "id": "in-registrar",
+      "letter_to": "The Registrar of Births and Deaths, [place]",
+      "name": "Registrar of Births and Deaths",
+      "kind": "source",
+      "country": "IN",
+      "summary": "If a death certificate exists in your name, ask the Registrar who holds that register to cancel the entry.",
+      "steps": [
+        {
+          "text": "Ask the Registrar who keeps that register to correct or cancel the entry. The law gives the Registrar this power when you prove the entry is wrong.",
+          "quote": "If it is proved to the satisfaction of the Registrar that any entry of a birth or death in any register kept by him under this Act is erroneous in form or substance, or has been fraudulently or improperly made, he may, subject to such rules as may be made by the State Government with respect to the conditions on which and the circumstances in which such entries may be corrected or cancelled, correct the error or cancel the entry",
+          "url": "https://www.crstn.org/birth_death_tn/rules/RBD%20Act.pdf",
+          "page_title": "The Registration of Births and Deaths Act, 1969, section 15",
+          "read_on": "2026-12-29",
+          "note": "This is a copy of the Act on Tamil Nadu's registration website. Each state makes its own rules, so ask your Registrar what proof your state wants."
+        },
+        {
+          "text": "The old entry stays visible with a note beside it. Ask for a certified copy that shows the note.",
+          "quote": "by suitable entry in the margin, without any alteration of the original entry, and shall sign the marginal entry and add thereto the date of the correction or cancellation.",
+          "url": "https://www.crstn.org/birth_death_tn/rules/RBD%20Act.pdf",
+          "page_title": "The Registration of Births and Deaths Act, 1969, section 15",
+          "read_on": "2026-12-29"
+        }
+      ],
+      "documents": [],
+      "channel": "in_person",
+      "contact": "",
+      "needs_first": [],
+      "gives": "A signed and dated note in the margin of the register"
+    },
+    {
+      "id": "in-uidai",
+      "name": "UIDAI (Aadhaar)",
+      "kind": "identity",
+      "country": "IN",
+      "summary": "If your Aadhaar was switched off because you were reported dead, give your biometrics at an Aadhaar centre.",
+      "steps": [
+        {
+          "text": "Go to any Aadhaar centre that updates biometrics and ask for reactivation. They take your face, iris and fingerprints.",
+          "quote": "Aadhaar number holder may submit a reactivation request by submitting his/her complete biometric information (face, iris and fingers) to any nearest Aadhaar centre which offers biometric update services;",
+          "url": "https://uidai.gov.in/en/official-memorandums",
+          "page_title": "UIDAI Circular 01/2026 of 1 October 2026, listed under Official Memorandums",
+          "read_on": "2026-12-29",
+          "note": "UIDAI's own file did not open for us. We read a copy of this circular at aadhaar.help. Download it from UIDAI's list before you rely on it."
+        },
+        {
+          "text": "UIDAI compares them with its own record. If they match, your Aadhaar works again.",
+          "quote": "After receiving the reactivation request, UIDAI will perform a biometric matching activity and if the match is successful, the Aadhaar number shall be reactivated;",
+          "url": "https://uidai.gov.in/en/official-memorandums",
+          "page_title": "UIDAI Circular 01/2026 of 1 October 2026, listed under Official Memorandums",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "If they do not match, the request is refused. Ask the centre what to do next.",
+          "quote": "In case the biometric matching process is unsuccessful, the reactivation request shall be rejected;",
+          "url": "https://uidai.gov.in/en/official-memorandums",
+          "page_title": "UIDAI Circular 01/2026 of 1 October 2026, listed under Official Memorandums",
+          "read_on": "2026-12-29"
+        }
+      ],
+      "documents": [],
+      "channel": "in_person",
+      "contact": "",
+      "needs_first": [],
+      "gives": ""
+    },
+    {
+      "id": "in-pension",
+      "letter_to": "[Name of the office or bank that pays your pension]",
+      "name": "Your pension office or bank (life certificate)",
+      "kind": "benefits",
+      "country": "IN",
+      "summary": "Give a life certificate to show the office that pays your pension that you are alive.",
+      "steps": [
+        {
+          "text": "Make a digital life certificate at a Citizen Service Centre, a bank, a post office or at home.",
+          "quote": "The system benefits the pensioner from having to go before the Pension disbursing Authority to prove that he/she is alive.",
+          "url": "https://jeevanpramaan.gov.in/v1.0/misc/faq",
+          "page_title": "Jeevan Pramaan: frequently asked questions",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "The digital certificate needs a working Aadhaar, so get that reactivated first.",
+          "quote": "Yes, Aadhaar number or VID is a must for generating/obtaining the JeevanPramaan i.e Digital Life Certificate.",
+          "url": "https://jeevanpramaan.gov.in/v1.0/misc/faq",
+          "page_title": "Jeevan Pramaan: frequently asked questions",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "If your Aadhaar does not work yet, ask the pension office for the ordinary life certificate.",
+          "quote": "JeevanPramaan i.e DLC is an add on facility to the already existing ways of submission of Life Certificate.",
+          "url": "https://jeevanpramaan.gov.in/v1.0/misc/faq",
+          "page_title": "Jeevan Pramaan: frequently asked questions",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "If the certificate is refused, contact the office that pays your pension.",
+          "quote": "Contact your Pension Disbursing Agency. JeevanPramaan is rejected in case wrong particulars are provided by pensioner while generating the DLC.",
+          "url": "https://jeevanpramaan.gov.in/v1.0/misc/faq",
+          "page_title": "Jeevan Pramaan: frequently asked questions",
+          "read_on": "2026-12-29"
+        }
+      ],
+      "documents": [
+        "Aadhaar number",
+        "Pension Payment Order (PPO) number",
+        "Pension account number and bank details"
+      ],
+      "channel": "in_person",
+      "contact": "",
+      "needs_first": [
+        "in-uidai"
+      ],
+      "gives": "A certificate number, called a Pramaan ID"
+    },
+    {
+      "id": "uk-gro",
+      "name": "Register office and General Register Office (England and Wales)",
+      "kind": "source",
+      "country": "GB",
+      "summary": "If a death was registered in your name, ask the register office for a correction to the entry.",
+      "steps": [
+        {
+          "text": "Contact the register office where the death was registered. Ask how to apply, what it costs and how to pay.",
+          "quote": "Contact the register office where the death was registered to find out how to send your application, the cost, and how to pay.",
+          "url": "https://www.gov.uk/correcting-a-death-registration/how-to-apply",
+          "page_title": "GOV.UK: Correct a death registration",
+          "read_on": "2026-12-29",
+          "note": "This page is about mistakes in a death entry. It does not mention a person who is alive, so say that first when you call."
+        },
+        {
+          "text": "Anyone may apply. The office usually wants a letter from the person who reported the death.",
+          "quote": "However, the General Register Office (GRO) will usually need a letter from the person who gave information for the death to be registered before considering a correction.",
+          "url": "https://www.gov.uk/correcting-a-death-registration/who-can-apply",
+          "page_title": "GOV.UK: Correct a death registration, who can apply",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "Send certified copies of papers that prove the entry is wrong.",
+          "quote": "If you cannot send in proof, corrections cannot usually be made.",
+          "url": "https://www.gov.uk/correcting-a-death-registration/how-to-apply",
+          "page_title": "GOV.UK: Correct a death registration",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "The old entry stays, with a note beside it. Order a new certificate that shows the note.",
+          "quote": "You can then get an updated certificate issued that shows this note.",
+          "url": "https://www.gov.uk/correcting-a-death-registration",
+          "page_title": "GOV.UK: Correct a death registration",
+          "read_on": "2026-12-29"
+        }
+      ],
+      "documents": [
+        "Certified copy of a passport or photocard driving licence",
+        "Bank, building society or credit card statement",
+        "Letter from a hospital, a doctor or a government department"
+      ],
+      "channel": "mail",
+      "contact": "grocasework@gro.gov.uk\n0300 123 1837",
+      "needs_first": [],
+      "gives": "An updated certificate that shows the correction"
+    },
+    {
+      "id": "uk-any",
+      "letter_to": "[Name of the organisation]",
+      "letter_asks": "Please also tell me which other organisations you passed this record to, and tell them that it has been corrected.",
+      "name": "Any organisation that holds the wrong record",
+      "kind": "right",
+      "country": "GB",
+      "summary": "A bank, lender, insurer or pension provider has one month to answer you, and must tell the others it told.",
+      "steps": [
+        {
+          "text": "Tell the organisation that your record is wrong and that you want it corrected. Give your evidence.",
+          "quote": "To exercise your right you should inform the organisation that you are challenging the accuracy of your data and want it corrected.",
+          "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-corrected/",
+          "page_title": "ICO: Your right to get your data corrected",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "It has one month to answer.",
+          "quote": "An organisation has one month to respond to your request.",
+          "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-corrected/",
+          "page_title": "ICO: Your right to get your data corrected",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "Ask who it passed the wrong record to. It must tell them about the correction.",
+          "quote": "If the organisation has disclosed the data to others, it must contact them and tell them the data has been corrected or completed – unless this is impossible or involves a disproportionate effort.",
+          "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-corrected/",
+          "page_title": "ICO: Your right to get your data corrected",
+          "read_on": "2026-12-29"
+        },
+        {
+          "text": "If it refuses, complain to it first, and then to the ICO.",
+          "quote": "Having done so, if you remain dissatisfied you can make a complaint to the ICO.",
+          "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-corrected/",
+          "page_title": "ICO: Your right to get your data corrected",
+          "read_on": "2026-12-29"
+        }
+      ],
+      "documents": [
+        "Evidence that the record is wrong, where you have it"
+      ],
+      "channel": "mail",
+      "contact": "",
+      "needs_first": [],
+      "gives": "A written answer, and a list of who received the wrong record if you ask for it"
     }
   ],
   "facts": [
@@ -304,49 +512,64 @@
       "text": "Social Security says that 12,504 of the deaths it posted in 2025 were wrong. This counts death entries posted in 2025 that it later found to be incorrect. It does not count corrections made in 2025.",
       "quote": "For Calendar Year 2025, SSA reported it posted 5.6 million deaths to the Numident. Of these, SSA determined 12,504 (.22 percent) were incorrect.",
       "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
-      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)",
+      "country": "US"
     },
     {
       "id": "oig_2025_total",
       "text": "Social Security says it posted 5.6 million deaths to its main record in 2025.",
       "quote": "For Calendar Year 2025, SSA reported it posted 5.6 million deaths to the Numident.",
       "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
-      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)",
+      "country": "US"
     },
     {
       "id": "oig_2020_2024_beneficiaries",
       "text": "Auditors found 24,219 people on benefits who had at least one wrong death record from 2020 through 2024.",
       "quote": "We identified 24,219 beneficiaries who had at least 1 incorrect death record from January 2020 through December 2024 on the Numident.",
       "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
-      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)",
+      "country": "US"
     },
     {
       "id": "oig_shared",
       "text": "Social Security shares its death records with other agencies and outside groups.",
       "quote": "As required by law, SSA shares the DMF with other Federal agencies and external entities, which use the DMF to match records and prevent fraud.",
       "url": "https://oig.ssa.gov/~assets/uploads/032311.pdf",
-      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)"
+      "page_title": "Beneficiaries Incorrectly Recorded as Deceased (032311)",
+      "country": "US"
     },
     {
       "id": "bureaus_pass_on_death_equifax",
       "text": "When one credit bureau adds a death notice to a file, it tells the other two.",
       "quote": "When one bureau adds a deceased notice to the person's credit file, it will notify the other two, eliminating the need for you to contact all three credit bureaus.",
       "url": "https://www.equifax.com/personal/help/article-list/-/h/a/relative-death-contact-credit-bureaus/",
-      "page_title": "After a relative's death, do I need to contact each nationwide credit bureau?"
+      "page_title": "After a relative's death, do I need to contact each nationwide credit bureau?",
+      "country": "US"
     },
     {
       "id": "bureaus_pass_on_death_transunion",
       "text": "TransUnion also says that a death reported to one bureau is passed to the other two.",
       "quote": "When you report the death of a loved one to one of the credit reporting agencies, the other two will be contacted on your behalf.",
       "url": "https://www.transunion.com/blog/credit-advice/reporting-a-death-to-tu",
-      "page_title": "Reporting a Death of a Loved One to TransUnion"
+      "page_title": "Reporting a Death of a Loved One to TransUnion",
+      "country": "US"
     },
     {
       "id": "bureaus_living_person",
       "text": "For a living person marked as dead, Equifax lists all three bureaus to contact. The page does not say that a correction is passed on.",
       "quote": "If you have been mistakenly reported as deceased, you can contact the three nationwide credit bureaus using the contact information provided below:",
       "url": "https://www.equifax.com/personal/help/article-list/-/h/a/mistakenly-reported-as-deceased/",
-      "page_title": "What steps can I take if I have been mistakenly reported as deceased on my credit reports?"
+      "page_title": "What steps can I take if I have been mistakenly reported as deceased on my credit reports?",
+      "country": "US"
+    },
+    {
+      "id": "haryana_pensions",
+      "country": "IN",
+      "text": "The Indian state of Haryana told its assembly that it stopped 277,115 old-age pensions and 52,479 widows' pensions in three years because the people were recorded as dead. Reporters found that several thousand of them were alive.",
+      "quote": "However, several thousands of these beneficiaries were actually alive and had been wrongfully declared dead either due to incorrect data fed into the PPP database or wrong predictions made by the algorithm.",
+      "url": "https://pulitzercenter.org/stories/india-algorithm-declares-them-dead-they-have-prove-theyre-alive",
+      "page_title": "In India, an Algorithm Declares Them Dead; They Have To Prove They're Alive (Al Jazeera, Pulitzer Center)"
     }
   ],
   "not_verified": []
