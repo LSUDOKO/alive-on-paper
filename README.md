@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="Open Agentic Web Challenge: 6 of 6 sites pass Stage 1" src="https://img.shields.io/badge/Open%20Agentic%20Web-6%20of%206%20sites%20pass%20Stage%201-2b50ff?style=for-the-badge&labelColor=05060a">
-  <img alt="52 unit tests passing" src="https://img.shields.io/badge/tests-52%20passing-7f98ff?style=for-the-badge&labelColor=05060a">
+  <img alt="70 unit tests passing" src="https://img.shields.io/badge/tests-70%20passing-7f98ff?style=for-the-badge&labelColor=05060a">
   <img alt="Six attacks refused" src="https://img.shields.io/badge/attacks-6%20of%206%20refused-ff5a5f?style=for-the-badge&labelColor=05060a">
   <img alt="Live on Cloudflare Pages" src="https://img.shields.io/badge/live-6%20sites%20on%20Cloudflare%20Pages-c9d4ff?style=for-the-badge&labelColor=05060a">
   <img alt="Licence Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-14237a?style=for-the-badge&labelColor=05060a">
@@ -24,7 +24,7 @@
   <a href="#what-the-challenge-asks-for-and-where-it-is">Challenge requirements</a> ·
   <a href="#a-whole-case-step-by-step">A whole case</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="docs/proof/">Live proof (28 screenshots, 5 recordings)</a> ·
+  <a href="docs/proof/">Proof (29 screenshots, 5 recordings)</a> ·
   <a href="packages/correction-notice/">The correction notice</a>
 </p>
 
@@ -53,8 +53,9 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 | Agent network of the main site | [alive_on_paper.network.json](https://alive-on-paper.pages.dev/alive_on_paper.network.json) |
 | The records office's published keys | [correction-notice-keys.json](https://calderbrook-records.pages.dev/.well-known/correction-notice-keys.json) |
 | Output of the organisers' Stage 1 check, six sites | [docs/conformance](docs/conformance/) |
-| Live proof: 28 screenshots and 5 recordings | [docs/proof](docs/proof/), [docs/media](docs/media/) |
+| Proof: 28 screenshots and 5 recordings of the live sites, and 1 screenshot of a local copy | [docs/proof](docs/proof/), [docs/media](docs/media/) |
 | The correction notice, a package you can reuse | [packages/correction-notice](packages/correction-notice/) |
+| MCP endpoint for any agent: read-only, no key | `https://alive-on-paper.pages.dev/api/mcp` ([how to connect](#for-other-agents-mcp-and-webmcp)) |
 | How a real office could adopt the notice | [docs/ADOPTING.md](docs/ADOPTING.md) |
 | The film's source | [video/](video/README.md) |
 | Challenge page | [cognizant-agenticweb.devpost.com](https://cognizant-agenticweb.devpost.com/) |
@@ -76,7 +77,8 @@ Correcting the source does not correct the copies. The person carries letters fr
 | A stolen or forged notice is useless | Six attacks run from the page against the live sample sites. All six are refused by the organisation's own server | [Try to cheat it](#try-to-cheat-it) |
 | A whole case works on the live sites | A browser test takes five records from deceased to alive, checks them a month later, and runs the six attacks | `npm run test:e2e`, [recording](docs/media/corrected-in-order.gif) |
 | No model sees the case reference or a notice | A test drives the assistants with a scripted model and reads all 18 model requests of the run. None contains the case reference, a notice or a signature | `npm run test:assistant` |
-| The code is tested | 52 of 52 unit tests pass, on every pull request and every push to `main` | [tests/](tests/), [CI](.github/workflows/ci.yml) |
+| The assistant needs no key, and cannot run up a bill | A browser test chats with no key and finds none in any request. Fifty calls at once stay inside the day's budget | `npm run test:open`, [`tests/site-model.test.mjs`](tests/site-model.test.mjs) |
+| The code is tested | 70 of 70 unit tests pass, on every pull request and every push to `main` | [tests/](tests/), [CI](.github/workflows/ci.yml) |
 | You can try it now | No account and no key are needed for the whole case | [Live site](https://alive-on-paper.pages.dev) |
 
 ## For judges: start here
@@ -90,7 +92,9 @@ Two minutes, no account, no key.
 5. When the page says **Every record agrees: you are alive**, press **Let a month pass, then check again**.
 6. Scroll to **Try to cheat it** and press any of the six buttons.
 
-To talk to the assistant, open **Ask in your own words**, add your own model key in the AI model settings, and ask "What do my records say right now, and what should I do first?". The key stays in your browser.
+To talk to the assistant, open **Ask in your own words** and ask "What do my records say right now, and what should I do first?". You need no key: the site pays for a small daily allowance of an open model. If the allowance is used up, the chat says so, and you can add your own key in the AI model settings. Your key stays in your browser.
+
+For a real case, open **If this happened to you** and choose the United States, India or the United Kingdom.
 
 | To check this | Look here |
 | --- | --- |
@@ -102,6 +106,8 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 | One template for all five organisation sites | [`institution/template/`](institution/template/), [`sites.config.json`](sites.config.json) |
 | What a model was sent | [`tests/e2e/assistant.e2e.mjs`](tests/e2e/assistant.e2e.mjs) |
 | The measured comparison | [`scripts/measure.mjs`](scripts/measure.mjs), [`docs/measured.json`](docs/measured.json) |
+| The model the site pays for, and its limits | [`sites/desk/server/site-model.js`](sites/desk/server/site-model.js) |
+| The MCP endpoint and the WebMCP tools | [`sites/desk/server/mcp.js`](sites/desk/server/mcp.js), [`sites/desk/js/webmcp.js`](sites/desk/js/webmcp.js), [`tests/open-tools.test.mjs`](tests/open-tools.test.mjs) |
 | Every decision made while building | [`docs/decisions.tsv`](docs/decisions.tsv) |
 
 ## What the challenge asks for, and where it is
@@ -115,7 +121,7 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 | A public, conforming `.json` file that describes an agent network | Each of the six sites publishes `agent-manifest.json`, its network file and `links.json`, readable by other sites. Example: [the main site's manifest](https://alive-on-paper.pages.dev/agent-manifest.json) |
 | A runtime file that runs the network in the browser | The organisers' runtime in [`vendor/agentify-website`](vendor/agentify-website/), unchanged, on all six sites |
 | An interface to talk to the agent network | **Ask in your own words** on the main site and **Ask us** on each organisation's site |
-| An interface to choose a model and a key | The AI model settings in each assistant. The key stays in the browser and goes only to the model provider (check `P6` passes) |
+| An interface to choose a model and a key | The AI model settings in each assistant. The key stays in the browser and goes only to the model provider (check `P6` passes). A visitor with no key uses the model the site pays for |
 | The network acts on the website | 7 page actions on the main site and 3 on each organisation's site. The one action that cannot be undone asks first (checks `P3`, `P4`) |
 | It works with other agentic websites | The main site's network calls five partner networks on five other addresses. The page asks before it first contacts the organisations and before an assistant calls another one, unless the visitor chose to always allow it. A "no" sends nothing (check `P5`) |
 | A tool shared with the community (optional) | [`packages/correction-notice`](packages/correction-notice/), the [`institution/`](institution/) site template and a stand-in model server for tests. See [Built to be reused](#built-to-be-reused) |
@@ -128,7 +134,9 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 - **Code decides, agents explain.** The planner, the trace, every status and every signature check are plain code with tests. The agents read the board, explain the next step, read a pasted letter and ask another organisation's assistant.
 - **Private context for anything sensitive.** The case reference and the notices travel as `sly_data` with named fields. A test reads every model request of a run to prove no model saw them.
 - **A real signature scheme.** Notices are compact JWS, ES256 on P-256, made with Web Crypto. Keys are published at `/.well-known/correction-notice-keys.json`. Single use is enforced by one atomic write on the receiver's server.
-- **One database per organisation.** Six Cloudflare Pages projects and five D1 databases. No site can change another site's record; the only calls across sites that write anything are the sample controls that reset a case and move its clock.
+- **A free model with a hard cap.** The site's server reserves the highest cost of a call before it makes the call, in one atomic database step, for the visitor and for the day. It never reads or passes on a visitor's key, and it answers only this project's pages.
+- **Three doors, one set of rules.** The page's assistant, a browser agent (WebMCP) and any MCP client read the same rules through the same module, so they cannot disagree.
+- **One database per organisation.** Six Cloudflare Pages projects, five D1 databases for the records, and one that counts what the free model spends. No site can change another site's record; the only calls across sites that write anything are the sample controls that reset a case and move its clock.
 
 ### Design
 
@@ -136,14 +144,17 @@ To talk to the assistant, open **Ask in your own words**, add your own model key
 - **Status has a word, not only a colour.** *Deceased*, *corrected*, *under review*, *alive*. "Accepted" is never shown as "alive".
 - **Changes happen where the record lives.** Each organisation opens its own window with its own name, its own identity check and a clear way to cancel.
 - **The page shows its own traffic.** "What left this page" lists the page's reads, changes and notices.
+- **Checked for accessibility.** axe finds no WCAG A or AA violation on the main site with a case open, the records office or the bank, at 1280 and 390 pixels wide.
 - **One look across six sites.** Ink, cobalt and stamp red; Outfit, Instrument Serif and JetBrains Mono; motion that respects the reduced-motion setting.
 
 ### Potential impact
 
 - **A sized problem.** 12,504 wrong death entries in one year at one agency, by its own count.
-- **Useful today, without any office changing.** The **If this happened to you** section gives the published rules of seven real organisations in the United States in their own words, in working order, with a letter for each and a tracker for your dates.
+- **Useful today, without any office changing.** The **If this happened to you** section gives published rules in the United States, India and the United Kingdom in the organisations' own words, in working order, with a letter for each and a tracker for your dates.
+- **It is not one country's problem.** The Indian state of Haryana stopped 277,115 old-age pensions in three years because the people were recorded as dead. [Reporters found](https://pulitzercenter.org/stories/india-algorithm-declares-them-dead-they-have-prove-theyre-alive) that several thousand of them were alive.
+- **Open to other people's agents.** The rules and letters are free to any MCP client, with no key and no account.
 - **A path for offices.** The notice is one small open file. [docs/ADOPTING.md](docs/ADOPTING.md) lists what a real office would have to do.
-- **Three parts other builders can take:** the notice package, the organisation site template and the stand-in model server.
+- **Four parts other builders can take:** the notice package, the organisation site template, the capped free-model endpoint and the stand-in model server.
 
 ### Quality of the idea
 
@@ -325,6 +336,7 @@ Read this as a test of the method, not as data about real offices. It is a simul
 </p>
 
 - **To the five sample organisations:** a random sandbox case reference, and a notice for the organisation it was written for. The page lists these messages in **What left this page**. The newest 80 entries are kept.
+- **To the model the site pays for:** if you use the assistant with no key, your messages and what the assistant reads on the page pass through this site's server to Cloudflare, which runs the model. We do not store them. To share the allowance fairly, the server keeps a scrambled mark of your network address until the next day's first message, and never the address. The case reference and the notices are never sent.
 - **To the model provider you choose:** your chat messages and the page's public facts, only if you add a key and use the assistant. Your key stays in your browser and goes only to that provider. It never reaches our servers.
 - **Nowhere:** the name and address you type into a letter stay in the browser tab. The dates you mark for a real case are saved in your browser only. You can save a copy to a file, open it again, or forget it all with one button.
 
@@ -337,18 +349,45 @@ There are no accounts and no analytics, and no script is loaded from another sit
 <td width="50%"><img src="docs/proof/19-real-rules.jpg" alt="Seven real organisations in working order"><br><sub>Seven real organisations, in working order, each quoted in its own words with a link.</sub></td>
 <td width="50%"><img src="docs/proof/20-letter.jpg" alt="A letter written for Social Security"><br><sub>A letter for each one. What you type stays in the browser tab.</sub></td>
 </tr>
+<tr>
+<td colspan="2"><img src="docs/proof/29-real-rules-india.jpg" alt="The India list: the Registrar of Births and Deaths, UIDAI, and the pension office, with a letter"><br><sub>India: the register first, then Aadhaar, then the pension, because the digital life certificate needs a working Aadhaar.</sub></td>
+</tr>
 </table>
 
-The section quotes seven real organisations in the United States (Social Security, the three credit bureaus, the IRS, Medicare and Covered California) with a link and the date each page was read. No real office accepts a signed notice from a website today, so for real cases the site gives the order, the papers and the letters. Rules change: open the link before you send anything. This is not legal advice.
+The section covers three countries. Each quote has a link and the date we read it.
+
+| Country | Who to write to, in order |
+| --- | --- |
+| United States | Social Security, the three credit bureaus, the IRS, Medicare and Covered California |
+| India | The Registrar of Births and Deaths, UIDAI (Aadhaar), then the office that pays the pension |
+| United Kingdom | The register office and the General Register Office (England and Wales), then any organisation that holds the wrong record, under the right to have data corrected |
+
+The page starts with the country your browser is set to. Where a source has a limit, the page says so beside the quote. For example, UIDAI's own file did not open for us, so we read a copy of its circular.
+
+ No real office accepts a signed notice from a website today, so for real cases the site gives the order, the papers and the letters. Rules change: open the link before you send anything. This is not legal advice.
 
 A real case takes weeks, so the section also keeps your place. For each organisation you mark the day you sent your papers and the day it corrected its record. The page then shows which organisations must wait for another, the date to write again if nobody answers, and the date to look again after a correction, with a calendar reminder to download. These dates are kept in your browser only.
 
+## For other agents: MCP and WebMCP
+
+**MCP.** Any MCP client can connect to `https://alive-on-paper.pages.dev/api/mcp` (Streamable HTTP, no key). It has four read-only tools: `list_organisations`, `get_rules`, `write_letter` and `check_correction_notice`. No tool asks for a name, a date of birth or an identity number. To try it:
+
+```sh
+curl -s https://alive-on-paper.pages.dev/api/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_rules","arguments":{"organisation":"in-uidai"}}}'
+```
+
+**WebMCP.** In a browser that has the proposed `document.modelContext`, the page offers its seven actions to the visitor's own agent. That agent gets no private context, and a reset still asks the visitor in the page's own dialog. Few browsers have WebMCP yet, so our test uses a stand-in for it.
+
+[`llms.txt`](sites/desk/llms.txt) tells an agent where all of this is.
+
 ## Built to be reused
 
-Three parts of this repository are meant for other people's projects:
+Four parts of this repository are meant for other people's projects:
 
 - **[`packages/correction-notice`](packages/correction-notice/)**: the notice format and its checks, in one file with its own README. Any site that passes facts to another site can use it to take one back.
 - **[`institution/`](institution/)**: a template that builds a complete agentic site for an organisation from its entry in `sites.config.json` and its page texts: its page, its agent network, its page actions, its bridge and its server.
+- **[`sites/desk/server/site-model.js`](sites/desk/server/site-model.js)**: a model endpoint a site can pay for safely, in one file with no dependencies. It fits the runtime's `publisher_funded` setting, and needs a Cloudflare AI binding and one D1 table.
 - **[`tests/e2e/assistant.e2e.mjs`](tests/e2e/assistant.e2e.mjs)**: lines 26 to 101 are a stand-in model server. It answers the runtime's model requests by rules in place of a real model and records every request, so a test can assert what a model was sent. To use it on another site built on the organisers' runtime, keep the server and write your own rules.
 
 ## Run it yourself
@@ -358,24 +397,28 @@ Needs Node 22 or newer.
 ```sh
 npm install            # one dev dependency, for the browser tests
 npm start              # builds six sites and serves them on 127.0.0.1:8080 and localhost:8091-8095
-npm test               # 52 unit tests
+npm test               # 70 unit tests
 npm run test:e2e       # a whole case in Chrome (start the sites first)
 npm run test:assistant # the assistants, driven by a scripted model
+npm run test:open      # no key, WebMCP, MCP and three countries (stop the sites first)
 npm run measure        # the comparison in the Measured section
 ```
 
-Open http://127.0.0.1:8080.
+Open http://127.0.0.1:8080. To try the assistant there with no key, run any model server that speaks the chat-completions format and start with `SITE_MODEL_URL=http://127.0.0.1:8099/v1 npm start`.
 
-To deploy your own copy: create your own Cloudflare Pages projects and D1 databases, put their names and ids in `sites.config.json`, then run `node scripts/deploy.mjs --setup` once. `--setup` creates each database's table and the records office's signing key.
+To deploy your own copy: create your own Cloudflare Pages projects and D1 databases, put their names and ids in `sites.config.json`, then run `node scripts/deploy.mjs --setup` once. `--setup` creates each database's table, the records office's signing key and the main site's spending count. The free model works only once that count exists: without a count there is no cap. The cap is 9,000 Cloudflare neurons a day, under the 10,000 a free account gets, and 2,500 for one visitor. Set `DAILY_NEURONS`, `VISITOR_NEURONS` or `SITE_MODEL` on the Pages project to change it.
 
 ## Checks
 
 | Check | Result | How to run it |
 | --- | --- | --- |
-| Unit tests | 52 pass, 0 fail | `npm test` |
+| Unit tests | 70 pass, 0 fail | `npm test` |
 | A whole case in a browser | Passes locally, and passed on the live sites after the last deploy: five records corrected, still agreeing a month later, six attacks refused | `DESK_ORIGIN=https://alive-on-paper.pages.dev npm run test:e2e` |
 | The assistants with a scripted model | Passes locally with 18 model requests, none with the case reference or a notice. The same test passed on the live sites after the last deploy; that run's output was not saved | `npm run test:assistant` with `DESK_ORIGIN`, `RECORDS_ORIGIN` and `BANK_ORIGIN` set to the live addresses |
-| The organisers' Stage 1 check | Passes on six of six live sites, 0 warnings | `node conformance/check_site.mjs <url>` in the organisers' repository; outputs in [docs/conformance](docs/conformance/) |
+| No key, WebMCP, MCP and three countries | Passes locally: the assistant answers with no key, a refusal is shown in plain words, a browser agent gets seven actions and no private context, and a page on another address reads the rules over MCP. Not yet run on the live sites | `npm run test:open` |
+| A real open model, with this site's own prompts | gpt-oss-20b picked a right first tool for 6 of 6 visitor questions, and wrote one full answer from the board. The answer has the right statuses and next step, and one loose sentence: it says all five wait for a notice, but the records office does not. It ran on a 4-core CPU, not on Cloudflare. Output in [docs/real-model.json](docs/real-model.json) | `scripts/check-model.mjs` |
+| Accessibility | axe: 0 WCAG A or AA violations on three of the six sites, at 1280 and 390 pixels wide | axe-core 4 in Chrome |
+| The organisers' Stage 1 check | Passes on six of six live sites, 0 warnings, on 25 December 2026. After the newest changes all six pass again on a local copy, with scripted model replies | `node conformance/check_site.mjs <url>` in the organisers' repository; outputs in [docs/conformance](docs/conformance/) |
 
 ## Files
 
@@ -390,7 +433,8 @@ To deploy your own copy: create your own Cloudflare Pages projects and D1 databa
 | `scripts/serve.mjs`, `scripts/deploy.mjs` | Serve the six sites locally; deploy them to Cloudflare Pages |
 | `scripts/measure.mjs` | The measured comparison |
 | `scripts/proof.mjs`, `scripts/proof-gifs.sh`, `scripts/cards.mjs` | Take the screenshots, cut the recordings and render the diagrams in this README |
-| `tests/` | Unit tests and the two browser tests |
+| `sites/desk/server/` | The main site's server: the free model with its cap, and the MCP endpoint |
+| `tests/` | Unit tests and the three browser tests |
 | `vendor/agentify-website/` | The organisers' runtime and build tools, unchanged (Apache 2.0) |
 | `docs/` | Proof, conformance outputs, the plan, the decision log, research notes |
 | `video/` | The film's source |
@@ -398,9 +442,9 @@ To deploy your own copy: create your own Cloudflare Pages projects and D1 databa
 ## Limits
 
 - **The organisations are samples.** A real version needs real offices to publish keys and accept notices. No real office accepts one today.
-- **The assistant has not been run with a real model by us.** The organisers' check and our own tests drive it with a scripted model. With your own key it calls the provider you choose.
+- **We have tested a real model only in part.** An open model chose the right first tool for six questions and wrote one answer, outside the browser. Every whole conversation in our tests uses a scripted model.
 - **The measured comparison is a simulation** on our own sample rules.
-- **The real-rules section covers the United States only**, and rules change.
+- **The real-rules section covers three countries**, and rules change. The UK pages are about England and Wales, and the official page on correcting a death entry does not mention a person who is alive.
 - **In the sample case a month is simulated.** The button moves each sample organisation's clock forward.
 - Sample records are ignored after seven days.
 

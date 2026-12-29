@@ -5,7 +5,7 @@ import { App, SITES } from "./page.js";
 
 const NOTHING = { type: "object", properties: {}, additionalProperties: false };
 const NOTICE_KEYS = Object.keys(SITES).filter(id => SITES[id].kind === "holder").map(id => `notice_${id}`);
-const REAL_IDS = ["all", "ssa", "experian", "equifax", "transunion", "irs", "medicare", "covered-ca"];
+const REAL_IDS = ["all", "ssa", "experian", "equifax", "transunion", "irs", "medicare", "covered-ca", "in-registrar", "in-uidai", "in-pension", "uk-gro", "uk-any"];
 
 class SiteActions {
   static registerActions(actions) {
@@ -46,15 +46,18 @@ class SiteActions {
     });
     actions.register({
       name: "get_real_rules",
-      description: "Read what real organisations in the United States publish about a death recorded by mistake, in their own quoted words with a link and the date read. Pass \"all\" for the order to work in and the published figures, or one organisation for its steps, papers and contact details. Changes nothing. Call it before answering anything about a real organisation.",
+      description: "Read what real organisations in the United States, India and the United Kingdom publish about a death recorded by mistake, in their own quoted words with a link and the date read. Pass \"all\" for the order to work in and the published figures, or one organisation for its steps, papers and contact details. Changes nothing. Call it before answering anything about a real organisation.",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["organisation"],
-        properties: { organisation: { type: "string", enum: REAL_IDS, description: "all, or one of: ssa (Social Security Administration), experian, equifax, transunion, irs, medicare, covered-ca (Covered California)." } },
+        properties: {
+          organisation: { type: "string", enum: REAL_IDS, description: "all, or one of: ssa (Social Security Administration), experian, equifax, transunion, irs, medicare, covered-ca (Covered California), in-registrar (India, Registrar of Births and Deaths), in-uidai (India, Aadhaar), in-pension (India, pension life certificate), uk-gro (England and Wales, death register), uk-any (UK, right to have data corrected)." },
+          country: { type: "string", enum: ["US", "IN", "GB"], description: "With \"all\", only this country's organisations." },
+        },
       },
-      execute: ({ organisation }) => App.page.realRules(organisation),
+      execute: ({ organisation, country }) => App.page.realRules(organisation, country),
     });
     actions.register({
       name: "show_letter",

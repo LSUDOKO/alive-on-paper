@@ -13,7 +13,8 @@
       "network": "alive_on_paper",
       "local": "http://127.0.0.1:8080",
       "prod": "https://alive-on-paper.pages.dev",
-      "project": "alive-on-paper"
+      "project": "alive-on-paper",
+      "database": "aop-desk"
     },
     "records": {
       "name": "Calderbrook Vital Records Office",

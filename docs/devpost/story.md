@@ -46,7 +46,7 @@ It is six agentic websites on six addresses: the main site, and five sample orga
 
 **You can ask in your own words.** The assistant explains the next step, reads a letter you paste, and asks another organisation's assistant why it refused or asks it to correct its record. That assistant opens its own organisation's window, and the visitor confirms there.
 
-**For a real case**, the site quotes the published rules of seven real organisations in the United States in their own words, puts them in working order, writes a letter for each and keeps your dates. No real office accepts a signed notice from a website today, and the page says so.
+**For a real case**, the site quotes the published rules of real organisations in the United States, India and the United Kingdom in their own words, puts them in working order, writes a letter for each and keeps your dates. No real office accepts a signed notice from a website today, and the page says so.
 
 ![Seven real organisations and a letter for each](https://raw.githubusercontent.com/LSUDOKO/alive-on-paper/main/docs/devpost/gallery/13-real-rules-and-letter.jpg)
 
@@ -57,7 +57,7 @@ It is six agentic websites on six addresses: the main site, and five sample orga
 - **A conforming network file.** Each of the six sites publishes `agent-manifest.json`, its network file and `links.json`. Here is [the main site's manifest](https://alive-on-paper.pages.dev/agent-manifest.json).
 - **A runtime in the browser.** The organisers' own runtime, unchanged, on all six sites.
 - **An interface to the network.** "Ask in your own words" on the main site and "Ask us" on each organisation's site.
-- **Your own model and key.** The AI model settings in each assistant. The key stays in the browser and goes only to the model provider.
+- **A model, with or without a key.** The site pays for a small daily allowance of an open model, so the assistant answers with no key. To use your own model and key, open the AI model settings: the key stays in the browser and goes only to the model provider.
 - **The network acts on the website.** Seven page actions on the main site and three on each organisation's site. The one action that cannot be undone asks first.
 - **It works with other agentic websites.** The main site's network calls five partner networks on five other addresses. The page asks before it first contacts the organisations and before an assistant calls another one, unless the visitor chose to always allow it. A "no" sends nothing.
 
@@ -75,6 +75,8 @@ One decision holds everything up: **code decides, agents explain.** Code decides
 - **Private context.** The case reference and the notices travel as `sly_data` with named fields, so they never enter a prompt.
 - **The correction notice.** A compact JWS, signed with ES256 through Web Crypto, in one file with no dependencies and 18 tests. Single use is one atomic write on the receiver's server.
 - **One template for five sites.** The build turns each organisation's config entry and page texts into a page, a network, page actions, a bridge and a server.
+- **A free model that cannot run up a bill.** The server reserves the highest cost of each call before it makes the call, in one atomic step, for the visitor and for the day.
+- **MCP and WebMCP.** Any MCP client can read the real rules and letters with no key. A browser with WebMCP gets the page's own seven actions, and a reset still asks the visitor.
 - **Cloudflare Pages** for the six sites, and one **D1** database for each organisation. No site can change another site's record, apart from the sample controls that reset a case and move its clock.
 
 ![The correction notice](https://raw.githubusercontent.com/LSUDOKO/alive-on-paper/main/docs/devpost/notice.jpg)
@@ -100,7 +102,7 @@ This is a simulation on our own five sample organisations and their sample rules
 
 **No model sees the case.** A test drives the assistants with a scripted model and reads all 18 model requests of a run. None contains the case reference, a notice or a signature.
 
-Also checked: 52 unit tests, and a browser test of a whole case on the live sites.
+Also checked: 70 unit tests, and a browser test of a whole case on the live sites.
 
 ## Challenges
 
@@ -119,9 +121,9 @@ The open agentic web fits problems where no single site holds the whole answer. 
 ## Limits
 
 - The five organisations are samples. No real office publishes keys or accepts a notice today.
-- We have not run the assistant with a real model. The organisers' check and our own tests drive it with a scripted model.
+- We have tested a real model only in part. An open model, gpt-oss-20b, chose the right first tool for 6 of 6 visitor questions and wrote one answer. Every whole conversation in our tests uses a scripted model.
 - The measured comparison is a simulation on our own rules, and the month in the sample case is a clock the visitor moves.
-- The real-rules section covers the United States only, and rules change.
+- The real-rules section covers three countries, and rules change.
 
 ![What leaves your browser](https://raw.githubusercontent.com/LSUDOKO/alive-on-paper/main/docs/devpost/privacy.jpg)
 
@@ -131,6 +133,7 @@ A pilot between one source of records and one receiver. [docs/ADOPTING.md](https
 
 ## Tools shared with the community
 
+- **[A capped free-model endpoint](https://github.com/LSUDOKO/alive-on-paper/blob/main/sites/desk/server/site-model.js)**: lets a site pay for its visitors' model calls with a hard daily limit.
 - **[correction-notice](https://github.com/LSUDOKO/alive-on-paper/tree/main/packages/correction-notice)**: a signed, single-use way for one site to take back a fact it gave another.
 - **[institution](https://github.com/LSUDOKO/alive-on-paper/tree/main/institution)**: a template that builds a complete agentic site from a config entry and its page texts.
 - **A stand-in model server** in [the assistant test](https://github.com/LSUDOKO/alive-on-paper/blob/main/tests/e2e/assistant.e2e.mjs), for testing what an agentic site sends to a model.

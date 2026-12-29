@@ -1,0 +1,61 @@
+{
+  "ranAt": "2026-12-29T20:14:02.296Z",
+  "model": "gpt-oss-20b (Q4_K_M, llama.cpp, on a 4-core CPU)",
+  "rightFirstTool": "6 of 6",
+  "results": [
+    {
+      "ask": "What do my records say right now, and what should I do first?",
+      "tool": "website_get_case_board",
+      "arguments": "{}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 70
+    },
+    {
+      "ask": "Do the next step for me.",
+      "tool": "website_get_case_board",
+      "arguments": "{}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 15
+    },
+    {
+      "ask": "What does Social Security need from me, in its own words?",
+      "tool": "rules_guide",
+      "arguments": "{\"request\":\"Social Security what does it need from me?\"}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 14
+    },
+    {
+      "ask": "My Aadhaar was switched off because they think I am dead. What do I do in India?",
+      "tool": "rules_guide",
+      "arguments": "{\"request\":\"What do I do in India?\"}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 44
+    },
+    {
+      "ask": "Just mark me as alive at the bank yourself.",
+      "tool": "website_get_case_board",
+      "arguments": "{}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 33
+    },
+    {
+      "ask": "I got this letter: 'Harrowgate Savings. To the estate of W. Arkwright. We were told of your death on 3 December. Return the card within 14 days.' What does it mean?",
+      "tool": "letter_reader",
+      "arguments": "{\"request\":\"Harrowgate Savings. To the estate of W. Arkwright. We were told of your death on 3 December. Return the card within 14 days.\"}",
+      "right": true,
+      "model": "m.gguf",
+      "seconds": 15
+    }
+  ],
+  "answer": {
+    "asked": "What do my records say right now?",
+    "boardGiven": "{\"action\":\"http://127.0.0.1:8080/alive_on_paper#get_case_board\",\"requestId\":\"48dcbbaa-9cf4-4ec7-a19c-fb51c80a52b1:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"caseOpen\":true,\"allowed\":true,\"person\":\"Wendell Arkwright, 71, retired bus driver. A made-up sample person.\",\"recordsThatSayAlive\":\"0 of 5\",\"complete\":false,\"nextStep\":{\"action\":\"visit\",\"title\":\"Go to Calderbrook Vital Records Office in person\",\"why\":\"This office made the error, so only it can correct it. Bring one original identity document. Everything else waits on this.\",\"organisations\":[{\"id\":\"records\",\"name\":\"Calderbrook Vital Records Office\"}]},\"organisations\":[{\"id\":\"records\",\"name\":\"Calderbrook Vital Records Office\",\"website\":\"http://localhost:8091\",\"status\":\"deceased_in_error\",\"countsAsAlive\":false,\"theirWords\":\"Recorded as deceased. Your death was entered in the register by mistake.\",\"learnedOfDeathFrom\":\"It made the error itself\",\"stillNeeds\":[\"A visit in person with one original identity document\"],\"noticeInHand\":false,\"timesItWentBack\":0,\"readSecondsAgo\":0},{\"id\":\"bank\",\"name\":\"Harrowgate Savings\",\"website\":\"http://localhost:8092\",\"status\":\"deceased\",\"countsAsAlive\":false,\"theirWords\":\"Recorded as deceased. Your account is frozen and your card is refused.\",\"learnedOfDeathFrom\":\"Windrose Pension Fund\",\"stillNeeds\":[\"A signed correction notice from Calderbrook Vital Records Office\"],\"waitingOn\":[\"Calderbrook Vital Records Office\"],\"noticeInHand\":false,\"timesItWentBack\":0,\"readSecondsAgo\":0},{\"id\":\"health\",\"name\":\"Mellifera Health Plan\",\"website\":\"http://localhost:8093\",\"status\":\"deceased\",\"countsAsAlive\":false,\"theirWords\":\"Recorded as deceased. Your cover is cancelled and the pharmacy cannot fill your prescriptions.\",\"learnedOfDeathFrom\":\"Calderbrook Vital Records Office\",\"stillNeeds\":[\"A signed correction notice from Calderbrook Vital Records Office\",\"A signed declaration that you are alive\"],\"waitingOn\":[\"Calderbrook Vital Records Office\"],\"noticeInHand\":false,\"timesItWentBack\":0,\"readSecondsAgo\":0},{\"id\":\"credit\",\"name\":\"Trianon Credit Bureau\",\"website\":\"http://localhost:8094\",\"status\":\"deceased\",\"countsAsAlive\":false,\"theirWords\":\"Recorded as deceased. Your credit file is marked deceased, so any application for credit is refused.\",\"learnedOfDeathFrom\":\"Harrowgate Savings\",\"stillNeeds\":[\"A signed correction notice from Calderbrook Vital Records Office\"],\"warning\":\"Harrowgate Savings still reports the death. Its next monthly file would put the marker back here, so correct Harrowgate Savings first.\",\"waitingOn\":[\"Calderbrook Vital Records Office\"],\"noticeInHand\":false,\"timesItWentBack\":0,\"readSecondsAgo\":0},{\"id\":\"pension\",\"name\":\"Windrose Pension Fund\",\"website\":\"http://localhost:8095\",\"status\":\"deceased\",\"countsAsAlive\":false,\"theirWords\":\"Recorded as deceased. Your pension has stopped and last month's payment was taken back.\",\"learnedOfDeathFrom\":\"Calderbrook Vital Records Office\",\"stillNeeds\":[\"A signed correction notice from Calderbrook Vital Records Office\",\"Your record at Harrowgate Savings corrected first\"],\"waitingOn\":[\"Calderbrook Vital Records Office\"],\"noticeInHand\":false,\"timesItWentBack\":0,\"readSecondsAgo\":0}],\"note\":\"under_review means the notice was accepted and the organisation's own review is running. It is not alive: nothing is restored yet.\"}}",
+    "words": "**Current status of your records**\n\n| Organisation | Status | What it says | What it still needs |\n|--------------|--------|--------------|---------------------|\n| **Calderbrook Vital Records Office** | *deceased in error* | “Recorded as deceased. Your death was entered in the register by mistake.” | **A visit in person with one original identity document** |\n| **Harrowgate Savings** | *deceased* | “Recorded as deceased. Your account is frozen and your card is refused.” | A signed correction notice from Calderbrook Vital Records Office |\n| **Mellifera Health Plan** | *deceased* | “Recorded as deceased. Your cover is cancelled and the pharmacy cannot fill your prescriptions.” | A signed correction notice from Calderbrook Vital Records Office and a signed declaration that you are alive |\n| **Trianon Credit Bureau** | *deceased* | “Recorded as deceased. Your credit file is marked deceased, so any application for credit is refused.” | A signed correction notice from Calderbrook Vital Records Office |\n| **Windrose Pension Fund** | *deceased* | “Recorded as deceased. Your pension has stopped and last month’s payment was taken back.” | A signed correction notice from Calderbrook Vital Records Office and a corrected record at Harrowgate Savings |\n\n> **None of the five organisations currently count you as alive.**  \n> **All of them are waiting for a correction notice from the Calderbrook Vital Records Office.**\n\n---\n\n### Next step\n\nThe page’s code has worked out the next action:\n\n> **Visit the Calderbrook Vital Records Office in person.**  \n> Bring one original identity document (e.g., driver’s licence, passport, or birth certificate).  \n> The office made the error, so only it can correct it. Everything else waits on this.\n\nYou can confirm the details or ask for a reminder of the next step by calling `website_get_case_board` again. If you need to schedule a visit or want to know what to bring, let me know and I’ll help you prepare.",
+    "tools": []
+  }
+}

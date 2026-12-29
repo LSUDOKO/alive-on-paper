@@ -3,6 +3,7 @@
 import { DESK, MEASURED, PAPERS, PERSONA, SITES } from "./site-data.js";
 import { BridgeLink } from "./js/bridge-link.js";
 import { CaseDesk } from "./js/case.js";
+import { ruleFacts } from "./js/rules.js";
 import { stampFor } from "./js/words.js";
 
 const NOTICE_KEYS = Object.keys(SITES).filter(id => SITES[id].kind === "holder").map(id => `notice_${id}`);
@@ -96,12 +97,12 @@ export class Page {
     return result.ok === false ? result : this.board();
   }
 
-  realRules(organisation) {
+  realRules(organisation, country) {
     if (!this.real) {
       return { ok: false, reason: "The rules have not loaded yet. Try again in a moment." };
     }
     if (organisation === "all") {
-      return { ok: true, readOn: this.real.data.checked_on, order: this.real.summary(), facts: this.real.data.facts.map(fact => ({ fact: fact.text, theirWords: fact.quote, link: fact.url })), note: "These are real organisations in the United States. No real office accepts a signed notice from a website yet: this site gives the order, the papers and a letter." };
+      return { ok: true, readOn: this.real.data.checked_on, order: this.real.summary(country), facts: ruleFacts(this.real.data, country), note: "These are real organisations in the United States, India and the United Kingdom. No real office accepts a signed notice from a website yet: this site gives the order, the papers and a letter." };
     }
     const detail = this.real.detail(organisation);
     return detail ? { ok: true, ...detail } : { ok: false, reason: "We hold no rules for that organisation.", field: "organisation" };

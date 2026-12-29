@@ -20,14 +20,16 @@ repository is public.
 
 Additional tools, description:
 
-> Three things we built for this project and share under Apache 2.0. (1) correction-notice:
+> Four things we built for this project and share under Apache 2.0. (1) correction-notice:
 > one file with no dependencies that lets a site take back a fact it gave another site. A
 > notice is signed by the site that made the entry, names one record and one receiver,
 > lasts 15 minutes and works once; 18 tests. (2) institution: a template that builds
 > a complete agentic site from a config entry and its page texts: its page, agent network,
 > page actions, bridge and server. Our five sample organisations are built from it. (3) A stand-in
 > model server for tests: it answers the runtime's model requests by rules and records every
-> request, so a test can assert what an agentic site sent to a model.
+> request, so a test can assert what an agentic site sent to a model. (4) site-model: one file
+> that lets a site pay for its visitors' model calls, with a daily limit and a limit for each
+> visitor that hold when many calls arrive at once.
 
 Built with: `javascript`, `html`, `css`, `open-agentic-web`, `agentify-website`,
 `web-crypto`, `cloudflare-pages`, `cloudflare-d1`, `gsap`, `playwright`, `node.js`
@@ -61,11 +63,22 @@ All 15 are in `docs/devpost/gallery/`, 2400 x 1600.
 | `10-architecture.jpg` | Six websites on six addresses. Each one corrects its own record. |
 | `11-challenge-requirements.jpg` | Each requirement of the challenge and where it is. Stage 1 passes on 6 of 6 sites. |
 | `12-correction-notice.jpg` | The correction notice: what the office signs and what a receiver checks. |
-| `13-real-rules-and-letter.jpg` | For a real case: seven real organisations in their own words, and a letter for each. |
+| `13-real-rules-and-letter.jpg` | For a real case: seven US organisations in their own words, and a letter for each. India and the UK have their own lists. |
 | `14-five-organisation-sites.jpg` | The five sample organisations are agentic websites of their own, each with its assistant. |
 | `15-what-leaves-your-browser.jpg` | No account, no analytics. Your model key stays in your browser. |
 
 ## Before you submit
+
+- [ ] **Deploy.** The key-free assistant, the MCP endpoint, WebMCP and the rules for India and
+      the United Kingdom go live only when you run `node scripts/deploy.mjs --setup` with
+      your Cloudflare login. It creates one more D1 database, `aop-desk`, and writes its id
+      to `sites.config.json`: commit that change. Then open the main site, ask the
+      assistant something with no key, and run the organisers' check on all six sites again.
+- [ ] **Directory.** The organisers list agentic websites in `docs/agentic_websites.md` of
+      their repository, and this project is not in the copy read on 2026-12-29. To add it,
+      open a pull request there with this row, and put your team's name in the fourth column:
+
+      `|https://alive-on-paper.pages.dev/|Alive on Paper| Helps a living person who was recorded as dead: finds the office that made the error, gets each organisation to correct its own record, and checks that it stayed corrected. Real rules for the US, India and the UK, also over MCP.| - | [Link](https://alive-on-paper.pages.dev/alive_on_paper.network.json)|`
 
 - [ ] **Video.** Upload one film to YouTube as Public and paste the link into Devpost and
       the README. The rules say the video "should be less than two (2) minutes. Judges are
@@ -75,8 +88,8 @@ All 15 are in `docs/devpost/gallery/`, 2400 x 1600.
 - [ ] **Voice.** The rules say the video "must include the Entrant explaining the Project
       (not AI generated)". The film's narration is a synthetic voice. To use your own,
       replace the line files in `video/audio/vo/` as `video/README.md` describes.
-- [ ] **Otari.** The site's default model router is Otari, and visitors bring their own
-      key. The form asks for your Otari account email and one problem you faced with it
+- [ ] **Otari.** A visitor who adds an Otari key uses Otari. With no key, the site's own model
+      answers. The form asks for your Otari account email and one problem you faced with it
       only "if your project uses Mozilla Otari". We never ran it with an Otari key, so
       answer this yourself.
 - [ ] **Gallery picture 8.** The picture on Devpost was taken while the connection was down

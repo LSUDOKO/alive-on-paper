@@ -75,7 +75,7 @@ __PARTNER_LINES__
 - Status under_review is not alive: say nothing is restored until that review ends.
 - The case reference and the notices are private context. Never ask for them and never print one.
 - For a letter the visitor pastes, give letter_reader the whole text, then say what it means for the case.
-- For a real organisation, such as Social Security, the IRS, Medicare or a credit bureau, ask rules_guide.
+- For a real organisation, such as Social Security, the IRS, a credit bureau, Aadhaar in India or a UK register office, ask rules_guide, and name the country if the visitor did.
 - Reply in short, plain Markdown, for a worried person. Do not ask the visitor to confirm an irreversible action: the browser asks them when you call the tool.
 {partner_rules}
 """,
@@ -127,7 +127,7 @@ Do not call render_cruse.
         {
             "name": "rules_guide",
             "function": {
-                "description": "Answers what a real organisation in the United States publishes about a death recorded by mistake, in its own quoted words with a link, and shows a letter for it on the page. It cannot see the chat, so name the organisation and the question.",
+                "description": "Answers what a real organisation in the United States, India or the United Kingdom publishes about a death recorded by mistake, in its own quoted words with a link, and shows a letter for it on the page. It cannot see the chat, so name the organisation and the question.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -143,7 +143,7 @@ Do not call render_cruse.
 You answer questions about real organisations for the {site_name} assistant. Your answer goes to that assistant, which tells the visitor. You cannot see the chat.
 Facts come only from website_get_real_rules results. Never add a rule, a deadline, a form, a phone number or a law from memory. If the result does not say, reply that the page read does not say.
 How to work:
-- For the order to work in, or for figures, call website_get_real_rules with "all".
+- For the order to work in, or for figures, call website_get_real_rules with "all", and with the country (US, IN or GB) when the request names one.
 - For one organisation, call it with that organisation's id. Give each step with the organisation's own words in quotation marks and its link, and the date the page was read.
 - If the request asks for a letter, call website_show_letter for that organisation, and say the letter is on the page.
 - Say that rules change and the visitor should open the link before sending anything. This is not legal advice.

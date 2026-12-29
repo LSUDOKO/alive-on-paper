@@ -16,6 +16,7 @@
     "test": "node --test \"tests/*.test.mjs\" \"packages/correction-notice/*.test.mjs\"",
     "test:e2e": "node tests/e2e/case.e2e.mjs",
     "test:assistant": "node tests/e2e/assistant.e2e.mjs",
+    "test:open": "node tests/e2e/open.e2e.mjs",
     "measure": "node scripts/measure.mjs"
   },
   "devDependencies": {
